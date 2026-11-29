@@ -1,4 +1,5 @@
-import 'package:chronosgl/geometry.dart';
+import 'package:chronosgl/src/core/geometry_builder.dart';
+import 'package:chronosgl/src/shape/lib.dart';
 import "package:test/test.dart";
 
 void main() {

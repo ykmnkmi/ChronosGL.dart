@@ -1,4 +1,7 @@
-import 'package:chronosgl/geometry.dart';
+import 'package:chronosgl/src/core/geometry_builder.dart';
+import 'package:chronosgl/src/core/shader_object.dart';
+import 'package:chronosgl/src/polygon/lib.dart';
+import 'package:chronosgl/src/shape/lib.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
@@ -61,7 +64,7 @@ void main() {
     }
   });
 
-  test('polygon algorithms are available through the same CPU entry point', () {
+  test('polygon algorithms work on the VM without browser imports', () {
     final polygon = [
       vm.Vector2(-1, -1),
       vm.Vector2(1, -1),

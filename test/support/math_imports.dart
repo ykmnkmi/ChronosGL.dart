@@ -1,6 +1,7 @@
 // A standalone VM consumer: no test framework, DOM, WebGL or render adapters.
-import 'package:chronosgl/camera.dart' as cameras;
-import 'package:chronosgl/core.dart' as core;
+import 'package:chronosgl/src/camera/camera.dart' as cameras;
+import 'package:chronosgl/src/camera/projection.dart' as cameras;
+import 'package:chronosgl/src/core/transform.dart' as core;
 import 'package:vector_math/vector_math.dart' as vm;
 
 void main() {

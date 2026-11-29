@@ -1,9 +1,8 @@
 # Repository guidance
 
-ChronosGL is a Dart WebGL2 engine targeting JavaScript and Wasm. Mathematical
-and camera APIs in `lib/core.dart` and `lib/camera.dart` must remain usable on
-the Dart VM without browser dependencies; `lib/chronosgl.dart` is the
-browser-facing aggregate export.
+ChronosGL is a web-only Dart WebGL2 engine targeting JavaScript and Wasm.
+`lib/chronosgl.dart` is its public entry point. VM tests import the
+browser-independent implementation files under `lib/src/` directly.
 
 ## Task scope
 

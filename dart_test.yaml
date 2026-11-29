@@ -70,7 +70,7 @@ presets:
       - test/shadow_diagnostics_test.dart
       - test/phase6_boundaries_test.dart
       - test/resize_aware_disposal_test.dart
-      - test/public_cpu_imports_test.dart
+      - test/cpu_imports_test.dart
       - test/public_exports_test.dart
       - test/shader_api_test.dart
       - test/uniform_api_test.dart

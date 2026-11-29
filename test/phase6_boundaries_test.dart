@@ -3,7 +3,7 @@ library;
 
 import 'dart:io';
 
-import 'package:chronosgl/core.dart';
+import 'package:chronosgl/src/core/colors.dart';
 import 'package:test/test.dart';
 
 final _directive = RegExp(
@@ -50,7 +50,7 @@ void main() {
   });
 
   test('Shadow computation has no transitive diagnostics or browser helper dependency', () {
-    final pending = <Uri>[File('lib/shadows.dart').absolute.uri];
+    final pending = <Uri>[File('lib/src/shadows/shadow_map.dart').absolute.uri];
     final visited = <Uri>{};
     while (pending.isNotEmpty) {
       final uri = pending.removeLast();

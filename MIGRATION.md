@@ -85,32 +85,20 @@ constructors remain deprecated migration adapters. They accept legacy SDK DOM
 objects only in JavaScript; they do not make `dart:html`, `dart:web_gl` or other
 SDK browser libraries available to Wasm applications. Use `dart:js_interop`
 callbacks/promises and `package:web` throughout the application and its browser
-dependencies before selecting `dart2wasm`. CPU imports such as `core.dart` and
-`camera.dart` remain usable on the Dart VM without these browser dependencies.
+dependencies before selecting `dart2wasm`.
 
 ## Supported public API
 
-Import public modules from `package:chronosgl/`.
+Use a single import in browser applications, including code that uses
+diagnostic panels or visualizers.
 
-| Import | Supported use | Runtime |
-| --- | --- | --- |
-| `core.dart` | Transform, immutable Color and palette | VM and browser |
-| `camera.dart` | Cameras and reusable projections | VM and browser |
-| `geometry.dart` | CPU builders, shapes and polygon algorithms | VM and browser |
-| `animation.dart` | Skeletons, keyframes and pose calculation | VM and browser |
-| `importers.dart` | Wavefront, ThreeJS and Assimp parsing | VM and browser |
-| `shaders.dart` | Shader descriptions, canonical names and GLSL | VM and browser |
-| `webgl.dart` | WebGL2 context, handles and numeric constants | Browser |
-| `render.dart` | Programs, GPU meshes, uniforms, materials, textures and lights | Browser |
-| `mesh.dart` | GPU meshes, geometry uploads and shape factories | Browser |
-| `scene.dart` | Nodes, batches and passes | Browser |
-| `shadows.dart` | Shadow map computation | Browser |
-| `web.dart` | Input, controls, viewport, URL loading and browser assets | Browser |
-| `debug.dart` | Statistics panels and visualizers | Browser, explicit import |
+```dart
+import 'package:chronosgl/chronosgl.dart';
+```
 
-`chronosgl.dart` combines the supported engine modules. Add
-`import 'package:chronosgl/debug.dart';` wherever you use panels or visualizers.
-Use the public entry points for application imports. [Class and architecture guide](class_glossary.md)
+Replace any imports of the former public modules with this import.
+The package targets JavaScript and Wasm in the browser. Repository VM tests
+import browser-independent implementation files directly. [Classes and architecture](class_glossary.md)
 
 `MidiInput`, `findBridge`, and the unfinished GPU `extractWireframe` helper are
 removed from supported exports. Use `uploadWireframeGeometry` with the source
@@ -270,11 +258,10 @@ viewport clears selected framebuffer buffers once before drawing its batches.
 Invoke passes in the desired order and disable clear flags on later passes
 when preserving earlier output. A disabled pass performs no framebuffer work.
 
-Import `package:chronosgl/geometry.dart` for CPU builders, shape factories,
-polygon algorithms, and attribute metadata on the Dart VM. Existing browser
-imports export the same declarations and shader attribute registry. Call
-`geometry.validate()` to check edited geometry: invalid indices, nonfinite
-coordinates, faces on point clouds, and malformed attributes throw `StateError`.
+CPU builders, shape factories, polygon algorithms, and attribute metadata are
+available through the public import. Call `geometry.validate()` to check edited
+geometry. Invalid indices, nonfinite coordinates, faces on point clouds, and
+malformed attributes throw `StateError`.
 Uploads validate before allocating GPU storage and release partial uploads on
 failure. CPU builders and the uploaded mesh hold independent numeric data.
 `wedgeGeometry(computeNormals: false)` now omits the normal attribute entirely,
@@ -292,10 +279,9 @@ buffers and keep them alive until the mesh's last draw.
 
 ## Helpers and settings
 
-The aggregate import still exposes supported browser helpers. Use `mesh.dart`
-for GPU mesh factories, `shadows.dart` for shadow computation, and `debug.dart`
-for optional panels and visualizers. Example-only artwork, particles and
-shaders live under `example/shared/`.
+The public import includes GPU mesh factories, shadow computation, panels and
+visualizers. Example-only artwork, particles and shaders live under
+`example/shared/`.
 
 | Previous use | Current use |
 | --- | --- |
@@ -313,9 +299,8 @@ shaders live under `example/shared/`.
 | `Utils.*` particle/star helpers | Top-level functions in `example/shared/particles.dart` |
 | `demoVertexShader`, `demoFragmentShader` | `example/shared/shaders.dart` |
 
-`Color` and its palette are usable through `core.dart` on the Dart VM. Each
-`toVector3()` returns an independent mutable vector; sharing that resulting vector
-explicitly still shares its mutations. Settings and their presets are immutable,
+`Color` and its palette are immutable. Each call to `toVector3()` returns an
+independent mutable vector. Settings and their presets are immutable,
 including non-preset instances. Replace a control through
 `material.forceUniform(cBlendEquation, preset.copyWith(...))`. A texture retains
 the immutable properties passed at construction; choose the variant before
@@ -363,20 +348,6 @@ texture and its mesh separately when finished.
 
 ## Cameras and transforms
 
-### Mathematical imports on the VM
-
-Use these entry points for command-line tools and VM tests. `core.dart` exports
-`Transform`, `Color` and the palette. `camera.dart` exports the camera and
-projection types. Both are also available through the browser aggregate.
-
-```dart
-import 'package:chronosgl/core.dart';
-import 'package:chronosgl/camera.dart';
-```
-
-Use `chronosgl.dart` or the focused browser modules for rendering and input.
-[Standalone VM example](test/support/math_imports.dart)
-
 ### Transform component
 
 `Transform.matrix` maps local coordinates to parent coordinates. TRS
@@ -406,7 +377,7 @@ the eye position. Moving the camera later preserves the orientation until the
 next rotation or `lookAt` call.
 
 ```dart
-import 'package:chronosgl/camera.dart';
+import 'package:chronosgl/chronosgl.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 final camera = PerspectiveCamera(near: 0.1, far: 1000, aspectRatio: 16 / 9)
@@ -524,8 +495,7 @@ snapshots. The matrix name also applies to orthographic cameras. Supply object
 transforms separately as before. Camera values override inherited uniform
 setters; additional uniforms retain existing `UniformGroup` semantics.
 
-`render.dart` also exports `CameraUniforms` for browser code using focused
-imports. [Camera uniform tests](test/camera_uniforms_webgl_test.dart)
+[Camera uniform tests](test/camera_uniforms_webgl_test.dart)
 
 ## API naming changes
 

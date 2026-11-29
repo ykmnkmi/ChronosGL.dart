@@ -9,7 +9,6 @@ part of 'lib.dart';
 ///
 /// The two camera uniforms always come from [camera], overriding values supplied
 /// through inherited setters. Additional uniforms keep [UniformGroup] semantics.
-/// This rendering adapter is exported by `chronosgl.dart`, not `camera.dart`.
 class CameraUniforms extends UniformGroup {
   CameraUniforms(this.camera, [String name = 'camera']) : super(name);
 

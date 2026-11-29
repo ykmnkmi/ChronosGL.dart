@@ -4,7 +4,6 @@ library;
 import 'dart:typed_data';
 
 import 'package:chronosgl/chronosgl.dart';
-import 'package:chronosgl/geometry.dart' as cpu;
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 import 'package:web/web.dart' as web;
@@ -202,12 +201,12 @@ void main() {
   });
 
   test(
-    'CPU and GPU imports share custom attribute types and integer uploads',
+    'Custom attribute types support integer uploads and isolate CPU edits',
     () {
       const ids = 'aLayoutIds';
-      cpu.introduceNewShaderVar(
+      introduceNewShaderVar(
         ids,
-        const cpu.ShaderVarDesc(cpu.varTypeUvec4, 'layout integer readback'),
+        const ShaderVarDesc(varTypeUvec4, 'layout integer readback'),
       );
       expect(retrieveShaderVarDesc(ids).type, varTypeUvec4);
       final vertex = ShaderObject('integer-v')
@@ -222,7 +221,7 @@ void main() {
         ..setBodyWithMain(['$oFragColor = vec4($vColor, 1.0);']);
       final prog = RenderProgram('integer layout', cgl, vertex, fragment);
       addTearDown(prog.dispose);
-      final gb = cpu.GeometryBuilder()
+      final gb = GeometryBuilder()
         ..addVertices([
           vm.Vector3(-1, -1, 0),
           vm.Vector3(3, -1, 0),

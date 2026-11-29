@@ -1,6 +1,9 @@
-import 'package:chronosgl/animation.dart';
-import 'package:chronosgl/geometry.dart';
-import 'package:chronosgl/importers.dart';
+import 'package:chronosgl/src/animation/lib.dart';
+import 'package:chronosgl/src/core/geometry_builder.dart';
+import 'package:chronosgl/src/core/shader_object.dart';
+import 'package:chronosgl/src/importer/lib.dart';
+import 'package:chronosgl/src/polygon/lib.dart';
+import 'package:chronosgl/src/shape/lib.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
@@ -79,7 +82,7 @@ void main() {
     },
   );
 
-  test('importer vector widths are validated through VM public import', () {
+  test('importer vector widths are validated on the VM', () {
     expect(() => convertToVector3List([1, 2]), throwsArgumentError);
     expect(() => convertToVector2List([1, 2, 3]), throwsArgumentError);
     expect(() => convertToVector4List(0, []), throwsArgumentError);

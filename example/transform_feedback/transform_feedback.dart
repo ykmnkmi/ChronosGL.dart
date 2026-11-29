@@ -1,7 +1,6 @@
 import 'dart:js_interop';
 
 import 'package:chronosgl/chronosgl.dart';
-import 'package:chronosgl/debug.dart';
 
 import 'dart:math' as math;
 

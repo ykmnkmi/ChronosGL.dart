@@ -7,12 +7,12 @@ import 'dart:isolate';
 import 'package:test/test.dart';
 
 void main() {
-  test('public math imports compile and run as a standalone VM program', () async {
-    final coreUri = await Isolate.resolvePackageUri(
-      Uri.parse('package:chronosgl/core.dart'),
+  test('direct math imports compile and run as a standalone VM program', () async {
+    final entryPointUri = await Isolate.resolvePackageUri(
+      Uri.parse('package:chronosgl/chronosgl.dart'),
     );
-    expect(coreUri, isNotNull);
-    final packageRoot = coreUri!.resolve('../');
+    expect(entryPointUri, isNotNull);
+    final packageRoot = entryPointUri!.resolve('../');
     final fixture = packageRoot.resolve('test/support/math_imports.dart');
     final packages = packageRoot.resolve('.dart_tool/package_config.json');
     final temporary = await Directory.systemTemp.createTemp('chronosgl_math_');

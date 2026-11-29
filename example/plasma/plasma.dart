@@ -7,7 +7,6 @@ import 'package:web/web.dart' as web;
 import '../shared/particles.dart';
 
 import 'package:chronosgl/chronosgl.dart';
-import 'package:chronosgl/debug.dart';
 
 import '../shared/lifetime.dart';
 

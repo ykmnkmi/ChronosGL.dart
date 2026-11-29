@@ -1,17 +1,20 @@
 @TestOn('vm')
 library;
 
-import 'package:chronosgl/animation.dart';
-import 'package:chronosgl/camera.dart';
-import 'package:chronosgl/core.dart';
-import 'package:chronosgl/geometry.dart';
-import 'package:chronosgl/importers.dart';
-import 'package:chronosgl/shaders.dart';
+import 'package:chronosgl/src/animation/lib.dart';
+import 'package:chronosgl/src/camera/camera.dart';
+import 'package:chronosgl/src/core/colors.dart';
+import 'package:chronosgl/src/core/geometry_builder.dart';
+import 'package:chronosgl/src/core/shader_object.dart';
+import 'package:chronosgl/src/core/transform.dart';
+import 'package:chronosgl/src/importer/lib.dart';
+import 'package:chronosgl/src/shader/lib.dart';
+import 'package:chronosgl/src/shape/lib.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 void main() {
-  test('public CPU modules compose without browser dependencies', () {
+  test('CPU source imports compose without browser dependencies', () {
     final geometry = importGeometryFromWavefront('''
 v 0 0 0
 v 1 0 0

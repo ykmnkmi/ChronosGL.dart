@@ -1,13 +1,13 @@
 @TestOn('chrome')
 library;
 
-import 'package:chronosgl/camera.dart' as cameras;
 import 'package:chronosgl/chronosgl.dart';
+import 'package:chronosgl/src/camera/camera.dart' as cameras;
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 void main() {
-  test('public camera and aggregate imports expose the same types', () {
+  test('the public library re-exports the internal camera types', () {
     final Camera perspective = cameras.PerspectiveCamera(near: 1, far: 100);
     final cameras.Camera orthographic = OrthographicCamera(
       left: -1,

@@ -17,8 +17,6 @@ List<String> kDirs = [
   "lib/src/webhelper",
   "lib/src/polygon/lib.dart",
   "lib/src/polygon",
-  "lib/src/misc/lib.dart",
-  "lib/src/misc",
 ];
 
 final Set<String> gAlreadyProcessed = <String>{};

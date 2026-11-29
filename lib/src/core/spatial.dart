@@ -7,7 +7,7 @@ final int posX = 12, posY = 13, posZ = 14;
 
 /// Legacy base for scene objects and cameras.
 ///
-/// New object transforms should use `Transform` from `package:chronosgl/core.dart`.
+/// Use `Transform` for new object poses.
 /// [transform] maps local coordinates to parent coordinates (world coordinates
 /// for an unparented camera). [lookAt] preserves its position; [getViewMatrix]
 /// writes the inverse into separate storage. The matrix and scratch vectors

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:chronosgl/camera.dart';
+import 'package:chronosgl/src/camera/camera.dart';
+import 'package:chronosgl/src/camera/projection.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 

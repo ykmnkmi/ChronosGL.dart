@@ -1,30 +1,28 @@
 # Classes and architecture
 
-ChronosGL 5 separates CPU mathematics and data from browser rendering. Import
-supported modules from `package:chronosgl/`; paths under `src/` are implementation
-details. `chronosgl.dart` combines the browser engine modules. Diagnostics use a
-separate `debug.dart` import.
+ChronosGL 5 separates CPU mathematics and data from browser rendering.
+Use `package:chronosgl/chronosgl.dart` for the public API, including diagnostics.
+Paths under `src/` contain the implementation.
 
 This guide describes the supported API. It is maintained alongside the code;
 `dart doc --output=build/api` generates the detailed API reference.
 
 ## Modules and dependency direction
 
-| Module | Responsibility | Runtime |
-| --- | --- | --- |
-| `core.dart` | Affine `Transform`, immutable `Color`, palette | VM and browser |
-| `camera.dart` | Camera pose, view matrices, perspective and orthographic projections | VM and browser |
-| `geometry.dart` | Editable CPU geometry, shape generators, polygon algorithms | VM and browser |
-| `animation.dart` | Skeletons, animation tracks and pose evaluation | VM and browser |
-| `importers.dart` | Parse models into CPU geometry and animation data | VM and browser |
-| `shaders.dart` | Shader stages, interface descriptions, canonical names and GLSL generation | VM and browser |
-| `webgl.dart` | WebGL2 context operations, handles and numeric constants | Browser |
-| `render.dart`, `mesh.dart` | GPU programs, mesh upload, materials, textures, framebuffer and lighting | Browser |
-| `scene.dart` | Scene links, traversal, batches and passes | Browser |
-| `shadows.dart` | Shadow map computation | Browser |
-| `web.dart` | Input, controls, canvas sizing and URL/media loading | Browser |
-| `debug.dart` | Optional panels and visualizers | Browser |
-| `example/shared/` | Demo artwork, particles, shaders and page teardown policy | Examples only |
+| Implementation path | Responsibility |
+| --- | --- |
+| `src/core/transform.dart`, `src/core/colors.dart` | Affine `Transform`, immutable `Color`, palette |
+| `src/camera/` | Camera pose, view matrices, perspective and orthographic projections |
+| `src/core/geometry_builder.dart`, `src/shape/`, `src/polygon/` | Editable CPU geometry, shape generators, polygon algorithms |
+| `src/animation/` | Skeletons, animation tracks and pose evaluation |
+| `src/importer/` | Parse models into CPU geometry and animation data |
+| `src/core/shader_object.dart`, `src/shader/` | Shader stages, interface descriptions, canonical names and GLSL generation |
+| `src/core/lib.dart`, `src/mesh/` | WebGL2 operations, GPU programs, mesh upload, materials, textures, framebuffers and lighting |
+| `src/scene/` | Scene links, traversal, batches and passes |
+| `src/shadows/` | Shadow map computation |
+| `src/webhelper/` | Input, controls, canvas sizing and URL/media loading |
+| `src/diagnostics/` | Panels and visualizers |
+| `example/shared/` | Demo artwork, particles, shaders and page teardown |
 
 Arrows below point from a consumer to the components it uses:
 
@@ -45,14 +43,10 @@ flowchart TD
   importers[CPU importers] --> cpu
 ```
 
-The CPU modules never import DOM, WebGL or `dart:js_interop`, directly or
-transitively. Rendering adapts a mathematical camera through `CameraUniforms`;
-the camera does not know about uniforms, input or the canvas. Browser integration
-and diagnostics depend on engine components. Engine modules do not import
-examples or allocate diagnostic assets that are never used. Several browser
-facades still share the internal `src/core/lib.dart` implementation library;
-the public module boundaries do not imply a separate implementation library
-for every facade.
+Repository VM tests import the browser-independent CPU implementation files
+directly. `CameraUniforms` reads the mathematical camera's matrices for
+rendering. Browser integration and diagnostics depend on engine components.
+Diagnostic assets are allocated when a panel or visualizer needs them.
 
 ## Transforms, cameras and projections
 

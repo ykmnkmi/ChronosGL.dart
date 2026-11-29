@@ -3,8 +3,8 @@
 ## 5.0.0 (unreleased)
 
 This release migrates ChronosGL to `package:web` and introduces source-breaking
-API changes. It adds VM-compatible camera and transform APIs, separates camera
-input and canvas sizing, and makes GPU resource ownership explicit.
+API changes. It adds browser-independent camera and transform implementations,
+separates camera input and canvas sizing, and makes GPU resource ownership explicit.
 See [MIGRATION.md](MIGRATION.md) before upgrading from 4.x.
 
 ### Fixes
@@ -34,7 +34,7 @@ See [MIGRATION.md](MIGRATION.md) before upgrading from 4.x.
   explicit animation, input, observer and GPU teardown. Register gallery
   resources with a shared example lifetime; stop camera streams, MIDI ports
   and custom input subscriptions when their example ends.
-- Migrate rendering fixtures and smoke helpers to supported public imports,
+- Migrate rendering fixtures and smoke helpers to the public browser entry point,
   preserving dedicated legacy compatibility tests. Release fixture GPU
   resources explicitly and cover example teardown, shared resource ownership
   and cancellation, including cleanup errors.
@@ -59,9 +59,11 @@ See [MIGRATION.md](MIGRATION.md) before upgrading from 4.x.
 - Move demo particle/star factories and demo shaders to `example/shared/` and
   remove the shared `emptyMaterial`. Replace shadow map visualization methods
   with a separate `ShadowMapVisualizer`.
-- Curate supported exports through public modules. Import diagnostics from
-  `debug.dart` separately; remove unfinished `MidiInput`, `findBridge` and
-  `extractWireframe` from supported exports, together with internal helpers.
+- Use `package:chronosgl/chronosgl.dart` as the single public browser entry
+  point, including diagnostics. Remove the separate public import paths.
+  VM tests import browser-independent implementation files directly.
+- Remove unfinished `MidiInput`, `findBridge` and `extractWireframe` from
+  supported exports, together with internal helpers.
 - Protect shader interface collections, uniform maps, animation track structure,
   GPU attribute snapshots and the easing registry from external changes that
   bypass their owners. Use explicit mutation methods where provided.
@@ -74,9 +76,6 @@ See [MIGRATION.md](MIGRATION.md) before upgrading from 4.x.
 
 ### Supported public API
 
-- Add `animation.dart`, `importers.dart`, `shaders.dart`, `webgl.dart`,
-  `render.dart`, `scene.dart` and `web.dart`. Animation, importer and shader
-  descriptions join transforms, cameras and geometry as VM-compatible modules.
 - Add explicit `ShaderStage.vertex`/`fragment`, `ShaderObject.create`, `.vertex`
   and `.fragment`; retain deprecated stage inference only for the legacy
   constructor. Built-in shader descriptions use explicit stages.
@@ -86,26 +85,22 @@ See [MIGRATION.md](MIGRATION.md) before upgrading from 4.x.
   animation and browser integration, with documented units. Add typed browser
   constructors for contexts, input, texture sources and diagnostic panels;
   preserve deprecated Object-based JavaScript compatibility boundaries.
-- Add a public module contract and migration table, plus focused VM export,
-  runtime contract and browser scene/diagnostic integration coverage.
-- Add explicit diagnostic imports to affected examples so removing diagnostics
-  from the aggregate preserves example compilation. Deprecate the legacy
-  Object-based `OrbitCamera` constructor in favor of a mathematical camera and
-  `OrbitControls.forCamera`.
+- Add focused runtime contract tests on the VM and scene and diagnostic
+  integration tests for the public browser entry point.
+- Deprecate the legacy Object-based `OrbitCamera` constructor in favor of a
+  mathematical camera and `OrbitControls.forCamera`.
 - Reject `GpuMesh.changeFaces` before an index buffer exists, including after
   `clearData()`, with `StateError` before changing mesh data or WebGL bindings.
 
 ### Helpers, shadows and diagnostics
 
-- Add documented `mesh.dart` GPU factories and forward all geometry options,
-  including the previously ignored `shapeCube.computeNormals`. Keep CPU
-  geometry imports independent of browser modules.
+- Document GPU factories and forward all geometry options, including the
+  previously ignored `shapeCube.computeNormals`.
 - Add `FullscreenPass` with an owned quad, independent default material,
   optional program ownership, failure cleanup and idempotent disposal.
   Keep `unitNode` as a deprecated helper with independent materials.
-- Add `shadows.dart` for shadow computation and `debug.dart` for optional
-  diagnostics. `ShadowMap` owns and disposes its framebuffer, attachments and
-  compute program without creating debug assets.
+- `ShadowMap` owns and disposes its framebuffer, attachments and compute
+  program.
 - Create shadow, light and skeleton visualizer assets lazily and dispose their
   owned meshes, programs and samplers. Shadow visualization uses a separate
   sampler and restores texture bindings on errors; subsequent shadow computes
@@ -127,8 +122,8 @@ See [MIGRATION.md](MIGRATION.md) before upgrading from 4.x.
   transform matrices while drawing. Clear selected framebuffer buffers once
   per nonempty enabled pass. Disabled passes and empty viewports skip
   framebuffer work.
-- Add browser-independent `geometry.dart` for CPU builders, shape generators,
-  and polygon algorithms, with explicit `GeometryBuilder.validate()` checks.
+- Keep CPU builders, shape generators, and polygon algorithms browser-independent
+  and add explicit `GeometryBuilder.validate()` checks.
 - Omit the normal attribute from `wedgeGeometry(computeNormals: false)` so
   the no-normal result validates and uploads correctly.
 - Introduce `GpuMesh`, immutable attribute layouts, `makeGpuMesh`,
@@ -151,13 +146,13 @@ See [MIGRATION.md](MIGRATION.md) before upgrading from 4.x.
 
 ### Cameras, projections and transforms
 
-- Add browser-independent `Transform` through `core.dart` and `chronosgl.dart`,
-  with local-to-parent TRS semantics, explicit movement/rotation spaces,
-  position-preserving `lookAt`, copied state, and lossless affine matrix import.
+- Add browser-independent `Transform` with local-to-parent TRS semantics,
+  explicit movement and rotation spaces, position-preserving `lookAt`, copied
+  state, and lossless affine matrix import.
 - Add browser-independent `Camera`, `PerspectiveCamera`, and `OrthographicCamera`
-  through `camera.dart` and `chronosgl.dart`. Both camera types store a world
-  position and normalized orientation, derive the view as the inverse world
-  matrix, and preserve the eye position when aiming.
+  implementations. Both camera types store a world position and normalized
+  orientation, derive the view as the inverse world matrix, and preserve the eye
+  position when aiming.
 - Add immutable, browser-independent `Projection`, `PerspectiveProjection`, and
   `OrthographicProjection` with matrix snapshots and `fromProjection`
   constructors for sharing projection values between cameras.
@@ -218,6 +213,6 @@ See [MIGRATION.md](MIGRATION.md) before upgrading from 4.x.
   actions.
 - Configure Windows sandbox access to the downloaded CI browser.
 - Enable strict analysis and recommended Dart lints.
-- Maintain the public module and ownership guide alongside the API reference
+- Maintain the architecture and ownership guide alongside the API reference
   generated by `dart doc`. Document camera pose, matrix snapshots and legacy DOM
   compatibility in the migration guide.

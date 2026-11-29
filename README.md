@@ -56,49 +56,22 @@ dart run build_runner build --release --output=example:build/example
 
 ## Usage
 
-### Public imports
+### Public import
 
 Constants, functions, methods, and variables use lowerCamelCase, for example
 `glArrayBuffer`, `uploadGeometry`, and `Keyboard.pageUp`.
 See [MIGRATION.md](MIGRATION.md) for the previous names.
 
-Import these public modules from `package:chronosgl/`.
+Use `package:chronosgl/chronosgl.dart` in browser applications. It exports
+camera math, CPU geometry, skeletal animation, model parsers, shaders,
+rendering, input, canvas sizing, and diagnostics.
+[Classes and architecture](class_glossary.md) · [Public API migration](MIGRATION.md#supported-public-api)
 
-| Import | Contents |
-| --- | --- |
-| `core.dart`, `camera.dart` | Transforms, colors, cameras and projections |
-| `geometry.dart`, `animation.dart`, `importers.dart`, `shaders.dart` | CPU geometry, skeletal animation, model parsing and shader descriptions |
-| `webgl.dart`, `render.dart` | WebGL2 bindings, GPU resources, uniforms and materials |
-| `mesh.dart` | GPU meshes, geometry uploads and shape factories |
-| `scene.dart`, `shadows.dart`, `web.dart` | Scene traversal, shadow computation and browser integration |
-| `debug.dart` | Optional panels and visualizers, imported separately |
-
-The first two rows work on the Dart VM. `chronosgl.dart` combines the supported
-engine modules for browser applications. Import `debug.dart` for diagnostics.
-For module boundaries and ownership, see [Class and architecture](class_glossary.md).
-For changes from 4.x, see [Public API migration](MIGRATION.md#supported-public-api).
-
-### Cameras and CPU geometry on the VM
-
-Use these imports for command-line tools and VM tests.
-
-- `package:chronosgl/core.dart` exports `Transform`, immutable `Color`, and the
-  color palette.
-- `package:chronosgl/camera.dart` exports `Camera`, `PerspectiveCamera`,
-  `OrthographicCamera`, `Projection`, `PerspectiveProjection`, and
-  `OrthographicProjection`.
-- `package:chronosgl/geometry.dart` exports `GeometryBuilder`, shape factories,
-  polygon algorithms, and vertex attribute names. Call `geometry.validate()`
-  before using or uploading edited CPU data.
-- `package:chronosgl/animation.dart` exports skeletal animation. Each bone
-  track holds its final keyframe from its timestamp onward.
-
-These imports can be used together without DOM, WebGL, or rendering adapters.
-For example:
+### Cameras and projections
 
 ```dart
 import 'dart:math' as math;
-import 'package:chronosgl/camera.dart';
+import 'package:chronosgl/chronosgl.dart';
 
 final camera = PerspectiveCamera(
   fovYRadians: 60 * math.pi / 180,
@@ -115,8 +88,6 @@ Orthographic cameras require explicit ordered bounds and allow signed near/far
 distances. Invalid ranges or a nonfinite/singular Float32 projection throw
 `ArgumentError`. Camera `setProjection` requires all named parameters and
 preserves the entire camera state on failure. [Projection parameters](MIGRATION.md#projection-parameters)
-
-See the [standalone VM example](test/support/math_imports.dart).
 
 ### Shaders and uniforms
 
@@ -142,8 +113,7 @@ Invalid arguments throw `ArgumentError`, invalid object state throws
 `ShaderCompilationException`, including the driver message and stage details.
 These contracts apply with assertions enabled or disabled.
 
-For browser rendering, import `package:chronosgl/chronosgl.dart` and wrap either
-camera in `CameraUniforms`:
+Wrap either camera in `CameraUniforms` when drawing.
 
 ```dart
 final cameraUniforms = CameraUniforms(camera);
@@ -198,12 +168,11 @@ changes. Compatible programs can share a mesh. CPU builders remain independent
 after upload. The migration guide maps the previous aliases and upload
 helpers to the current API. [Scene graph and geometry migration](MIGRATION.md#scene-graph-and-geometry)
 
-GPU convenience factories are available from `package:chronosgl/mesh.dart` and
-the aggregate import. `shapeCube`, `shapeWedge`, `shapeCylinder`,
-`shapeIcosahedron`, `shapeTorusKnot`, `shapeQuad`, and `shapeGrid` each return a
-new mesh owned by the caller. All supplied geometry options are forwarded,
-including `shapeCube(computeNormals: false)`; use a program that does not require
-normals when disabling them.
+Call `geometry.validate()` before uploading edited CPU data. `shapeCube`,
+`shapeWedge`, `shapeCylinder`, `shapeIcosahedron`, `shapeTorusKnot`, `shapeQuad`,
+and `shapeGrid` each return a new GPU mesh owned by the caller. The factories
+forward all supplied geometry options, including `shapeCube(computeNormals: false)`.
+Choose a shader program compatible with the attributes you generate.
 
 ### Render helpers and settings
 
@@ -214,8 +183,8 @@ batch. Call `fullscreen.dispose()` after its last consumer. A supplied material
 and its textures are borrowed; the program is borrowed unless
 `ownsProgram: true` is specified. The shared `emptyMaterial` has been removed.
 
-Colors are immutable RGB values exported by `core.dart`. Convert them explicitly
-when an API requires a mutable vector:
+Colors are immutable RGB values. Convert them explicitly when an API requires
+a mutable vector.
 
 ```dart
 material.setUniform(uColor, colorWhite.toVector3());
@@ -230,9 +199,9 @@ Texture, blend and stencil settings are immutable and can safely share presets.
 Create variants using constructors or `copyWith()`; texture filtering helpers
 are `withFilterNearest()` and `withMipmapLinear()`.
 
-`package:chronosgl/shadows.dart` provides `ShadowMap` without diagnostic
-resources. `package:chronosgl/debug.dart` provides `ShadowMapVisualizer`,
-`LightVisualizer`, `BoneVisualizer`, `StatsPanel` and `FpsPanel`.
+`ShadowMap` creates the resources needed for shadow computation.
+`ShadowMapVisualizer`, `LightVisualizer`, `BoneVisualizer`, `StatsPanel`, and
+`FpsPanel` are available through the same public import.
 Visualizers allocate GPU assets on first use and release them with `dispose()`;
 they borrow their input programs, materials and scene data. A shadow visualizer
 creates and owns its own program, quad and sampler, and leaves the shadow
@@ -246,8 +215,7 @@ Applications can copy that example code.
 
 ### Browser controls and canvas sizing
 
-Browser camera input and sizing use separate components from the same aggregate
-import:
+Use `OrbitControls` for camera input and `CanvasViewport` for canvas sizing.
 
 ```dart
 final camera = PerspectiveCamera(near: 0.1, far: 1000);
@@ -402,8 +370,9 @@ dart test -p vm test/camera_test.dart
 
 The camera VM tests cover position, orientation, matrix inverses, and both
 projection types. The camera math suite adds equivalent quaternion signs and
-world/NDC round trips after projection changes. The import test compiles and
-runs a standalone VM consumer. [Camera math tests](test/camera_math_test.dart)
+world/NDC round trips after projection changes. VM tests import the
+browser-independent implementation files under `lib/src/` directly. The import
+test compiles and runs a standalone VM fixture. [Camera math tests](test/camera_math_test.dart)
 · [VM import test](test/math_imports_test.dart)
 
 Format only edited Dart files with `dart format <files>`. Install dependencies

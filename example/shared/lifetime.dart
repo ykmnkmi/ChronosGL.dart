@@ -5,7 +5,6 @@ import 'dart:async';
 import 'dart:js_interop';
 
 import 'package:chronosgl/chronosgl.dart';
-import 'package:chronosgl/debug.dart';
 import 'package:web/web.dart' as web;
 
 /// Owns an example's resources, listeners and pending animation frames.

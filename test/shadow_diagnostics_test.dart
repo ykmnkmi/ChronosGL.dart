@@ -5,8 +5,6 @@ import 'dart:js_interop';
 import 'dart:typed_data';
 
 import 'package:chronosgl/chronosgl.dart';
-import 'package:chronosgl/debug.dart' as debug;
-import 'package:chronosgl/shadows.dart' as shadows;
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 import 'package:web/web.dart' as web;
@@ -187,7 +185,7 @@ void _expectHandle(Object? actual, JSObject expected) {
 void main() {
   test('ShadowMap creates only compute resources and disposes once', () {
     final (cgl, gl) = _context();
-    final map = shadows.ShadowMap(cgl, 2, 2, 1, 9);
+    final map = ShadowMap(cgl, 2, 2, 1, 9);
     expect(cgl.programs.created, hasLength(1));
     expect(cgl.textures.created, hasLength(2));
     expect(cgl.framebuffers.created, hasLength(1));
@@ -214,11 +212,11 @@ void main() {
     () {
       final (cgl, gl) = _context();
       for (final create in <void Function()>[
-        () => shadows.ShadowMap(cgl, 0, 2, 1, 9),
-        () => shadows.ShadowMap(cgl, 2, -1, 1, 9),
-        () => shadows.ShadowMap(cgl, 2, 2, 0, 9),
-        () => shadows.ShadowMap(cgl, 2, 2, 1, double.infinity),
-        () => shadows.ShadowMap(cgl, 2, 2, 9, 1),
+        () => ShadowMap(cgl, 0, 2, 1, 9),
+        () => ShadowMap(cgl, 2, -1, 1, 9),
+        () => ShadowMap(cgl, 2, 2, 0, 9),
+        () => ShadowMap(cgl, 2, 2, 1, double.infinity),
+        () => ShadowMap(cgl, 2, 2, 9, 1),
       ]) {
         expect(create, throwsArgumentError);
       }
@@ -235,10 +233,7 @@ void main() {
     final texture = target.colorTexture!;
     cgl.bindTexture(glTexture2D, texture.getTexture());
     cgl.failProgram = true;
-    expect(
-      () => shadows.ShadowMap(cgl, 2, 2, 1, 9),
-      throwsA(same(cgl.failure)),
-    );
+    expect(() => ShadowMap(cgl, 2, 2, 1, 9), throwsA(same(cgl.failure)));
     _expectHandle(cgl.getParameter(glDrawFramebufferBinding), previous);
     _expectHandle(cgl.getParameter(glReadFramebufferBinding), previous);
     _expectHandle(cgl.getParameter(glTextureBinding2D), texture.getTexture());
@@ -249,7 +244,7 @@ void main() {
 
   test('ShadowMap disposal attempts framebuffer cleanup after program deletion throws', () {
     final (cgl, gl) = _context();
-    final map = shadows.ShadowMap(cgl, 2, 2, 1, 9);
+    final map = ShadowMap(cgl, 2, 2, 1, 9);
     final texture = map.getMapTexture();
     cgl.failProgramDelete = true;
     expect(map.dispose, throwsA(same(cgl.failure)));
@@ -260,8 +255,8 @@ void main() {
 
   test('Unused and empty-viewport shadow visualizers create no resources', () {
     final (cgl, gl) = _context();
-    final map = shadows.ShadowMap(cgl, 2, 2, 1, 9);
-    final visualizer = debug.ShadowMapVisualizer(map);
+    final map = ShadowMap(cgl, 2, 2, 1, 9);
+    final visualizer = ShadowMapVisualizer(map);
     expect(visualizer.isInitialized, isFalse);
     visualizer.setViewport(0, 0, 0, 2);
     visualizer.draw();
@@ -282,16 +277,16 @@ void main() {
     final program = RenderProgram(
       'caster',
       cgl,
-      shadows.shadowVertexShaderDepth,
-      shadows.shadowFragmentShaderDepth,
+      shadowVertexShaderDepth,
+      shadowFragmentShaderDepth,
     );
     final md = program.makeMeshData('caster triangle', glTriangles)
       ..addVertices(Float32List.fromList([-1, -1, 0, 3, -1, 0, -1, 3, 0]))
       ..addFaces([0, 1, 2]);
     final material = Material('caster');
     final caster = MeshNode('caster', md, material);
-    final map = shadows.ShadowMap(cgl, 2, 2, 1, 9)..addShadowCaster(caster);
-    final visualizer = debug.ShadowMapVisualizer(map);
+    final map = ShadowMap(cgl, 2, 2, 1, 9)..addShadowCaster(caster);
+    final visualizer = ShadowMapVisualizer(map);
     map.compute(vm.Matrix4.identity());
     visualizer.draw();
     final shaded = _pixel(cgl);
@@ -317,8 +312,8 @@ void main() {
       'Shadow visualization restores sampling state (draw failure=$failDraw)',
       () {
         final (cgl, gl) = _context();
-        final map = shadows.ShadowMap(cgl, 2, 2, 1, 9);
-        final visualizer = debug.ShadowMapVisualizer(map);
+        final map = ShadowMap(cgl, 2, 2, 1, 9);
+        final visualizer = ShadowMapVisualizer(map);
         map.compute(vm.Matrix4.identity());
         // Initialize before installing sentinel state to cover repeated draws.
         visualizer.draw();
@@ -377,8 +372,8 @@ void main() {
     'Lazy shadow visualizer creation failure releases resources and can retry',
     () {
       final (cgl, gl) = _context();
-      final map = shadows.ShadowMap(cgl, 2, 2, 1, 9);
-      final visualizer = debug.ShadowMapVisualizer(map);
+      final map = ShadowMap(cgl, 2, 2, 1, 9);
+      final visualizer = ShadowMapVisualizer(map);
       cgl.failSamplerParameter = true;
       expect(visualizer.draw, throwsA(same(cgl.failure)));
       expect(visualizer.isInitialized, isFalse);
@@ -400,8 +395,8 @@ void main() {
 
   test('Disposed shadow map prevents lazy debug allocation', () {
     final (cgl, gl) = _context();
-    final map = shadows.ShadowMap(cgl, 2, 2, 1, 9);
-    final visualizer = debug.ShadowMapVisualizer(map);
+    final map = ShadowMap(cgl, 2, 2, 1, 9);
+    final visualizer = ShadowMapVisualizer(map);
     map.dispose();
     expect(visualizer.draw, throwsStateError);
     expect(cgl.programs.created, hasLength(1));
@@ -423,7 +418,7 @@ void main() {
           name: 'directional',
           vertices: 74,
           indices: 74,
-          update: (mesh, offset) => debug.updateDirectionalLightVisualizer(
+          update: (mesh, offset) => updateDirectionalLightVisualizer(
             mesh,
             1,
             0.25,
@@ -434,7 +429,7 @@ void main() {
           name: 'spot',
           vertices: 10,
           indices: 42,
-          update: (mesh, offset) => debug.updateSpotLightVisualizer(
+          update: (mesh, offset) => updateSpotLightVisualizer(
             mesh,
             vm.Vector3(offset, 0, 0),
             vm.Vector3(0, 0, -1),
@@ -446,21 +441,15 @@ void main() {
           name: 'point rays',
           vertices: 13,
           indices: 24,
-          update: (mesh, offset) => debug.updatePointLightVisualizer(
-            mesh,
-            vm.Vector3(offset, 0, 0),
-            0.5,
-          ),
+          update: (mesh, offset) =>
+              updatePointLightVisualizer(mesh, vm.Vector3(offset, 0, 0), 0.5),
         ),
         (
           name: 'point rays and faces',
           vertices: 13,
           indices: 144,
-          update: (mesh, offset) => debug.updatePointLightVisualizer2(
-            mesh,
-            vm.Vector3(offset, 0, 0),
-            0.5,
-          ),
+          update: (mesh, offset) =>
+              updatePointLightVisualizer2(mesh, vm.Vector3(offset, 0, 0), 0.5),
         ),
       ]) {
     test(
@@ -469,7 +458,7 @@ void main() {
         final (cgl, gl) = _context();
         final program = _lines(cgl);
         addTearDown(program.dispose);
-        final mesh = debug.emptyLightVisualizer(program, fixture.name);
+        final mesh = emptyLightVisualizer(program, fixture.name);
         addTearDown(mesh.dispose);
         final placeholder = mesh.getBuffer(aPosition);
         fixture.update(mesh, 0);
@@ -544,7 +533,7 @@ void main() {
         near: 0.1,
         far: 10,
       );
-      final visualizer = debug.LightVisualizer(program, material, point);
+      final visualizer = LightVisualizer(program, material, point);
       addTearDown(visualizer.dispose);
       final node = visualizer.mesh;
       final mesh = node.mesh;
@@ -600,13 +589,13 @@ void main() {
             vm.Matrix4.identity(),
           ),
         ];
-        final skeleton = debug.BoneVisualizer(
+        final skeleton = BoneVisualizer(
           program,
           material,
           bones,
           SkeletalAnimation('idle', 1, 2),
         );
-        final light = debug.LightVisualizer(
+        final light = LightVisualizer(
           program,
           material,
           PointLight(
@@ -656,11 +645,11 @@ void main() {
         final (cgl, gl) = _context();
         final program = _lines(cgl);
         final material = Material('wireframe');
-        final skeleton = debug.BoneVisualizer(program, material, [
+        final skeleton = BoneVisualizer(program, material, [
           Bone('root', 0, -1, vm.Matrix4.identity(), vm.Matrix4.identity()),
           Bone('child', 1, 0, vm.Matrix4.identity(), vm.Matrix4.identity()),
         ], SkeletalAnimation('idle', 1, 2));
-        final light = debug.LightVisualizer(
+        final light = LightVisualizer(
           program,
           material,
           PointLight(
@@ -689,7 +678,7 @@ void main() {
 
   test('FpsPanel uses the actual elapsed sampling interval', () {
     final root = web.HTMLDivElement();
-    final panel = debug.FpsPanel(root, 'blue', 'gray');
+    final panel = FpsPanel(root, 'blue', 'gray');
     addTearDown(panel.dispose);
     panel.updateFrameCount(500);
     panel.updateFrameCount(2500);
@@ -703,8 +692,8 @@ void main() {
       final originalStyle = root.style.cssText;
       final sibling = web.HTMLSpanElement()..textContent = 'keep';
       root.appendChild(sibling);
-      final stats = debug.StatsPanel(root, 'blue', 'gray');
-      final fps = debug.FpsPanel(root, 'blue', 'gray');
+      final stats = StatsPanel(root, 'blue', 'gray');
+      final fps = FpsPanel(root, 'blue', 'gray');
       expect(root.children.length, 3);
       expect(root.style.cssText, originalStyle);
       fps.updateFrameCount(1000, '<b>frame</b>');

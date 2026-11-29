@@ -24,7 +24,7 @@ final ShaderObject shadowFragmentShaderDepth = ShaderObject('ShadowMapF')
 /// Owns the framebuffer, its attachments, and the shadow generation program.
 ///
 /// Casters are borrowed. Construction creates no debug geometry, program or
-/// sampler; use `ShadowMapVisualizer` from `debug.dart` to inspect the depth map.
+/// sampler; use `ShadowMapVisualizer` to inspect the depth map.
 /// Call [dispose] after borrowers have finished using [getMapTexture].
 class ShadowMap {
   ShadowMap(

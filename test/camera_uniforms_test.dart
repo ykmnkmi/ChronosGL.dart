@@ -3,7 +3,6 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:chronosgl/camera.dart' as cameras;
 import 'package:chronosgl/chronosgl.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
@@ -19,8 +18,8 @@ void expectMatrix(vm.Matrix4 actual, vm.Matrix4 expected) {
 void main() {
   for (final orthographic in [false, true]) {
     final kind = orthographic ? 'orthographic' : 'perspective';
-    cameras.Camera makeCamera() => orthographic
-        ? cameras.OrthographicCamera(
+    Camera makeCamera() => orthographic
+        ? OrthographicCamera(
             left: -4,
             right: 4,
             bottom: -3,
@@ -28,10 +27,10 @@ void main() {
             near: -1,
             far: 100,
           )
-        : cameras.PerspectiveCamera(near: 1, far: 100);
+        : PerspectiveCamera(near: 1, far: 100);
 
-    void changeProjection(cameras.Camera camera) {
-      if (camera is cameras.OrthographicCamera) {
+    void changeProjection(Camera camera) {
+      if (camera is OrthographicCamera) {
         camera.setProjection(
           left: -8,
           right: 6,
@@ -41,7 +40,7 @@ void main() {
           far: 200,
         );
       } else {
-        (camera as cameras.PerspectiveCamera).setProjection(
+        (camera as PerspectiveCamera).setProjection(
           fovYRadians: 0.8,
           aspectRatio: 1.5,
           near: 0.5,

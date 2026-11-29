@@ -1,13 +1,16 @@
+@TestOn('chrome')
+library;
+
 import 'dart:math' as math;
 
-import 'package:chronosgl/camera.dart';
+import 'package:chronosgl/chronosgl.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 import '../example/torusknot_camera/torus_knot_controls.dart';
 
-// The example supplies torusKnotGetPos from its browser-facing geometry import.
-// An independent sampler keeps these trajectory/camera checks usable on the VM.
+// The example supplies torusKnotGetPos from the public package import.
+// An independent sampler keeps these trajectory/camera checks self-contained.
 void sampleTorus(double parameter, vm.Vector3 out) {
   final radial = 10 * (2 + math.cos(3 * parameter));
   out.setValues(

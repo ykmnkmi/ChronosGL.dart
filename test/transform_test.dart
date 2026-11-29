@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:chronosgl/core.dart';
+import 'package:chronosgl/src/core/transform.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 

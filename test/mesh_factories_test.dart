@@ -6,7 +6,6 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:chronosgl/chronosgl.dart';
-import 'package:chronosgl/mesh.dart' as factories;
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 import 'package:web/web.dart' as web;
@@ -86,7 +85,7 @@ void main() {
   for (final normals in [false, true]) {
     test('cube forwards dimensions, UV bounds and normals=$normals', () {
       expectGeometry(
-        factories.shapeCube(
+        shapeCube(
           program,
           x: 2,
           y: 3,
@@ -112,7 +111,7 @@ void main() {
 
     test('wedge forwards dimensions, UV bounds and normals=$normals', () {
       expectGeometry(
-        factories.shapeWedge(
+        shapeWedge(
           program,
           x: 2,
           y: 3,
@@ -138,14 +137,14 @@ void main() {
 
     test('cylinder forwards radii, height, divisions and normals=$normals', () {
       expectGeometry(
-        factories.shapeCylinder(program, 1.5, 2.5, 7, 9, normals),
+        shapeCylinder(program, 1.5, 2.5, 7, 9, normals),
         cylinderGeometry(1.5, 2.5, 7, 9, normals),
       );
     });
 
     test('icosahedron forwards subdivisions, scale and normals=$normals', () {
       expectGeometry(
-        factories.shapeIcosahedron(
+        shapeIcosahedron(
           program,
           subdivisions: 1,
           scale: 2.5,
@@ -161,7 +160,7 @@ void main() {
 
     test('torus knot forwards curve, tube and normals=$normals', () {
       expectGeometry(
-        factories.shapeTorusKnot(
+        shapeTorusKnot(
           program,
           radius: 3,
           tubeRadius: 0.7,
@@ -189,7 +188,7 @@ void main() {
   for (final wrap in [false, true]) {
     test('torus knot forwards wrap=$wrap, omitted UVs and reversed faces', () {
       expectGeometry(
-        factories.shapeTorusKnot(
+        shapeTorusKnot(
           program,
           segmentsR: 7,
           segmentsT: 5,
@@ -209,14 +208,11 @@ void main() {
   }
 
   test('quad forwards fractional half extent', () {
-    expectGeometry(factories.shapeQuad(program, 2.5), quadGeometry(2.5));
+    expectGeometry(shapeQuad(program, 2.5), quadGeometry(2.5));
   });
 
   test('grid forwards distinct subdivision counts and full axis lengths', () {
-    expectGeometry(
-      factories.shapeGrid(program, 2, 3, 7, 11),
-      gridGeometry(2, 3, 7, 11),
-    );
+    expectGeometry(shapeGrid(program, 2, 3, 7, 11), gridGeometry(2, 3, 7, 11));
   });
 
   test(

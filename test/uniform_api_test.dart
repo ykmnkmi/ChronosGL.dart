@@ -3,9 +3,7 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:chronosgl/render.dart';
-import 'package:chronosgl/shaders.dart';
-import 'package:chronosgl/webgl.dart';
+import 'package:chronosgl/chronosgl.dart';
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 import 'package:web/web.dart' as web;

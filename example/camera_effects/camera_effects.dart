@@ -5,7 +5,6 @@ import 'package:web/web.dart' as web;
 import 'package:vector_math/vector_math.dart' as vm;
 
 import 'package:chronosgl/chronosgl.dart';
-import 'package:chronosgl/debug.dart';
 
 import '../shared/lifetime.dart';
 

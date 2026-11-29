@@ -1,8 +1,8 @@
 @TestOn('chrome')
 library;
 
-import 'package:chronosgl/camera.dart' as cameras;
 import 'package:chronosgl/chronosgl.dart';
+import 'package:chronosgl/src/camera/projection.dart' as cameras;
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
@@ -14,7 +14,7 @@ void expectMatrix(vm.Matrix4 actual, vm.Matrix4 expected) {
 }
 
 void main() {
-  test('public imports expose the same standalone projection types', () {
+  test('the public library re-exports the internal projection types', () {
     final Projection perspective = cameras.PerspectiveProjection(
       near: 1,
       far: 11,

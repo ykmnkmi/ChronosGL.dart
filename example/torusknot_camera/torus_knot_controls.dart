@@ -1,4 +1,4 @@
-import 'package:chronosgl/camera.dart';
+import 'package:chronosgl/chronosgl.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 /// Example-owned motion through a torus knot, independent of camera projection.

@@ -1,4 +1,5 @@
-import 'package:chronosgl/shaders.dart';
+import 'package:chronosgl/src/core/shader_object.dart';
+import 'package:chronosgl/src/shader/lib.dart';
 import 'package:test/test.dart';
 
 void main() {

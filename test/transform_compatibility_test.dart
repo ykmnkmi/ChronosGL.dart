@@ -2,12 +2,12 @@
 library;
 
 import 'package:chronosgl/chronosgl.dart';
-import 'package:chronosgl/core.dart' as math_core;
+import 'package:chronosgl/src/core/transform.dart' as math_core;
 import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 void main() {
-  test('public aggregate and math entry point export the same Transform', () {
+  test('the public library re-exports the internal Transform type', () {
     final Transform transform = math_core.Transform()..setPosition(1, 2, 3);
     expect(transform.matrix.getTranslation().storage, orderedEquals([1, 2, 3]));
   });
