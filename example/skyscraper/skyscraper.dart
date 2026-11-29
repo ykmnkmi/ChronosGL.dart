@@ -9,25 +9,25 @@ import '../shared/shaders.dart';
 
 final lifetime = ExampleLifetime();
 
-final ShaderObject skyScraperVertexShader = ShaderObject.vertex("SkyScraperV")
+final ShaderObject skyScraperVertexShader = ShaderObject.vertex('SkyScraperV')
   ..addAttributeVars([aPosition, aTexUV])
   ..addVaryingVars([vPosition, vTexUV])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
   ..setBody([
-    """
+    '''
 void main() {     
     $stdVertexBody
     $vPosition = $aPosition;
     $vTexUV = $aTexUV;
 }
-""",
+''',
   ]);
 
 final ShaderObject skyScraperFragmentShader =
-    ShaderObject.fragment("SkyScraperF")
+    ShaderObject.fragment('SkyScraperF')
       ..addVaryingVars([vPosition, vTexUV])
       ..setBody([
-        """
+        '''
 void main() {      
       // the step finds the windows
       // multiplying the tex coord with 11 gives it a black column on the right side but with artifacts
@@ -43,15 +43,15 @@ void main() {
       //                       mod(vPosition.y*20.0,2.0),
       //                       mod(vPosition.z*10.0,2.0), 1. );
 }
-""",
+''',
       ]);
 
 void main() {
   final fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -64,7 +64,7 @@ void main() {
     OrbitControls.forCamera(camera: camera, eventTarget: canvas, radius: 25),
   );
   final perspective = CameraUniforms(camera);
-  final phase = lifetime.ownPass(RenderPass("main", cgl));
+  final phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -76,10 +76,10 @@ void main() {
 
   final sceneBuilding = lifetime.ownBatch(
     RenderBatch(
-      "building",
+      'building',
       lifetime.own(
         RenderProgram(
-          "building",
+          'building',
           cgl,
           skyScraperVertexShader,
           skyScraperFragmentShader,
@@ -92,16 +92,16 @@ void main() {
 
   final sceneSky = lifetime.ownBatch(
     RenderBatch(
-      "sky",
+      'sky',
       lifetime.own(
-        RenderProgram("sky", cgl, demoVertexShader, demoFragmentShader),
+        RenderProgram('sky', cgl, demoVertexShader, demoFragmentShader),
       ),
       [perspective],
     ),
   );
   phase.add(sceneSky);
 
-  final mat = lifetime.own(Material("mat"));
+  final mat = lifetime.own(Material('mat'));
   // Sky Sphere
   final md = lifetime.own(shapeIcosahedron(sceneSky.program, subdivisions: 3));
   //..multiplyVertices(100);
@@ -126,7 +126,7 @@ void main() {
     uvs[i].setFrom(q);
   }
   final house = lifetime.own(
-    uploadGeometry("house", sceneBuilding.program, gb),
+    uploadGeometry('house', sceneBuilding.program, gb),
   );
 
   for (int x = -10; x < 10; x += 4) {

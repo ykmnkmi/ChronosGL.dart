@@ -9,7 +9,7 @@ import 'package:chronosgl/src/shader/lib.dart';
 
 void main(List<String> args) {
   if (args.length != 1) {
-    throw "no args give";
+    throw 'no args give';
   }
   switch (args[0]) {}
 

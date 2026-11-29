@@ -1,4 +1,4 @@
-import "dart:async";
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:math' as math;
 
@@ -14,9 +14,9 @@ final lifetime = ExampleLifetime();
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -40,11 +40,11 @@ void main() {
   );
 
   final RenderProgram progCube = lifetime.own(
-    RenderProgram("solid", cgl, cubeMapVertexShader, cubeMapFragmentShader),
+    RenderProgram('solid', cgl, cubeMapVertexShader, cubeMapFragmentShader),
   );
 
   // The Skybox and the cube use the same material
-  final Material mat = lifetime.own(Material("cubemap"))
+  final Material mat = lifetime.own(Material('cubemap'))
     ..setUniform(uModelMatrix, vm.Matrix4.identity());
   final GpuMesh mdCube = lifetime.own(
     shapeCube(progCube, x: 2.0, y: 2.0, z: 2.0),
@@ -55,7 +55,7 @@ void main() {
 
   final RenderProgram progStars = lifetime.own(
     RenderProgram(
-      "stars",
+      'stars',
       cgl,
       pointSpritesVertexShader,
       pointSpritesFragmentShader,
@@ -90,14 +90,14 @@ void main() {
 
   onFrame = animate.toJS;
 
-  List<Future<Object>> futures = loadCubeImages("skybox_", ".png");
+  List<Future<Object>> futures = loadCubeImages('skybox_', '.png');
 
   Future.wait(futures).then((list) {
     if (lifetime.isDisposed) return;
     Texture cubeTex = lifetime.own(
       CubeTexture.fromImages(
         context: cgl,
-        name: "stars",
+        name: 'stars',
         images: list.cast<web.HTMLImageElement>(),
       ),
     );

@@ -16,8 +16,8 @@ const double kMinDistance = 0.2;
 
 final vm.Vector3 kVecOutOfBounds = vm.Vector3.all(kMaxDistance * 100.0);
 
-const String uSources = "uSources";
-const String uSinks = "uSinks";
+const String uSources = 'uSources';
+const String uSinks = 'uSinks';
 
 final web.HTMLSelectElement gParticles =
     web.document.querySelector('#particles') as web.HTMLSelectElement;
@@ -25,7 +25,7 @@ final web.HTMLSelectElement gParticles =
 final web.HTMLInputElement gCpuCompute =
     web.document.querySelector('#cpucompute') as web.HTMLInputElement;
 
-final ShaderObject particleVertexShader = ShaderObject.vertex("ParticleV")
+final ShaderObject particleVertexShader = ShaderObject.vertex('ParticleV')
   ..addAttributeVars([aPosition])
   ..addUniformVars([
     uPerspectiveViewMatrix,
@@ -36,7 +36,7 @@ final ShaderObject particleVertexShader = ShaderObject.vertex("ParticleV")
   ])
   ..addTransformVars([tPosition])
   ..setBody([
-    """
+    '''
 const float kMaxDistance = $kMaxDistance;
 const float kMinDistance = $kMinDistance;
 const float dt = 0.06;
@@ -88,20 +88,20 @@ void main() {
     // new position for next round
     $tPosition = Update($aPosition, gl_Position.xyz);
 }
-""",
+''',
   ]);
 
-final ShaderObject particleFragmentShader = ShaderObject.fragment("ParticleF")
+final ShaderObject particleFragmentShader = ShaderObject.fragment('ParticleF')
   ..addUniformVars([uTexture])
   ..setBody([
-    """
+    '''
 void main() {
       $oFragColor = texture( $uTexture,  gl_PointCoord);
 }
-""",
+''',
   ]);
 
-String dumpVec(vm.Vector3 v) => "${v.x} ${v.y} ${v.z}";
+String dumpVec(vm.Vector3 v) => '${v.x} ${v.y} ${v.z}';
 
 // Source or Sink for Ions. Can move themselves - currently not used.
 class Pole {
@@ -112,7 +112,7 @@ class Pole {
   vm.Vector3 pos() => _pos;
 
   @override
-  String toString() => "POLE: ${dumpVec(_pos)}";
+  String toString() => 'POLE: ${dumpVec(_pos)}';
 }
 
 // Particle emitted from a Source Pole and heading towards a Sink Pole.
@@ -159,7 +159,7 @@ class Ion {
   }
 
   @override
-  String toString() => "ION: ${dumpVec(_pos)}";
+  String toString() => 'ION: ${dumpVec(_pos)}';
 }
 
 vm.Vector3 randomVector(math.Random rng, double d) {
@@ -204,18 +204,18 @@ void extractIonPos(List<Ion> ions, Float32List out) {
 void main() {
   introduceNewShaderVar(
     uSources,
-    const ShaderVarDesc(varTypeVec3, "", arraySize: 5),
+    const ShaderVarDesc(varTypeVec3, '', arraySize: 5),
   );
   introduceNewShaderVar(
     uSinks,
-    const ShaderVarDesc(varTypeVec3, "", arraySize: 5),
+    const ShaderVarDesc(varTypeVec3, '', arraySize: 5),
   );
 
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -247,7 +247,7 @@ void main() {
 
   final RenderProgram programJS = lifetime.own(
     RenderProgram.create(
-      name: "CPU",
+      name: 'CPU',
       context: cgl,
       vertexShader: pointSpritesVertexShader,
       fragmentShader: pointSpritesFragmentShader,
@@ -255,14 +255,14 @@ void main() {
   );
   final RenderProgram programGPU = lifetime.own(
     RenderProgram.create(
-      name: "GPU",
+      name: 'GPU',
       context: cgl,
       vertexShader: particleVertexShader,
       fragmentShader: particleFragmentShader,
     ),
   );
   final int bindingIndex = programGPU.getTransformBindingIndex(tPosition);
-  print("@@@@ $bindingIndex");
+  print('@@@@ $bindingIndex');
 
   final List<Pole> srcPoles = makeRowOfPoles(
     [2.0, 1.0, 0.0, -1.0, -2.0],
@@ -282,30 +282,30 @@ void main() {
   extractIonPos(ions, ionsPos);
 
   // JS version setup
-  Material matJS = lifetime.own(Material.transparent("stars", blendEquationMix))
+  Material matJS = lifetime.own(Material.transparent('stars', blendEquationMix))
     ..setUniform(uTexture, createParticleTexture(cgl))
     ..setUniform(uModelMatrix, vm.Matrix4.identity())
     ..setUniform(uPointSize, 200.0);
-  GpuMesh mdJS = lifetime.own(programJS.makeGpuMesh("mdJS", glPoints))
+  GpuMesh mdJS = lifetime.own(programJS.makeGpuMesh('mdJS', glPoints))
     ..addVertices(ionsPos);
 
   // GPU version setup
   Material matGPU =
-      lifetime.own(Material.transparent("stars", blendEquationMix))
+      lifetime.own(Material.transparent('stars', blendEquationMix))
         ..setUniform(uTexture, createParticleTexture(cgl))
         ..setUniform(uModelMatrix, vm.Matrix4.identity())
         ..setUniform(uPointSize, 200.0)
         ..setUniform(uSources, extractPolePos(srcPoles))
         ..setUniform(uSinks, extractPolePos(dstPoles));
 
-  GpuMesh mdOut = lifetime.own(programGPU.makeGpuMesh("ionsOut", glPoints))
+  GpuMesh mdOut = lifetime.own(programGPU.makeGpuMesh('ionsOut', glPoints))
     ..addVertices(ionsPos);
-  GpuMesh mdIn = lifetime.own(programGPU.makeGpuMesh("ionsIn", glPoints))
+  GpuMesh mdIn = lifetime.own(programGPU.makeGpuMesh('ionsIn', glPoints))
     ..addVertices(ionsPos);
 
   void resizeIons(web.Event? ev) {
     int n = int.parse(gParticles.value);
-    print("resize to $n ions");
+    print('resize to $n ions');
     ions.clear();
     for (int i = 0; i < n; i++) {
       Ion ion = Ion(randomVector(rng, kMaxDistance * 100.0));

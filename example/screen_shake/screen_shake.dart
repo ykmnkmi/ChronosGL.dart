@@ -15,12 +15,12 @@ final lifetime = ExampleLifetime();
 // uPerspectiveViewMatrix
 // uPerspectiveViewMatrix will be provided by the Material object `materialBasic`
 // uModelMatrix will be provided by the Material object `materialBasic`
-final ShaderObject demoVertexShader = ShaderObject.vertex("demoVertexShader")
+final ShaderObject demoVertexShader = ShaderObject.vertex('demoVertexShader')
   ..addAttributeVars([aPosition])
   ..addVaryingVars([vColor])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
   ..setBody([
-    """
+    '''
 void main() {
     gl_Position = $uPerspectiveViewMatrix *
                   $uModelMatrix *
@@ -29,18 +29,18 @@ void main() {
     $vColor.g = cos($aPosition.y)/2.0+0.5;
     $vColor.b = sin($aPosition.z)/2.0+0.5;
 }
-""",
+''',
   ]);
 
 final ShaderObject demoFragmentShader =
-    ShaderObject.fragment("demoFragmentShader")
+    ShaderObject.fragment('demoFragmentShader')
       ..addVaryingVars([vColor])
       ..setBody([
-        """
+        '''
 void main() {
     $oFragColor.rgb = $vColor;
 }
-    """,
+    ''',
       ]);
 
 void randomPointOnUnitSphere(vm.Vector3 out, math.Random rng) {
@@ -107,7 +107,7 @@ void main() {
   // Create the main shader program for displaying the torus.
   final RenderProgram prog = lifetime.own(
     RenderProgram.create(
-      name: "basic",
+      name: 'basic',
       context: cgl,
       vertexShader: demoVertexShader,
       fragmentShader: demoFragmentShader,
@@ -116,7 +116,7 @@ void main() {
 
   // Create the Material, basically a container for uniforms, which provides
   // uModelMatrix and controls basic settings for depth buffers and blending.
-  final Material material = lifetime.own(Material("torus-mat"))
+  final Material material = lifetime.own(Material('torus-mat'))
     ..setUniform(uModelMatrix, vm.Matrix4.identity());
   // Make a torus and add it to the first program providing the
   // aPosition attribute.
@@ -128,7 +128,7 @@ void main() {
   // hidden in the library functions.
   final RenderProgram progSprites = lifetime.own(
     RenderProgram.create(
-      name: "basic",
+      name: 'basic',
       context: cgl,
       vertexShader: pointSpritesVertexShader,
       fragmentShader: pointSpritesFragmentShader,

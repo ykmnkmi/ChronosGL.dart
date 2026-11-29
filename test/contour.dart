@@ -57,13 +57,13 @@ void drawMovement(
 
 void clearCanvas() {
   gContext
-    ..fillStyle = "red".toJS
+    ..fillStyle = 'red'.toJS
     ..fillRect(0, 0, gWidth, gHeight);
 }
 
 Map<String, List<vm.Vector2>> gContours = {
-  "Building": data.makeContour(data.buildingData, 4.0, 16.0, -600.0, -70.0),
-  "Bird": data.makeContour(data.birdData, 40.0, 40.0, 12.0, 12.0),
+  'Building': data.makeContour(data.buildingData, 4.0, 16.0, -600.0, -70.0),
+  'Bird': data.makeContour(data.birdData, 40.0, 40.0, 12.0, 12.0),
 };
 
 Map<String, List<vm.Vector2>> gGradients = {};
@@ -78,16 +78,16 @@ void main() {
   void animate(double timeMs) {
     clearCanvas();
     web.window.requestAnimationFrame(onFrame);
-    String k = "Building";
+    String k = 'Building';
     List<vm.Vector2> c = gContours[k]!;
     List<vm.Vector2> g = gGradients[k]!;
-    drawContour(c, "blue");
-    drawMovement(c, g, 50.0, "green");
+    drawContour(c, 'blue');
+    drawMovement(c, g, 50.0, 'green');
     List<vm.Vector2> scaled = List.generate(c.length, (i) => vm.Vector2.zero());
     for (int i = 0; i < c.length; ++i) {
       scaled[i] = c[i] + g[i].scaled(gScale.valueAsNumber);
     }
-    drawContour(scaled, "yellow");
+    drawContour(scaled, 'yellow');
   }
 
   onFrame = animate.toJS;

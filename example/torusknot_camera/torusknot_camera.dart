@@ -64,7 +64,7 @@ GpuMesh torusKnotWithCustumUV(RenderProgram program) {
 
   gb.addAttributesVector2(aTexUV, uvs);
 
-  return lifetime.own(uploadGeometry("torusknot", program, gb));
+  return lifetime.own(uploadGeometry('torusknot', program, gb));
 }
 
 void addHexagonalWireframeCenters(GeometryBuilder gb) {
@@ -131,7 +131,7 @@ class SceneStars extends SimpleScene {
   SceneStars(ChronosGL cgl, int num, double dim) {
     program = lifetime.own(
       RenderProgram.create(
-        name: "stars",
+        name: 'stars',
         context: cgl,
         vertexShader: pointSpritesVertexShader,
         fragmentShader: pointSpritesFragmentShader,
@@ -150,15 +150,15 @@ class SceneTextured extends SimpleScene {
     canvas2d = web.document.querySelector('#texture') as web.HTMLCanvasElement;
     updateTorusTexture(0.0, canvas2d);
     generatedTexture = lifetime.own(
-      ImageTexture.fromCanvas(context: cgl, name: "gen", canvas: canvas2d),
+      ImageTexture.fromCanvas(context: cgl, name: 'gen', canvas: canvas2d),
     );
-    mat = lifetime.own(Material.transparent("torus", blendEquationMix))
+    mat = lifetime.own(Material.transparent('torus', blendEquationMix))
       ..setUniform(uTexture, generatedTexture)
       ..setUniform(uModelMatrix, vm.Matrix4.identity())
       ..setUniform(uColor, vm.Vector3.zero());
     program = lifetime.own(
       RenderProgram.create(
-        name: "textured",
+        name: 'textured',
         context: cgl,
         vertexShader: texturedVertexShader,
         fragmentShader: texturedFragmentShader,
@@ -180,7 +180,7 @@ class SceneTextured extends SimpleScene {
 
 class SceneWireframe extends SimpleScene {
   SceneWireframe(ChronosGL cgl, GeometryBuilder torus) {
-    mat = lifetime.own(Material("wf"))
+    mat = lifetime.own(Material('wf'))
       ..setUniform(uModelMatrix, vm.Matrix4.identity())
       //..setUniform(uWidth, 1.5)
       ..forceUniform(cBlendEquation, blendEquationStandard)
@@ -190,14 +190,14 @@ class SceneWireframe extends SimpleScene {
 
     program = lifetime.own(
       RenderProgram.create(
-        name: "wf",
+        name: 'wf',
         context: cgl,
         vertexShader: wireframeVertexShader,
         fragmentShader: wireframeFragmentShader,
       ),
     );
 
-    mesh = lifetime.own(uploadGeometry("wf", program, torus));
+    mesh = lifetime.own(uploadGeometry('wf', program, torus));
   }
 
   factory SceneWireframe.quad(ChronosGL cgl) {
@@ -275,20 +275,20 @@ void main() {
       sceneStars.draw(cgl, timeMs, perspective);
 
       switch (modeInput.value) {
-        case "texture":
+        case 'texture':
           sceneTextures.draw(cgl, timeMs, perspective);
           break;
-        case "rectangles":
+        case 'rectangles':
           sceneQuad.draw(cgl, timeMs, perspective);
           break;
-        case "triangles":
+        case 'triangles':
           sceneTriangle.draw(cgl, timeMs, perspective);
           break;
-        case "hexagons":
+        case 'hexagons':
           sceneHexagon.draw(cgl, timeMs, perspective);
           break;
         default:
-          print("unexpected mode ${modeInput.value}");
+          print('unexpected mode ${modeInput.value}');
       }
     }
     lifetime.requestAnimationFrame(onFrame);

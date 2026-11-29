@@ -10,29 +10,29 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-final ShaderObject demoVertexShader = ShaderObject.vertex("demoVertexShader")
+final ShaderObject demoVertexShader = ShaderObject.vertex('demoVertexShader')
   ..addAttributeVars([aPosition, aPointSize, aColor])
   ..addVaryingVars([vColor])
   ..setBody([
-    """
+    '''
 void main(void) {
     gl_Position = vec4($aPosition.xy, 0.0, 1.0);
     gl_PointSize = $aPointSize;
     $vColor = $aColor;
 }
-""",
+''',
   ]);
 
 final ShaderObject demoFragmentShader =
-    ShaderObject.fragment("demoFragmentShader")
+    ShaderObject.fragment('demoFragmentShader')
       ..addVaryingVars([vColor])
       ..setBody([
-        """
+        '''
 void main(void) {
     float r = length(gl_PointCoord.xy - vec2(0.5, 0.5));
     $oFragColor.rgb = r*r < 0.2 ? $vColor : vec3(0.0, 0.0, 0.0);
 }
-""",
+''',
       ]);
 
 final vm.Vector2 middle = vm.Vector2(0.5, 0.5);
@@ -192,7 +192,7 @@ class Gamepad {
       gp = p;
       break;
     }
-    print("polling");
+    print('polling');
     if (gp != null) {
       List<bool> bs = [];
       for (final b in gp.buttons.toDart) {
@@ -200,7 +200,7 @@ class Gamepad {
       }
       final axes = gp.axes.toDart.map((axis) => axis.toDartDouble).toList();
       info.style.whiteSpace = 'pre-line';
-      info.textContent = "${gp.id}\naxes: $axes\nbuttons: $bs";
+      info.textContent = '${gp.id}\naxes: $axes\nbuttons: $bs';
     }
 
     // x = _gp!.axes[0] + 0.0;
@@ -233,7 +233,7 @@ void handleUseInput(Keyboard input, Gamepad gamepad, List<Sprite> sprites) {
   } else if (input.currentlyPressedKey(Keyboard.down) || gamepad.y > 0.5) {
     sprites[0].brake();
   } else if (input.justPressedKey(Keyboard.space) || gamepad.justPressed) {
-    print("fire");
+    print('fire');
     for (Sprite s in sprites) {
       Sprite ship = sprites[0];
       if (s.isInvisible()) {
@@ -270,7 +270,7 @@ void main() {
   final ChronosGL cgl = ChronosGL.fromCanvas(canvas, antialiasing: false);
   // Create the main shader program for displaying the torus.
   final RenderProgram prog = lifetime.own(
-    RenderProgram("basic", cgl, demoVertexShader, demoFragmentShader),
+    RenderProgram('basic', cgl, demoVertexShader, demoFragmentShader),
   );
 
   final Float32List points = Float32List(3 * (sprites.length + 2));
@@ -281,12 +281,12 @@ void main() {
   extractSpriteSizes(sprites, sizes);
   extractSpriteColors(sprites, colors);
 
-  final GpuMesh mesh = lifetime.own(prog.makeGpuMesh("points", glPoints))
+  final GpuMesh mesh = lifetime.own(prog.makeGpuMesh('points', glPoints))
     ..addVertices(points)
     ..addAttribute(aPointSize, sizes, 1)
     ..addAttribute(aColor, colors, 3);
 
-  Material mat = lifetime.own(Material("nodepth"))
+  Material mat = lifetime.own(Material('nodepth'))
     ..forceUniform(cBlendEquation, blendEquationAdd)
     ..forceUniform(cDepthTest, false)
     ..forceUniform(cDepthWrite, false);

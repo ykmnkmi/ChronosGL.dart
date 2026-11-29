@@ -10,9 +10,9 @@ final lifetime = ExampleLifetime();
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -33,7 +33,7 @@ void main() {
 
   RenderProgram prog = lifetime.own(
     RenderProgram.create(
-      name: "textured",
+      name: 'textured',
       context: cgl,
       vertexShader: solidColorVertexShader,
       fragmentShader: solidColorFragmentShader,
@@ -49,53 +49,53 @@ void main() {
     far: 100,
   );
   final orthographic = CameraUniforms(orthographicCamera);
-  RenderPass phaseOrthograhic = lifetime.ownPass(RenderPass("shadow", cgl));
+  RenderPass phaseOrthograhic = lifetime.ownPass(RenderPass('shadow', cgl));
   RenderBatch sceneOrthographic = lifetime.ownBatch(
-    RenderBatch("objects", prog, [orthographic]),
+    RenderBatch('objects', prog, [orthographic]),
   );
   phaseOrthograhic.add(sceneOrthographic);
 
   final perspective = CameraUniforms(camera);
   RenderPass phasePerspective = lifetime.ownPass(
-    RenderPass("perspective", cgl),
+    RenderPass('perspective', cgl),
   );
   phasePerspective.clearColorBuffer = false;
   RenderBatch scenePerspective = lifetime.ownBatch(
-    RenderBatch("objects", prog, [perspective]),
+    RenderBatch('objects', prog, [perspective]),
   );
   phasePerspective.add(scenePerspective);
 
-  final Material mat1 = lifetime.own(Material("mat1"))
+  final Material mat1 = lifetime.own(Material('mat1'))
     ..setUniform(uColor, colorBlue.toVector3());
-  final Material mat2 = lifetime.own(Material("mat2"))
+  final Material mat2 = lifetime.own(Material('mat2'))
     ..setUniform(uColor, colorRed.toVector3());
-  final Material mat3 = lifetime.own(Material("mat3"))
+  final Material mat3 = lifetime.own(Material('mat3'))
     ..setUniform(uColor, colorGreen.toVector3());
-  final Material mat4 = lifetime.own(Material("mat4"))
+  final Material mat4 = lifetime.own(Material('mat4'))
     ..setUniform(uColor, colorCyan.toVector3());
-  final Material mat5 = lifetime.own(Material("plane"))
+  final Material mat5 = lifetime.own(Material('plane'))
     ..setUniform(uColor, colorGray8.toVector3());
 
   final List<Node> nodes = [
     MeshNode(
-      "sphere",
+      'sphere',
       lifetime.own(shapeIcosahedron(prog, subdivisions: 3)),
       mat1,
     )..setPos(0.0, 0.0, 0.0),
-    MeshNode("cube", lifetime.own(shapeCube(prog)), mat2)
+    MeshNode('cube', lifetime.own(shapeCube(prog)), mat2)
       ..setPos(-5.0, 0.0, -5.0),
     MeshNode(
-      "cylinder",
+      'cylinder',
       lifetime.own(shapeCylinder(prog, 3.0, 6.0, 2.0, 32)),
       mat3,
     )..setPos(5.0, 0.0, -5.0),
     MeshNode(
-      "torus",
+      'torus',
       lifetime.own(shapeTorusKnot(prog, radius: 1.0, tubeRadius: 0.4)),
       mat4,
     )..setPos(5.0, 0.0, 5.0),
     MeshNode(
-      "cube",
+      'cube',
       lifetime.own(shapeCube(prog, x: 20.0, y: 0.1, z: 20.0)),
       mat5,
     )..setPos(0.0, -10.0, 0.0),

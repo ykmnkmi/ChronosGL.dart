@@ -9,18 +9,18 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-String dir = "../asset/leeperrysmith/";
-String modelFile = "${dir}LeePerrySmith.js";
-String normalmapFile = "${dir}Infinite-Level_02_Tangent_SmoothUV.jpg";
-String textureFile = "${dir}Map-COL.jpg";
-String specularmapFile = "${dir}Map-SPEC.jpg";
+String dir = '../asset/leeperrysmith/';
+String modelFile = '${dir}LeePerrySmith.js';
+String normalmapFile = '${dir}Infinite-Level_02_Tangent_SmoothUV.jpg';
+String textureFile = '${dir}Map-COL.jpg';
+String specularmapFile = '${dir}Map-SPEC.jpg';
 
-final ShaderObject vertexShader = ShaderObject.vertex("LightBlinnPhongV")
+final ShaderObject vertexShader = ShaderObject.vertex('LightBlinnPhongV')
   ..addAttributeVars([aPosition, aNormal, aTexUV])
   ..addVaryingVars([vPosition, vNormal, vTexUV])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uNormalMatrix])
   ..setBody([
-    """
+    '''
 void main() {
     vec4 pos = $uModelMatrix * vec4($aPosition, 1.0);
     gl_Position = $uPerspectiveViewMatrix * pos;
@@ -28,16 +28,16 @@ void main() {
     $vNormal = $uNormalMatrix * $aNormal;
     $vTexUV = $aTexUV;
 }
-""",
+''',
   ]);
 
-final ShaderObject fragmentShader = ShaderObject.fragment("LightBlinnPhongF")
+final ShaderObject fragmentShader = ShaderObject.fragment('LightBlinnPhongF')
   ..addVaryingVars([vPosition, vNormal, vTexUV])
   ..addUniformVars([uLightDescs, uLightTypes, uShininess])
   ..addUniformVars([uEyePosition, uColor, uTexture])
   ..setBody(
     [
-      """
+      '''
 void main() {
     ColorComponents acc = CombinedLight($vPosition - $uEyePosition,
                                         $vNormal,
@@ -52,7 +52,7 @@ void main() {
     $oFragColor.a = 1.0;
 }
 
-""",
+''',
     ],
     prolog: [stdLibShader],
   );
@@ -65,9 +65,9 @@ vm.Vector3 colSpecular = vm.Vector3.all(0.133);
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -89,7 +89,7 @@ void main() {
   Illumination illumination = Illumination();
   illumination.addLight(
     SpotLight(
-      "spot",
+      'spot',
       posLight,
       posLight,
       colDiffuse,
@@ -102,7 +102,7 @@ void main() {
     ),
   );
 
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -113,10 +113,10 @@ void main() {
   );
   RenderBatch sceneFixed = lifetime.ownBatch(
     RenderBatch(
-      "Fixed",
+      'Fixed',
       lifetime.own(
         RenderProgram.create(
-          name: "Fixed",
+          name: 'Fixed',
           context: cgl,
           vertexShader: solidColorVertexShader,
           fragmentShader: solidColorFragmentShader,
@@ -127,11 +127,11 @@ void main() {
   );
   phase.add(sceneFixed);
 
-  Material lightSourceMat = lifetime.own(Material("light"))
+  Material lightSourceMat = lifetime.own(Material('light'))
     ..setUniform(uColor, colorYellow.toVector3())
     ..setUniform(uShininess, 25.0);
   Node shapePointLight = MeshNode(
-    "pointLight",
+    'pointLight',
     lifetime.own(
       shapeIcosahedron(sceneFixed.program, subdivisions: 4, scale: 0.1),
     ),
@@ -141,10 +141,10 @@ void main() {
 
   RenderBatch sceneMain = lifetime.ownBatch(
     RenderBatch(
-      "main",
+      'main',
       lifetime.own(
         RenderProgram.create(
-          name: "main",
+          name: 'main',
           context: cgl,
           vertexShader: vertexShader,
           fragmentShader: fragmentShader,
@@ -178,7 +178,7 @@ void main() {
 
   onFrame = animate.toJS;
 
-  Material mat = lifetime.own(Material("mat"))
+  Material mat = lifetime.own(Material('mat'))
     ..setUniform(uColor, colorGray4.toVector3())
     ..setUniform(uShininess, 25.0);
 
@@ -214,7 +214,7 @@ void main() {
     );
 
     Node mesh = MeshNode(md.name, md, mat);
-    Node n = GroupNode("wrapper", mesh);
+    Node n = GroupNode('wrapper', mesh);
     //n.invert = true;
     n.lookAt(vm.Vector3(100.0, 0.0, 0.0));
     //n.matrix.scale(0.02);

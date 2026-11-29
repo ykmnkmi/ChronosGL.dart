@@ -27,16 +27,16 @@ void main2(web.HTMLVideoElement? video) {
   }
   if (video == null) {
     web.window.alert(
-      "Could not access camera - do you have a camera installed?",
+      'Could not access camera - do you have a camera installed?',
     );
     return;
   }
   lifetime.onDispose(() => releaseVideo(video));
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -61,7 +61,7 @@ void main2(web.HTMLVideoElement? video) {
   );
 
   final RenderProgram program = lifetime.own(
-    RenderProgram("solid", cgl, texturedVertexShader, texturedFragmentShader),
+    RenderProgram('solid', cgl, texturedVertexShader, texturedFragmentShader),
   );
 
   GpuMesh cube = lifetime.own(shapeCube(program));
@@ -69,13 +69,13 @@ void main2(web.HTMLVideoElement? video) {
   final ImageTexture texture = lifetime.own(
     ImageTexture.fromVideo(
       context: cgl,
-      name: "video",
+      name: 'video',
       video: video,
       properties: texturePropertiesVideo,
     ),
   );
 
-  final Material mat = lifetime.own(Material("cube"))
+  final Material mat = lifetime.own(Material('cube'))
     ..setUniform(uColor, colorBlack.toVector3())
     ..setUniform(uModelMatrix, vm.Matrix4.identity())
     ..setUniform(uTexture, texture);
@@ -115,7 +115,7 @@ void main() {
   makeVideoElementFromCamera().then(main2).catchError((Object error) {
     if (!lifetime.isDisposed) {
       web.window.alert(
-        "Camera error $error: - do you have a camera installed?",
+        'Camera error $error: - do you have a camera installed?',
       );
     }
   });

@@ -16,9 +16,9 @@ final web.HTMLInputElement gOpaque =
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -38,7 +38,7 @@ void main() {
     ),
   );
   CameraUniforms perspective = CameraUniforms(camera);
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -50,10 +50,10 @@ void main() {
 
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "wireframe",
+      'wireframe',
       lifetime.own(
         RenderProgram.create(
-          name: "main",
+          name: 'main',
           context: cgl,
           vertexShader: wireframeVertexShader,
           fragmentShader: wireframeFragmentShader,
@@ -64,7 +64,7 @@ void main() {
   );
   phase.add(scene);
 
-  final Material matWireframe = lifetime.own(Material("wire"))
+  final Material matWireframe = lifetime.own(Material('wire'))
     ..setUniform(uThickness, 2.0)
     ..setUniform(uColorAlpha, vm.Vector4(1.0, 1.0, 0.0, 1.0))
     ..setUniform(uColorAlpha2, vm.Vector4(0.0, 0.0, 0.0, 0.5));
@@ -73,8 +73,8 @@ void main() {
     GeometryBuilder gb = icosahedronGeometry(subdivisions: 2)
       ..generateWireframeCenters();
     Node ico = MeshNode(
-      "sphere",
-      lifetime.own(uploadGeometry("icosahedron", scene.program, gb)),
+      'sphere',
+      lifetime.own(uploadGeometry('icosahedron', scene.program, gb)),
       matWireframe,
     )..setPos(0.0, 0.0, 0.0);
     scene.add(ico);
@@ -83,8 +83,8 @@ void main() {
   {
     GeometryBuilder gb = cubeGeometry()..generateWireframeCenters();
     Node cube = MeshNode(
-      "cube",
-      lifetime.own(uploadGeometry("cube", scene.program, gb)),
+      'cube',
+      lifetime.own(uploadGeometry('cube', scene.program, gb)),
       matWireframe,
     )..setPos(-5.0, 0.0, -5.0);
     scene.add(cube);
@@ -93,8 +93,8 @@ void main() {
   {
     GeometryBuilder gb = wedgeGeometry()..generateWireframeCenters();
     Node wedge = MeshNode(
-      "wedge",
-      lifetime.own(uploadGeometry("wedge", scene.program, gb)),
+      'wedge',
+      lifetime.own(uploadGeometry('wedge', scene.program, gb)),
       matWireframe,
     )..setPos(0.0, -5.0, 0.0);
     scene.add(wedge);
@@ -104,8 +104,8 @@ void main() {
     GeometryBuilder gb = cylinderGeometryWireframeFriendly(3.0, 4.0, 2.0, 16)
       ..generateWireframeCenters();
     Node cyl = MeshNode(
-      "cylinder",
-      lifetime.own(uploadGeometry("cylinder", scene.program, gb)),
+      'cylinder',
+      lifetime.own(uploadGeometry('cylinder', scene.program, gb)),
       matWireframe,
     )..setPos(5.0, 0.0, -5.0);
     scene.add(cyl);
@@ -114,8 +114,8 @@ void main() {
   {
     GeometryBuilder gb = quadGeometry(2)..generateWireframeCenters();
     Node quad = MeshNode(
-      "quad",
-      lifetime.own(uploadGeometry("quad", scene.program, gb)),
+      'quad',
+      lifetime.own(uploadGeometry('quad', scene.program, gb)),
       matWireframe,
     )..setPos(-5.0, 0.0, 5.0);
     scene.add(quad);
@@ -127,8 +127,8 @@ void main() {
       tubeRadius: 0.4,
     )..generateWireframeCenters();
     Node torus = MeshNode(
-      "torus",
-      lifetime.own(uploadGeometry("torus", scene.program, gb)),
+      'torus',
+      lifetime.own(uploadGeometry('torus', scene.program, gb)),
       matWireframe,
     )..setPos(5.0, 0.0, 5.0);
     scene.add(torus);
@@ -140,8 +140,8 @@ void main() {
       tubeRadius: 0.4,
     )..generateWireframeCenters();
     Node torus = MeshNode(
-      "torus",
-      lifetime.own(uploadGeometry("torus", scene.program, gb)),
+      'torus',
+      lifetime.own(uploadGeometry('torus', scene.program, gb)),
       matWireframe,
     )..setPos(0.0, 5.0, 0.0);
     scene.add(torus);

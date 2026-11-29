@@ -4,12 +4,12 @@ import '../core/lib.dart';
 import '../scene/lib.dart';
 
 /// GLSL support for sampling comparison-enabled shadow maps.
-const String shadowMapShaderLib = """
+const String shadowMapShaderLib = '''
 float GetShadow(vec3 depth, sampler2DShadow shadowMap, float bias1, float bias2) {
     depth.z = depth.z - bias1;
     return texture(shadowMap, depth);
 }
-""";
+''';
 
 final ShaderObject shadowVertexShaderDepth = ShaderObject('ShadowMapV')
   ..addAttributeVars([aPosition])

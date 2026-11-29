@@ -1,28 +1,28 @@
 part of 'lib.dart';
 
-final ShaderObject perlinNoiseVertexShader = ShaderObject.vertex("PerlinNoiseV")
+final ShaderObject perlinNoiseVertexShader = ShaderObject.vertex('PerlinNoiseV')
   ..addAttributeVars([aPosition])
   ..addVaryingVars([vNormal])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uTime])
   ..setBody([
     perlinNoiseFunctions,
-    """
+    '''
 void main() {
     $vNormal = normalize( $aPosition);
     gl_Position = $uPerspectiveViewMatrix * $uModelMatrix * vec4($aPosition, 1.0);
 }
-""",
+''',
   ]);
 
 // this shader is build for use with an icosahedron
 ShaderObject makePerlinNoiseColorFragmentShader(bool blackVariant) {
-  String define = "";
-  String name = "PerlinNoiseColor";
+  String define = '';
+  String name = 'PerlinNoiseColor';
   if (blackVariant) {
-    define = "#define BLACK 1";
-    name = "Black$name";
+    define = '#define BLACK 1';
+    name = 'Black$name';
   }
-  return ShaderObject.fragment("$name F")
+  return ShaderObject.fragment('$name F')
     ..addVaryingVars([vNormal])
     ..addUniformVars([
       // uTransformationMatrix,
@@ -31,7 +31,7 @@ ShaderObject makePerlinNoiseColorFragmentShader(bool blackVariant) {
     ..setBody([
       define,
       perlinNoiseFunctions,
-      """
+      '''
 #define VARIANT 1
 
 void main() {
@@ -67,6 +67,6 @@ void main() {
 #endif
   $oFragColor = vec4( color, 1.0 );
 }
-""",
+''',
     ]);
 }

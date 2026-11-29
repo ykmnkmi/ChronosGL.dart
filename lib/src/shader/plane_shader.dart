@@ -2,24 +2,24 @@ part of 'lib.dart';
 
 List<ShaderObject> createPlane2GreyShader() {
   return [
-    ShaderObject.vertex("Plane2GreyV")
+    ShaderObject.vertex('Plane2GreyV')
       ..addAttributeVars([aPosition, aNormal])
       ..addVaryingVars([vColor])
       ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
       ..setBodyWithMain([
-        "float d = sin(dot( $aPosition, $aNormal)) / 2.0 + 0.5;",
-        "$vColor = vec3(d,d,d);",
+        'float d = sin(dot( $aPosition, $aNormal)) / 2.0 + 0.5;',
+        '$vColor = vec3(d,d,d);',
         stdVertexBody,
       ]),
-    ShaderObject.fragment("Plane2GreyF")
+    ShaderObject.fragment('Plane2GreyF')
       ..addVaryingVars([vColor])
-      ..setBodyWithMain(["$oFragColor = vec4($vColor, 1.0);"]),
+      ..setBodyWithMain(['$oFragColor = vec4($vColor, 1.0);']),
   ];
 }
 
 // by patapom at stackoverflow.com
 const String _vertexShaderPlane2ColorV =
-    """
+    '''
 vec3 HSV2RGB( vec3 hsv )
 {
     hsv.x = mod( 100.0 + hsv.x, 1.0 ); // Ensure [0,1[
@@ -43,17 +43,17 @@ void main(void) {
   vec3 hsv = vec3(d,1,1);
   $vColor = HSV2RGB(hsv);
 }
-""";
+''';
 
 List<ShaderObject> createPlane2ColorShader() {
   return [
-    ShaderObject.vertex("Plane2ColorV")
+    ShaderObject.vertex('Plane2ColorV')
       ..addAttributeVars([aPosition, aNormal])
       ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
       ..addVaryingVars([vColor])
       ..setBody([_vertexShaderPlane2ColorV]),
-    ShaderObject.fragment("Plane2ColorF")
+    ShaderObject.fragment('Plane2ColorF')
       ..addVaryingVars([vColor])
-      ..setBodyWithMain(["$oFragColor = vec4( vColor, 1.0 );"]),
+      ..setBodyWithMain(['$oFragColor = vec4( vColor, 1.0 );']),
   ];
 }

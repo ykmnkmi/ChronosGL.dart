@@ -1,8 +1,8 @@
-@TestOn("vm")
+@TestOn('vm')
 library;
 
 import 'package:chronosgl/src/polygon/lib.dart';
-import "package:test/test.dart";
+import 'package:test/test.dart';
 import 'package:vector_math/vector_math.dart' as vm;
 
 import 'polygon_data.dart' as data;
@@ -26,7 +26,7 @@ void main() {
   var d = vm.Vector2(-1.0, 1.0);
   var zero = vm.Vector2(0.0, 0.0);
 
-  test("basic_square", () {
+  test('basic_square', () {
     expect(getSignedArea(data.square), equals(4.0));
 
     expect(getBounds(data.square), equals(vm.Vector4(-1.0, -1.0, 1.0, 1.0)));
@@ -38,7 +38,7 @@ void main() {
     expect(isConvex(data.square), equals(true));
   });
 
-  test("basic_triangle", () {
+  test('basic_triangle', () {
     expect(getSignedArea(data.triangle), equals(2.0));
     expect(getBounds(data.triangle), equals(vm.Vector4(-1.0, -1.0, 1.0, 1.0)));
     expect(isInPolygon(data.triangle, zero), equals(true));
@@ -48,7 +48,7 @@ void main() {
     expect(isConvex(data.triangle), equals(true));
   });
 
-  test("basic_triangle2", () {
+  test('basic_triangle2', () {
     expect(getSignedArea(data.triangle2), equals(0.5));
     expect(getBounds(data.triangle2), equals(vm.Vector4(-1.0, 0.0, 1.0, 1.0)));
     expect(isInPolygon(data.triangle2, vm.Vector2(0.0, 0.0)), equals(true));
@@ -58,7 +58,7 @@ void main() {
     expect(isConvex(data.triangle2), equals(true));
   });
 
-  test("line_intersection", () {
+  test('line_intersection', () {
     expect(lineIntersection(a, a - b, c, c - d), equals(null));
     expect(lineIntersection(a, a - zero, a, a - c), equals(null));
     expect(lineIntersection(a, a - c, b, b - d), equals(zero));
@@ -68,7 +68,7 @@ void main() {
     expect(lineIntersection(a, d - a, b, b - d), equals(d));
   });
 
-  test("contour_filter", () {
+  test('contour_filter', () {
     var bc = vm.Vector2(1.0, 0.0);
     expect(filterDupsAndColinear([a, b, c, a]).length, equals(3));
     expect(filterDupsAndColinear([a, a, b, c, a, a]).length, equals(3));
@@ -81,7 +81,7 @@ void main() {
     //    filterDupsAndColinear([bc, c, a, a, b, b, bc, bc]).length, equals(3));
   });
 
-  test("basic_triangulation", () {
+  test('basic_triangulation', () {
     {
       final List<vm.Vector2> d = data.triangle;
       final List<int> triangles = triangulate(d)!;
@@ -108,5 +108,5 @@ void main() {
     }
   });
 
-  print("PASS\n");
+  print('PASS\n');
 }

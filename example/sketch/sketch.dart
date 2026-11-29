@@ -18,13 +18,13 @@ final lifetime = ExampleLifetime();
 // Final Shader
 //
 
-final ShaderObject instancedVertexShader = ShaderObject.vertex("finalV")
+final ShaderObject instancedVertexShader = ShaderObject.vertex('finalV')
   ..addAttributeVars([aPosition, aNormal, aTexUV])
   ..addAttributeVars([iaRotation, iaTranslation, iaScale])
   ..addVaryingVars([vColor, vNormal, vTexUV, vPosition])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uTime])
   ..setBody([
-    """
+    '''
 vec3 rotate_vertex_position(vec3 pos, vec4 rot) {
     rot.xyz *= sin(0.5 * rot.w * $uTime) /  length(rot.xyz);
     rot.w = cos(0.5 * rot.w * $uTime);
@@ -46,10 +46,10 @@ void main() {
   $vTexUV = $aTexUV;
   $vPosition = gl_Position.xyz;
 }
-""",
+''',
   ]);
 
-final ShaderObject instancedFragmentShader = ShaderObject.fragment("finalF")
+final ShaderObject instancedFragmentShader = ShaderObject.fragment('finalF')
   ..addVaryingVars([vColor, vNormal, vTexUV, vPosition])
   ..addUniformVars([
     uTexture,
@@ -61,7 +61,7 @@ final ShaderObject instancedFragmentShader = ShaderObject.fragment("finalF")
   ])
   ..setBody(
     [
-      """
+      '''
 float Edge(sampler2D t, ivec2 p) {
 		vec4 hEdge = vec4(0.0);
 		hEdge -= texelFetch(t, ivec2(p.x - 1, p.y - 1), 0) * 1.0;
@@ -102,7 +102,7 @@ void main() {
                       acc.diffuse +
                       acc.specular;
 }
-  """,
+  ''',
     ],
     prolog: [stdLibShader],
   );
@@ -111,13 +111,13 @@ void main() {
 // Preparation Shader
 //
 
-final ShaderObject preparationVertexShader = ShaderObject.vertex("preparationV")
+final ShaderObject preparationVertexShader = ShaderObject.vertex('preparationV')
   ..addAttributeVars([aPosition, aNormal, aTexUV])
   ..addAttributeVars([iaRotation, iaTranslation, iaScale])
   ..addVaryingVars([vNormal])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uTime])
   ..setBody([
-    """
+    '''
 vec3 rotate_vertex_position(vec3 pos, vec4 rot) {
     rot.xyz *= sin(0.5 * rot.w * $uTime) /  length(rot.xyz);
     rot.w = cos(0.5 * rot.w * $uTime);
@@ -137,18 +137,18 @@ void main() {
       $vNormal = normalize(n);
     }
 }
-""",
+''',
   ]);
 
 final ShaderObject preparationFragmentShader =
-    ShaderObject.fragment("preparationF")
+    ShaderObject.fragment('preparationF')
       ..addVaryingVars([vNormal])
       ..setBody([
-        """
+        '''
 void main() {
   $oFragColor = vec4($vNormal, gl_FragCoord.w);
 }
-  """,
+  ''',
       ]);
 
 void addInstanceData(GpuMesh md, math.Random rand, int count) {
@@ -181,7 +181,7 @@ class Phase {
   Phase(this.program, this.md, this.fb);
 
   Framebuffer fb;
-  final Material mat = lifetime.own(Material("mat"));
+  final Material mat = lifetime.own(Material('mat'));
   final RenderProgram program;
   final GpuMesh md;
 
@@ -199,7 +199,7 @@ Framebuffer makePrepareFb(ChronosGL cgl, int width, int height) {
   TypedTexture tex = lifetime.own(
     TypedTexture.allocate(
       context: cgl,
-      name: "float",
+      name: 'float',
       width: width,
       height: height,
       internalFormat: glRgba32f,
@@ -209,7 +209,7 @@ Framebuffer makePrepareFb(ChronosGL cgl, int width, int height) {
   TypedTexture depthTexture = lifetime.own(
     TypedTexture.allocate(
       context: cgl,
-      name: "frame::depth",
+      name: 'frame::depth',
       width: width,
       height: height,
       internalFormat: glDepthComponent24,
@@ -251,7 +251,7 @@ Texture makeNoiseTesture(ChronosGL cgl, math.Random rand) {
   return lifetime.own(
     ImageTexture.fromCanvas(
       context: cgl,
-      name: "noise",
+      name: 'noise',
       canvas: canvas,
       properties: texturePropertiesMipmap,
     ),
@@ -261,9 +261,9 @@ Texture makeNoiseTesture(ChronosGL cgl, math.Random rand) {
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -275,7 +275,7 @@ void main() {
   Illumination illumination = Illumination()
     ..addLight(
       DirectionalLight(
-        "dir",
+        'dir',
         dirLight,
         colorWhite.toVector3() * 0.5,
         colorBlack.toVector3(),
@@ -283,9 +283,9 @@ void main() {
       ),
     );
 
-  final ext = cgl.getExtension("EXT_color_buffer_float");
+  final ext = cgl.getExtension('EXT_color_buffer_float');
   if (ext == null) {
-    web.window.alert("extension not available: EXT_color_buffer_float");
+    web.window.alert('extension not available: EXT_color_buffer_float');
   }
   final camera = PerspectiveCamera(near: 0.1, far: 1000.0);
   canvas.tabIndex = 0;
@@ -313,7 +313,7 @@ void main() {
 
   final RenderProgram progPreparation = lifetime.own(
     RenderProgram.create(
-      name: "preparation",
+      name: 'preparation',
       context: cgl,
       vertexShader: preparationVertexShader,
       fragmentShader: preparationFragmentShader,
@@ -322,7 +322,7 @@ void main() {
 
   final RenderProgram progInstanced = lifetime.own(
     RenderProgram.create(
-      name: "instanced",
+      name: 'instanced',
       context: cgl,
       vertexShader: instancedVertexShader,
       fragmentShader: instancedFragmentShader,
@@ -333,7 +333,7 @@ void main() {
     shapeCube(progInstanced, computeNormals: true),
   );
   addInstanceData(cubes, rand, 80);
-  print("instances: $cubes.GetNumInstances()}");
+  print('instances: $cubes.GetNumInstances()}');
 
   final Phase prepare = Phase(
     progPreparation,

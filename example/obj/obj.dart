@@ -11,16 +11,16 @@ import '../shared/shaders.dart';
 
 final lifetime = ExampleLifetime();
 
-const String modelFile = "../ct_logo.obj";
+const String modelFile = '../ct_logo.obj';
 
 final List<Future<Object>> gLoadables = [];
 
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   final web.HTMLCanvasElement canvas =
@@ -44,7 +44,7 @@ void main() {
 
   final RenderProgram progDemo = lifetime.own(
     RenderProgram.create(
-      name: "demo",
+      name: 'demo',
       context: cgl,
       vertexShader: demoVertexShader,
       fragmentShader: demoFragmentShader,
@@ -56,11 +56,11 @@ void main() {
     ..then((String content) {
       if (lifetime.isDisposed) return;
       GeometryBuilder gb = importGeometryFromWavefront(content);
-      ctLogo = lifetime.own(uploadGeometry("", progDemo, gb));
+      ctLogo = lifetime.own(uploadGeometry('', progDemo, gb));
     });
   gLoadables.add(future);
 
-  final Material material = lifetime.own(Material("mat"))
+  final Material material = lifetime.own(Material('mat'))
     ..setUniform(uColor, colorGray8.toVector3())
     ..setUniform(uModelMatrix, vm.Matrix4.identity()..rotateX(math.pi / 2));
 

@@ -41,11 +41,11 @@ double easingCubic(double t) => t * t * t;
 typedef Easing = double Function(double t);
 
 const Map<String, Easing> mapStringToEasing = {
-  "Cosine": easingCosine,
-  "Sine": easingSine,
-  "Quadratic": easingQuadratic,
-  "Cubic": easingCubic,
-  "Linear": easingLinear,
+  'Cosine': easingCosine,
+  'Sine': easingSine,
+  'Quadratic': easingQuadratic,
+  'Cubic': easingCubic,
+  'Linear': easingLinear,
 };
 
 // returns a sequence of x,y coordinates  describing the bevel cur

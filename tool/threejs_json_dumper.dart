@@ -12,7 +12,7 @@ import 'package:vector_math/vector_math.dart' as vm;
 
 // Note this is similar to lib/src/importer/threejs.dart
 void dumpFaces(Map<String, Object?> json, bool verbose) {
-  final faces = (json["faces"] as List<Object?>).cast<int>();
+  final faces = (json['faces'] as List<Object?>).cast<int>();
   int i = 0;
   int count = 0;
 
@@ -34,108 +34,108 @@ void dumpFaces(Map<String, Object?> json, bool verbose) {
     List<String> tokens = [];
     tokens.add(t.toString());
 
-    tokens.add("  v: ");
+    tokens.add('  v: ');
     for (int j = 0; j < d; j++) {
       int x = faces[i++];
       if (x > mVertex) mVertex = x;
       tokens.add(x.toString());
-      tokens.add(" ");
+      tokens.add(' ');
     }
 
     if (hasMaterial) {
-      tokens.add("  m: ");
+      tokens.add('  m: ');
       int x = faces[i++];
       if (x > mMat) mMat = x;
       tokens.add(x.toString());
-      tokens.add(" ");
+      tokens.add(' ');
     }
 
     if (hasFaceVertexUv) {
-      tokens.add("  uv: ");
+      tokens.add('  uv: ');
       for (int j = 0; j < d; j++) {
         int x = faces[i++];
         if (x > mUv) mUv = x;
         tokens.add(x.toString());
-        tokens.add(" ");
+        tokens.add(' ');
       }
     }
 
     if (hasFaceNormal) {
-      tokens.add("  fn: ");
+      tokens.add('  fn: ');
       int x = faces[i++];
       if (x > mNormal) mNormal = x;
       tokens.add(x.toString());
-      tokens.add(" ");
+      tokens.add(' ');
     }
 
     if (hasFaceVertexNormal) {
-      tokens.add("  n: ");
+      tokens.add('  n: ');
       for (int j = 0; j < d; j++) {
         int x = faces[i++];
         if (x > mNormal) mNormal = x;
         tokens.add(x.toString());
-        tokens.add(" ");
+        tokens.add(' ');
       }
     }
 
     if (hasFaceColor) {
-      tokens.add("  fc: ");
+      tokens.add('  fc: ');
       int x = faces[i++];
       tokens.add(x.toString());
-      tokens.add(" ");
+      tokens.add(' ');
     }
 
     if (hasFaceVertexColor) {
-      tokens.add("  c: ");
+      tokens.add('  c: ');
       for (int j = 0; j < d; j++) {
         int x = faces[i++];
         tokens.add(x.toString());
-        tokens.add(" ");
+        tokens.add(' ');
       }
     }
     if (verbose) {
-      print(tokens.join(""));
+      print(tokens.join(''));
     }
   }
 
-  print("processed faces: $count");
-  print("max Material: $mMat");
-  print("max Vertex: $mVertex");
-  print("max UV: $mUv");
-  print("max Normal: $mNormal");
+  print('processed faces: $count');
+  print('max Material: $mMat');
+  print('max Vertex: $mVertex');
+  print('max UV: $mUv');
+  print('max Normal: $mNormal');
 }
 
 void showInfo(Map<String, Object?> json) {
-  final materials = json["materials"] as List<Object?>;
-  final vertices = json["vertices"] as List<Object?>;
-  final normals = json["normals"] as List<Object?>;
-  final colors = json["colors"] as List<Object?>;
+  final materials = json['materials'] as List<Object?>;
+  final vertices = json['vertices'] as List<Object?>;
+  final normals = json['normals'] as List<Object?>;
+  final colors = json['colors'] as List<Object?>;
   List<Object?> uvs = [];
-  final uvLayers = json["uvs"] as List<Object?>;
+  final uvLayers = json['uvs'] as List<Object?>;
   assert(uvLayers.length <= 1);
   if (uvLayers.length == 1) {
     uvs = uvLayers[0] as List<Object?>;
   }
-  final faces = json["faces"] as List<Object?>;
-  final bones = json["bones"] as List<Object?>;
-  final morphTargets = (json["morphTargets"] as List<Object?>? ?? [])
+  final faces = json['faces'] as List<Object?>;
+  final bones = json['bones'] as List<Object?>;
+  final morphTargets = (json['morphTargets'] as List<Object?>? ?? [])
       .cast<Map<String, Object?>>();
 
-  final skinIndices = json["skinIndices"] as List<Object?>;
-  final skinWeights = json["skinWeights"] as List<Object?>;
-  final animation = json["animation"] as Map<String, Object?>;
-  final metadata = json["metadata"];
+  final skinIndices = json['skinIndices'] as List<Object?>;
+  final skinWeights = json['skinWeights'] as List<Object?>;
+  final animation = json['animation'] as Map<String, Object?>;
+  final metadata = json['metadata'];
 
-  print("meta: $metadata");
-  print("materials: ${materials.length}");
-  print("vertices: ${vertices.length}  ${vertices.length ~/ 3}");
-  print("normals: ${normals.length} ${normals.length ~/ 3}");
-  print("colors: ${colors.length}");
-  print("uvs: ${uvs.length}  ${uvs.length ~/ 2}");
-  print("faces: ${faces.length} ${faces.length ~/ 3}");
-  print("bones: ${bones.length}");
-  print("skinIndices: ${skinIndices.length} ${skinIndices.length ~/ 2}");
-  print("skinWeigths: ${skinWeights.length}");
+  print('meta: $metadata');
+  print('materials: ${materials.length}');
+  print('vertices: ${vertices.length}  ${vertices.length ~/ 3}');
+  print('normals: ${normals.length} ${normals.length ~/ 3}');
+  print('colors: ${colors.length}');
+  print('uvs: ${uvs.length}  ${uvs.length ~/ 2}');
+  print('faces: ${faces.length} ${faces.length ~/ 3}');
+  print('bones: ${bones.length}');
+  print('skinIndices: ${skinIndices.length} ${skinIndices.length ~/ 2}');
+  print('skinWeigths: ${skinWeights.length}');
   print("animation: ${animation['name']}");
   for (final m in morphTargets) {
     print(
@@ -145,14 +145,14 @@ void showInfo(Map<String, Object?> json) {
 }
 
 void main(List<String> arguments) {
-  final parser = ArgParser()..addFlag("faces", negatable: false, abbr: 'f');
+  final parser = ArgParser()..addFlag('faces', negatable: false, abbr: 'f');
 
   ArgResults argResults = parser.parse(arguments);
   List<String> paths = argResults.rest;
   for (var p in paths) {
-    print("reading  $p");
+    print('reading  $p');
 
-    print("reading mesh from: $p");
+    print('reading mesh from: $p');
     var meshData = File(p).readAsStringSync();
     final jsonData = json.decode(meshData) as Map<String, Object?>;
     showInfo(jsonData);
@@ -162,17 +162,17 @@ void main(List<String> arguments) {
     print(gb);
     List<Bone> skeleton = importSkeletonFromThreeJsJson(jsonData);
 
-    print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-    print(">>>>>>>>>> Bones");
-    print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+    print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
+    print('>>>>>>>>>> Bones');
+    print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
     for (Bone b in skeleton) {
       print(b);
     }
     SkeletalAnimation anim = importAnimationFromThreeJsJson(jsonData, skeleton);
 
-    print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-    print(">>>>>>>>>> BoneAnims");
-    print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+    print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
+    print('>>>>>>>>>> BoneAnims');
+    print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
     for (BoneAnimation? ba in anim.animList) {
       print(ba);
     }
@@ -188,14 +188,14 @@ void main(List<String> arguments) {
       0.0,
     );
 
-    print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-    print(">>>>>>>>>> Animated");
-    print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+    print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
+    print('>>>>>>>>>> Animated');
+    print('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
     for (int i = 0; i < skeleton.length; i++) {
       print(skeleton[i].boneName);
-      print("global");
+      print('global');
       print(animatedSkeleton.globalTransforms[i]);
-      print("skinning");
+      print('skinning');
       print(animatedSkeleton.skinningTransforms[i]);
     }
   }

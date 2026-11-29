@@ -9,31 +9,31 @@ import '../shared/lifetime.dart';
 final lifetime = ExampleLifetime();
 
 final ShaderObject normal2ColorVertexShader =
-    ShaderObject.vertex("Normal2Color")
+    ShaderObject.vertex('Normal2Color')
       ..addAttributeVars([aPosition, aNormal])
       ..addVaryingVars([vColor])
       ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
       ..setBody([
-        """
+        '''
 void main() {
     $stdVertexBody
     $vColor = normalize($aNormal / 2.0 + vec3(0.5) );
 }
-      """,
+      ''',
       ]);
 
 final ShaderObject normal2ColorFragmentShader =
-    ShaderObject.fragment("Normal2ColorF")
+    ShaderObject.fragment('Normal2ColorF')
       ..addVaryingVars([vColor])
       ..setBody([
-        """
+        '''
 void main() {
     $oFragColor = vec4( $vColor, 1.0 );
 }
-    """,
+    ''',
       ]);
 
-const String modelFile = "../ct_logo.obj";
+const String modelFile = '../ct_logo.obj';
 
 final List<Future<Object>> gLoadables = [];
 
@@ -55,7 +55,7 @@ void main() {
   );
   final perspective = CameraUniforms(camera);
 
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -66,10 +66,10 @@ void main() {
   );
   final RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "objects",
+      'objects',
       lifetime.own(
         RenderProgram(
-          "test",
+          'test',
           cgl,
           normal2ColorVertexShader,
           normal2ColorFragmentShader,
@@ -79,7 +79,7 @@ void main() {
     ),
   );
   phase.add(scene);
-  final Material mat = lifetime.own(Material("mat"));
+  final Material mat = lifetime.own(Material('mat'));
 
   var future = loadRaw(modelFile)
     ..then((String content) {
@@ -92,7 +92,7 @@ void main() {
 
       for (var i = 0; i < geos.length; i++) {
         geos[i].generateNormalsAssumingTriangleMode();
-        GpuMesh md = lifetime.own(uploadGeometry("", scene.program, geos[i]));
+        GpuMesh md = lifetime.own(uploadGeometry('', scene.program, geos[i]));
         Node mesh = MeshNode(md.name, md, mat)..setPos(-5.0 + i * 7, 4.0, 0.0);
         if (i == 0 /* ctLogo*/ ) {
           mesh

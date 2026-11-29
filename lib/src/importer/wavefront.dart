@@ -15,8 +15,8 @@ GeometryBuilder importGeometryFromWavefront(String text) {
   // whose value is a 2 element array with [<first index>, <num indices>]
   Map<String, int> groups = {};
 
-  final RegExp lineEnd = RegExp(r"\s*\n");
-  final RegExp sep = RegExp(r"\s+");
+  final RegExp lineEnd = RegExp(r'\s*\n');
+  final RegExp sep = RegExp(r'\s+');
 
   final List<vm.Vector3> vertices = [];
   final List<vm.Vector3> normals = [];
@@ -30,15 +30,15 @@ GeometryBuilder importGeometryFromWavefront(String text) {
 
   for (String line in lines) {
     // ignore comments
-    if (line.isEmpty || line[0] == "#") continue;
+    if (line.isEmpty || line[0] == '#') continue;
     List<String> array = line.trim().split(sep);
     if (array.first.isEmpty) continue;
 
     //print("### ${array}");
 
-    if (array[0] == "g") {
+    if (array[0] == 'g') {
       groups[array[1]] = vertices.length;
-    } else if (array[0] == "v") {
+    } else if (array[0] == 'v') {
       vertices.add(
         vm.Vector3(
           double.parse(array[1]),
@@ -46,9 +46,9 @@ GeometryBuilder importGeometryFromWavefront(String text) {
           double.parse(array[3]),
         ),
       );
-    } else if (array[0] == "vt") {
+    } else if (array[0] == 'vt') {
       uvs.add(vm.Vector2(double.parse(array[1]), double.parse(array[2])));
-    } else if (array[0] == "vn") {
+    } else if (array[0] == 'vn') {
       normals.add(
         vm.Vector3(
           double.parse(array[1]),
@@ -56,7 +56,7 @@ GeometryBuilder importGeometryFromWavefront(String text) {
           double.parse(array[3]),
         ),
       );
-    } else if (array[0] == "f") {
+    } else if (array[0] == 'f') {
       // face
       if (array.length != 4 && array.length != 5) {
         print("*** Error: face '$line' not handled");
@@ -69,18 +69,18 @@ GeometryBuilder importGeometryFromWavefront(String text) {
 
       for (int i = 1; i < array.length; ++i) {
         // add a new entry to the map and arrays
-        List<String> f = array[i].split("/");
+        List<String> f = array[i].split('/');
         if (f.first.isEmpty) {
           throw ArgumentError('Wavefront face requires a vertex index');
         }
         while (f.length < 3) {
-          f.add("");
+          f.add('');
         }
 
         // TODO: support negative indices
         final int vtx = int.parse(f[0]) - 1;
-        final int tex = f[1] == "" ? -1 : int.parse(f[1]) - 1;
-        final int nor = f[2] == "" ? -1 : int.parse(f[2]) - 1;
+        final int tex = f[1] == '' ? -1 : int.parse(f[1]) - 1;
+        final int nor = f[2] == '' ? -1 : int.parse(f[2]) - 1;
 
         if (vtx < vertices.length) {
           faceVertices.add(vertices[vtx]);
@@ -93,7 +93,7 @@ GeometryBuilder importGeometryFromWavefront(String text) {
         } else if (tex != -1 && tex < uvs.length) {
           faceUvs.add(uvs[tex]);
         } else {
-          print("problem uv $i $tex");
+          print('problem uv $i $tex');
           faceUvs.add(vm.Vector2.zero());
         }
         if (normals.isEmpty) {
@@ -101,7 +101,7 @@ GeometryBuilder importGeometryFromWavefront(String text) {
         } else if (nor != -1 && nor < normals.length) {
           faceNormal.add(normals[nor]);
         } else {
-          print("problem normals $i $nor");
+          print('problem normals $i $nor');
           faceNormal.add(vm.Vector3.zero());
         }
       }

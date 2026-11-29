@@ -1,10 +1,10 @@
 part of 'lib.dart';
 
 int _findSkinMultiplier(Map<String, Object?> json) {
-  final skinIndex = json["skinIndices"] as List<Object?>?;
-  final skinWeight = json["skinWeights"] as List<Object?>?;
+  final skinIndex = json['skinIndices'] as List<Object?>?;
+  final skinWeight = json['skinWeights'] as List<Object?>?;
   if (skinIndex == null || skinIndex.isEmpty) return 0;
-  final int vertexLength = _jsonList(json["vertices"]).length ~/ 3;
+  final int vertexLength = _jsonList(json['vertices']).length ~/ 3;
   if (vertexLength == 0) throw ArgumentError('Skin data requires vertices');
   final int skinMultiplier = skinIndex.length ~/ vertexLength;
 
@@ -17,7 +17,7 @@ int _findSkinMultiplier(Map<String, Object?> json) {
       'Skin indices and weights require matching widths of 1..4 per vertex',
     );
   }
-  print("Skin multiplier is $skinMultiplier");
+  print('Skin multiplier is $skinMultiplier');
   return skinMultiplier;
 }
 
@@ -25,36 +25,36 @@ List<GeometryBuilder> importGeometryFromThreeJsJson(Map<String, Object?> json) {
   List<GeometryBuilder> out = [];
   //
   final int skinMultiplier = _findSkinMultiplier(json);
-  final List<int> faces = _intify(_jsonList(json["faces"]));
-  print("faces: ${faces.length}");
+  final List<int> faces = _intify(_jsonList(json['faces']));
+  print('faces: ${faces.length}');
 
   final List<vm.Vector3> vertices = convertToVector3List(
-    _jsonList(json["vertices"]),
+    _jsonList(json['vertices']),
   );
   final List<vm.Vector3> normals = convertToVector3List(
-    _jsonList(json["normals"]),
+    _jsonList(json['normals']),
   );
   final List<vm.Vector4>? skinIndex = skinMultiplier == 0
       ? null
-      : convertToVector4List(skinMultiplier, _jsonList(json["skinIndices"]));
+      : convertToVector4List(skinMultiplier, _jsonList(json['skinIndices']));
 
   final List<vm.Vector4>? skinWeight = skinMultiplier == 0
       ? null
       : convertToVector4List(
           skinMultiplier,
-          _floatify(_jsonList(json["skinWeights"])),
+          _floatify(_jsonList(json['skinWeights'])),
         );
   if (skinWeight != null) {
     for (vm.Vector4 v in skinWeight) {
       final double d = v.x + v.y + v.z + v.w;
       if (d < 0.98 || d > 1.02) {
-        print("bad vector: $v");
+        print('bad vector: $v');
       }
     }
   }
   // TODO: support for more than one
   final List<vm.Vector2> uvs = convertToVector2List(
-    _jsonList(_jsonList(json["uvs"])[0]),
+    _jsonList(_jsonList(json['uvs'])[0]),
   );
   // TODO: support incomplete
   //final List Colors = json["colors"];
@@ -152,7 +152,7 @@ List<GeometryBuilder> importGeometryFromThreeJsJson(Map<String, Object?> json) {
     }
   }
 
-  print("out: ${out.length} ${out[0]}");
+  print('out: ${out.length} ${out[0]}');
   return out;
 }
 
@@ -160,11 +160,11 @@ SkeletalAnimation importAnimationFromThreeJsJson(
   Map<String, Object?> json,
   List<Bone> skeleton,
 ) {
-  final animation = _jsonMap(json["animation"]);
-  final hierarchy = _jsonObjects(animation["hierarchy"]).toList();
+  final animation = _jsonMap(json['animation']);
+  final hierarchy = _jsonObjects(animation['hierarchy']).toList();
   SkeletalAnimation s = SkeletalAnimation(
-    animation["name"] as String,
-    _jsonDouble(animation["length"]),
+    animation['name'] as String,
+    _jsonDouble(animation['length']),
     hierarchy.length,
   );
   if (hierarchy.length != _jsonList(json['bones']).length ||
@@ -178,22 +178,22 @@ SkeletalAnimation importAnimationFromThreeJsJson(
     List<vm.Quaternion> rValues = [];
     List<double> sTimes = [];
     List<vm.Vector3> sValues = [];
-    for (final m in _jsonObjects(hierarchy[i]["keys"])) {
-      double t = _jsonDouble(m["time"]);
+    for (final m in _jsonObjects(hierarchy[i]['keys'])) {
+      double t = _jsonDouble(m['time']);
 
-      if (m.containsKey("pos")) {
+      if (m.containsKey('pos')) {
         pTimes.add(t);
-        pValues.add(makeTransVector3(m["pos"] as List<Object?>?));
+        pValues.add(makeTransVector3(m['pos'] as List<Object?>?));
       }
 
-      if (m.containsKey("scale")) {
+      if (m.containsKey('scale')) {
         sTimes.add(t);
-        sValues.add(makeScaleVector3(m["scl"] as List<Object?>?));
+        sValues.add(makeScaleVector3(m['scl'] as List<Object?>?));
       }
 
-      if (m.containsKey("rot")) {
+      if (m.containsKey('rot')) {
         rTimes.add(t);
-        rValues.add(makeQuaternion(m["rot"] as List<Object?>?));
+        rValues.add(makeQuaternion(m['rot'] as List<Object?>?));
       }
     }
     BoneAnimation ba = BoneAnimation(
@@ -207,31 +207,31 @@ SkeletalAnimation importAnimationFromThreeJsJson(
     );
     s.insertBone(ba);
   }
-  print("anim-bones: ${s.animList.length}");
+  print('anim-bones: ${s.animList.length}');
   return s;
 }
 
 List<Bone> importSkeletonFromThreeJsJson(Map<String, Object?> json) {
-  final metadata = _jsonMap(json["metadata"]);
-  final bones = _jsonObjects(json["bones"]).toList();
+  final metadata = _jsonMap(json['metadata']);
+  final bones = _jsonObjects(json['bones']).toList();
   if (bones.length != metadata['bones']) {
     throw ArgumentError('Bone count does not match metadata');
   }
   List<Bone> out = List.generate(bones.length, (i) {
     final m = bones[i];
-    String name = m["name"] as String;
-    int parent = m["parent"] as int;
-    final vm.Vector3 s = makeScaleVector3(m["scl"] as List<Object?>?);
-    final vm.Vector3 t = makeTransVector3(m["pos"] as List<Object?>?);
-    final vm.Quaternion r = makeQuaternion(m["rotq"] as List<Object?>?);
+    String name = m['name'] as String;
+    int parent = m['parent'] as int;
+    final vm.Vector3 s = makeScaleVector3(m['scl'] as List<Object?>?);
+    final vm.Vector3 t = makeTransVector3(m['pos'] as List<Object?>?);
+    final vm.Quaternion r = makeQuaternion(m['rotq'] as List<Object?>?);
     vm.Matrix4 mat = vm.Matrix4.zero()
       ..setFromTranslationRotationScale(t, r, s);
     if (i != 0 && parent < 0) {
-      print("found unusal root node $i $parent");
+      print('found unusal root node $i $parent');
     }
     return Bone(name, i, parent, mat, vm.Matrix4.identity());
   });
-  print("bones: ${out.length}");
+  print('bones: ${out.length}');
   recomputeLocalOffsets(out);
   return out;
 }

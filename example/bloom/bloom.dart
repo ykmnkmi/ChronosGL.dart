@@ -32,7 +32,7 @@ class BloomEffect {
       ) {
     progHighPass = lifetime.own(
       RenderProgram(
-        "highpass",
+        'highpass',
         cgl,
         uvPassthruVertexShader,
         scaledLuminosityHighPassFragmentShader,
@@ -41,7 +41,7 @@ class BloomEffect {
 
     progBloom = lifetime.own(
       RenderProgram(
-        "bloom",
+        'bloom',
         cgl,
         uvPassthruVertexShader,
         createBloomTextureFragmentShader(radius, radius * 1.0),
@@ -50,7 +50,7 @@ class BloomEffect {
 
     progApplyBloom = lifetime.own(
       RenderProgram(
-        "bloom",
+        'bloom',
         cgl,
         uvPassthruVertexShader,
         applyBloomEffectFragmentShader,
@@ -59,29 +59,29 @@ class BloomEffect {
 
     assert(
       progHighPass.hasDownwardCompatibleAttributesTo(progApplyBloom),
-      "highpass incompatible attributes",
+      'highpass incompatible attributes',
     );
     assert(
       progApplyBloom.hasCompatibleAttributesTo(progBloom),
-      "bloom incompatible attributes",
+      'bloom incompatible attributes',
     );
     unitQuad = lifetime.own(shapeQuad(progApplyBloom, 1));
 
     // Note: the input uTexture varies between the various UniformGroups
-    uniformsHighPass = UniformGroup("uniformsHighPass")
+    uniformsHighPass = UniformGroup('uniformsHighPass')
       ..setUniform(uRange, vm.Vector2(0.65, 0.65 + 0.01))
       ..setUniform(uColorAlpha, vm.Vector4.zero())
       ..setUniform(uTexture, fbIn.colorTexture!);
 
-    uniformsBloomH = UniformGroup("Bloom Horizontal")
+    uniformsBloomH = UniformGroup('Bloom Horizontal')
       ..setUniform(uDirection, vm.Vector2(1.5, 0.0))
       ..setUniform(uTexture, fb2.colorTexture!);
 
-    uniformsBloomV = UniformGroup("Bloom Vertical")
+    uniformsBloomV = UniformGroup('Bloom Vertical')
       ..setUniform(uDirection, vm.Vector2(0.0, 1.5))
       ..setUniform(uTexture, fb1.colorTexture!);
 
-    uniformsApply = UniformGroup("uniformApply")
+    uniformsApply = UniformGroup('uniformApply')
       ..setUniform(uTexture, fbIn.colorTexture!)
       ..setUniform(uScale, 0.6)
       ..setUniform(uColor, colorWhite.toVector3())
@@ -134,9 +134,9 @@ class BloomEffect {
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -171,14 +171,14 @@ void main() {
 
   final RenderProgram progPerlinNoise = lifetime.own(
     RenderProgram(
-      "perlin",
+      'perlin',
       cgl,
       perlinNoiseVertexShader,
       makePerlinNoiseColorFragmentShader(true),
     ),
   );
 
-  final Material material = lifetime.own(Material("mat"))
+  final Material material = lifetime.own(Material('mat'))
     ..setUniform(uTransformationMatrix, vm.Matrix4.identity())
     ..setUniform(uModelMatrix, vm.Matrix4.identity());
 

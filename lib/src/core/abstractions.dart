@@ -13,7 +13,7 @@ abstract class NamedEntity {
 }
 
 class UnknownEntity extends NamedEntity {
-  UnknownEntity() : super("UnknownEntity");
+  UnknownEntity() : super('UnknownEntity');
 }
 
 final NamedEntity kUnknownEntity = UnknownEntity();
@@ -94,11 +94,11 @@ class UniformGroup extends NamedEntity {
 
   @override
   String toString() {
-    List<String> out = <String>["{$runtimeType}[$name]"];
+    List<String> out = <String>['{$runtimeType}[$name]'];
     for (String key in _uniforms.keys) {
-      out.add("$key: ${_uniforms[key]}");
+      out.add('$key: ${_uniforms[key]}');
     }
-    return out.join("\n");
+    return out.join('\n');
   }
 }
 

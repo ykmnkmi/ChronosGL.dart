@@ -8,22 +8,22 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-const String uFreqMul = "uFreqMul";
-const String uAmplMul = "uAmplMul";
+const String uFreqMul = 'uFreqMul';
+const String uAmplMul = 'uAmplMul';
 
 // consider moving these into a vector
-const String uAmpl1 = "uAmpl1";
-const String uAmpl2 = "uAmpl2";
-const String uAmpl3 = "uAmpl3";
-const String uMode = "uMode";
-const String uSpeed = "uSpeed";
+const String uAmpl1 = 'uAmpl1';
+const String uAmpl2 = 'uAmpl2';
+const String uAmpl3 = 'uAmpl3';
+const String uMode = 'uMode';
+const String uSpeed = 'uSpeed';
 
-final ShaderObject nullVertexShader = ShaderObject.vertex("nullShaderV")
+final ShaderObject nullVertexShader = ShaderObject.vertex('nullShaderV')
   ..addAttributeVars([aPosition])
   ..setBody([nullVertexShaderString]);
 
 String shader =
-    """
+    '''
    #define D 3
    // default:
    // const float ampls[D] = float[](1.0, 0.5, 0.25);
@@ -82,9 +82,9 @@ String shader =
            $oFragColor.g =  Standard(xy);
        }
    }
- """;
+ ''';
 
-final ShaderObject noiseFragmentShader = ShaderObject.fragment("noiseShaderF")
+final ShaderObject noiseFragmentShader = ShaderObject.fragment('noiseShaderF')
   ..addUniformVars([
     uTime,
     uCanvasSize,
@@ -104,19 +104,19 @@ final ShaderObject noiseFragmentShader = ShaderObject.fragment("noiseShaderF")
   ]);
 
 void main() {
-  introduceNewShaderVar(uFreqMul, const ShaderVarDesc("float", ""));
-  introduceNewShaderVar(uAmplMul, const ShaderVarDesc("float", ""));
-  introduceNewShaderVar(uAmpl1, const ShaderVarDesc("float", ""));
-  introduceNewShaderVar(uAmpl2, const ShaderVarDesc("float", ""));
-  introduceNewShaderVar(uAmpl3, const ShaderVarDesc("float", ""));
-  introduceNewShaderVar(uMode, const ShaderVarDesc("float", ""));
-  introduceNewShaderVar(uSpeed, const ShaderVarDesc("float", ""));
+  introduceNewShaderVar(uFreqMul, const ShaderVarDesc('float', ''));
+  introduceNewShaderVar(uAmplMul, const ShaderVarDesc('float', ''));
+  introduceNewShaderVar(uAmpl1, const ShaderVarDesc('float', ''));
+  introduceNewShaderVar(uAmpl2, const ShaderVarDesc('float', ''));
+  introduceNewShaderVar(uAmpl3, const ShaderVarDesc('float', ''));
+  introduceNewShaderVar(uMode, const ShaderVarDesc('float', ''));
+  introduceNewShaderVar(uSpeed, const ShaderVarDesc('float', ''));
 
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   final web.HTMLCanvasElement canvas =
@@ -137,7 +137,7 @@ void main() {
 
   final RenderProgram programPerlin = lifetime.own(
     RenderProgram.create(
-      name: "perlin",
+      name: 'perlin',
       context: cgl,
       vertexShader: nullVertexShader,
       fragmentShader: noiseFragmentShader,
@@ -146,25 +146,25 @@ void main() {
 
   final GpuMesh quad = lifetime.own(shapeQuad(programPerlin, 1));
 
-  final UniformGroup uniforms = lifetime.own(UniformGroup("simplex"))
+  final UniformGroup uniforms = lifetime.own(UniformGroup('simplex'))
     ..forceUniform(uTime, 0.0)
     ..forceUniform(uCanvasSize, vm.Vector2(w + 0.0, h + 0.0));
 
   // Event Handling
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLElement input = node as web.HTMLElement;
     lifetime.own(
       input.onChange.listen((web.Event e) {
         web.HTMLInputElement input = e.target as web.HTMLInputElement;
-        if (input.type == "range") {
+        if (input.type == 'range') {
           web.HTMLOutputElement output =
               web.document.getElementById(input.name) as web.HTMLOutputElement;
           uniforms.forceUniform(input.name, double.parse(input.value));
           output.value = input.value;
         }
-        if (input.type == "radio") {
+        if (input.type == 'radio') {
           uniforms.forceUniform(input.name, double.parse(input.value));
         }
       }),
@@ -173,11 +173,11 @@ void main() {
 
   // Trigger handlers
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLInputElement input = node as web.HTMLInputElement;
-    if (input.type == "radio" && !input.checked) continue;
-    input.dispatchEvent(web.Event("change"));
+    if (input.type == 'radio' && !input.checked) continue;
+    input.dispatchEvent(web.Event('change'));
   }
 
   double lastTimeMs = 0.0;

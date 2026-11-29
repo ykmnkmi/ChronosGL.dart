@@ -48,7 +48,7 @@ abstract class Node extends Spatial {
   bool somethingToDraw() => this is MeshNode;
 
   @override
-  String toString() => "$runtimeType[$name]";
+  String toString() => '$runtimeType[$name]';
 }
 
 /// A transform and child links, with no drawable resources.

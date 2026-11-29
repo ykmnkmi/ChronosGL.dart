@@ -3,7 +3,7 @@ part of 'lib.dart';
 // http://codeflow.org/entries/2012/aug/02/easy-wireframe-display-with-barycentric-coordinates/
 
 const String _wireframeF =
-    """
+    '''
 // the 3 vertices of a Face3 (w == 0) have the centers:
 // (1, 0, 0, 0)) 
 // (0, 1, 0, 0)
@@ -35,15 +35,15 @@ void main() {
     }
     $oFragColor = mix($uColorAlpha, $uColorAlpha2, q);
 }
-""";
+''';
 
-final ShaderObject wireframeVertexShader = ShaderObject.vertex("WireframeV")
+final ShaderObject wireframeVertexShader = ShaderObject.vertex('WireframeV')
   ..addAttributeVars([aPosition, aCenter])
   ..addVaryingVars([vCenter])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
-  ..setBodyWithMain([stdVertexBody, "$vCenter = $aCenter;"]);
+  ..setBodyWithMain([stdVertexBody, '$vCenter = $aCenter;']);
 
-final ShaderObject wireframeFragmentShader = ShaderObject.fragment("WireframeF")
+final ShaderObject wireframeFragmentShader = ShaderObject.fragment('WireframeF')
   ..addVaryingVars([vCenter])
   ..addUniformVars([uColorAlpha, uColorAlpha2, uThickness])
   ..setBody([_wireframeF]);

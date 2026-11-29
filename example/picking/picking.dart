@@ -10,11 +10,11 @@ import '../shared/lifetime.dart';
 final lifetime = ExampleLifetime();
 
 Map<String, vm.Vector3> shapeToColor = {
-  "sphere": colorCyan.toVector3(),
-  "cube": colorRed.toVector3(),
-  "cylinder": colorGreen.toVector3(),
-  "quad": colorMagenta.toVector3(),
-  "torus": colorBlue.toVector3(),
+  'sphere': colorCyan.toVector3(),
+  'cube': colorRed.toVector3(),
+  'cylinder': colorGreen.toVector3(),
+  'quad': colorMagenta.toVector3(),
+  'torus': colorBlue.toVector3(),
 };
 
 void main() {
@@ -23,9 +23,9 @@ void main() {
 
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -49,13 +49,13 @@ void main() {
     CanvasViewport.forCanvas(cgl: cgl, canvas: canvas, camera: camera),
   );
 
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "objects",
+      'objects',
       lifetime.own(
         RenderProgram.create(
-          name: "prog",
+          name: 'prog',
           context: cgl,
           vertexShader: solidColorVertexShader,
           fragmentShader: solidColorFragmentShader,
@@ -67,7 +67,7 @@ void main() {
   phase.add(scene);
 
   {
-    String name = "sphere";
+    String name = 'sphere';
     Material mat = lifetime.own(Material(name))
       ..setUniform(uColor, shapeToColor[name]!);
     Node node = MeshNode(
@@ -78,7 +78,7 @@ void main() {
     scene.add(node);
   }
   {
-    String name = "cube";
+    String name = 'cube';
     Material mat = lifetime.own(Material(name))
       ..setUniform(uColor, shapeToColor[name]!);
     Node node = MeshNode(name, lifetime.own(shapeCube(scene.program)), mat)
@@ -87,7 +87,7 @@ void main() {
   }
 
   {
-    String name = "cylinder";
+    String name = 'cylinder';
     Material mat = lifetime.own(Material(name))
       ..setUniform(uColor, shapeToColor[name]!);
     Node node = MeshNode(
@@ -98,7 +98,7 @@ void main() {
     scene.add(node);
   }
   {
-    String name = "quad";
+    String name = 'quad';
     Material mat = lifetime.own(Material(name))
       ..setUniform(uColor, shapeToColor[name]!);
     Node node = MeshNode(name, lifetime.own(shapeQuad(scene.program, 2)), mat)
@@ -106,7 +106,7 @@ void main() {
     scene.add(node);
   }
   {
-    String name = "torus";
+    String name = 'torus';
     Material mat = lifetime.own(Material(name))
       ..setUniform(uColor, shapeToColor[name]!);
     Node node = MeshNode(
@@ -138,7 +138,7 @@ void main() {
       pixelData[1] + 0.0,
       pixelData[2] + 0.0,
     )..scale(1.0 / 255.0);
-    String shape = "NONE";
+    String shape = 'NONE';
     for (String name in shapeToColor.keys) {
       if (shapeToColor[name] == pick) {
         shape = name;
@@ -146,7 +146,7 @@ void main() {
       }
     }
     Duration dur = DateTime.now().difference(start);
-    return "$shape<br>$x.$y<br>$pixelData<br>${dur.inMicroseconds}us";
+    return '$shape<br>$x.$y<br>$pixelData<br>${dur.inMicroseconds}us';
   }
 
   double lastTimeMs = 0.0;

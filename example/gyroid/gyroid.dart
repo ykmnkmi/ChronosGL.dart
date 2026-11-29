@@ -197,12 +197,12 @@ void main()
 
 """;
 
-final ShaderObject gyroidVertexShader = ShaderObject.vertex("SphericalGyroid")
+final ShaderObject gyroidVertexShader = ShaderObject.vertex('SphericalGyroid')
   ..addAttributeVars([aPosition])
   ..setBody([nullVertexShaderString]);
 
 final ShaderObject gyroidFragmentShader =
-    ShaderObject.fragment("SphericalGyroidF")
+    ShaderObject.fragment('SphericalGyroidF')
       ..addUniformVars([uCanvasSize, uTime])
       ..setBody([_fragmentShader]);
 
@@ -217,9 +217,9 @@ void main() {
   ChronosGL cgl = ChronosGL.fromCanvas(canvas);
 
   RenderProgram program = lifetime.own(
-    RenderProgram("gyroid", cgl, gyroidVertexShader, gyroidFragmentShader),
+    RenderProgram('gyroid', cgl, gyroidVertexShader, gyroidFragmentShader),
   );
-  UniformGroup uniforms = UniformGroup("plain");
+  UniformGroup uniforms = UniformGroup('plain');
   GpuMesh unitQuad = lifetime.own(shapeQuad(program, 1));
 
   late final JSFunction onFrame;

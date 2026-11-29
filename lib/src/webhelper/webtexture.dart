@@ -1,13 +1,13 @@
 part of 'lib.dart';
 
 Future<web.HTMLVideoElement?> makeVideoElementFromCamera() async {
-  logWarn("VideoElement/Camera requested");
+  logWarn('VideoElement/Camera requested');
   web.MediaStream? stream;
   try {
     stream = await web.window.navigator.mediaDevices
         .getUserMedia(web.MediaStreamConstraints(video: true.toJS))
         .toDart;
-    logWarn("VideoElement construction");
+    logWarn('VideoElement construction');
     final video = web.HTMLVideoElement()
       ..autoplay = true
       ..muted = true
@@ -22,7 +22,7 @@ Future<web.HTMLVideoElement?> makeVideoElementFromCamera() async {
         track.stop();
       }
     }
-    logError("Camera open error $error");
+    logError('Camera open error $error');
     return null;
   }
 }
@@ -45,7 +45,7 @@ Texture makeSolidColorTextureRGB(ChronosGL cgl, String url, vm.Vector3 rgb) {
   int r = (255.0 * rgb.r).round();
   int g = (255.0 * rgb.g).round();
   int b = (255.0 * rgb.b).round();
-  return ImageTexture(cgl, url, makeSolidColorCanvas("rgb($r, $g, $b)"));
+  return ImageTexture(cgl, url, makeSolidColorCanvas('rgb($r, $g, $b)'));
 }
 
 Texture makeSolidColorTextureRGBA(ChronosGL cgl, String url, vm.Vector4 rgba) {
@@ -55,6 +55,6 @@ Texture makeSolidColorTextureRGBA(ChronosGL cgl, String url, vm.Vector4 rgba) {
   return ImageTexture(
     cgl,
     url,
-    makeSolidColorCanvas("rgba($r, $g, $b, ${rgba.a})"),
+    makeSolidColorCanvas('rgba($r, $g, $b, ${rgba.a})'),
   );
 }

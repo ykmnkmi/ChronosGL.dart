@@ -1,10 +1,10 @@
 import 'package:chronosgl/src/core/geometry_builder.dart';
 import 'package:chronosgl/src/shape/lib.dart';
-import "package:test/test.dart";
+import 'package:test/test.dart';
 
 void main() {
-  test("cube", () {
-    print("@cube");
+  test('cube', () {
+    print('@cube');
     GeometryBuilder gb = cubeGeometry(
       x: 100.0,
       y: 100.0,
@@ -15,21 +15,21 @@ void main() {
     expect(gb.isOrientableManifoldWithBoundaries(), equals(true));
   });
 
-  test("wedge", () {
-    print("@wedge");
+  test('wedge', () {
+    print('@wedge');
     GeometryBuilder gb = wedgeGeometry();
     expect(gb.generateFaceIndices().length, equals(3 * 3 * 2 + 3 * 2));
   });
 
-  test("quad", () {
-    print("@cylinder");
+  test('quad', () {
+    print('@cylinder');
     GeometryBuilder gb = quadGeometry(1.0);
     expect(gb.generateFaceIndices().length, equals(3 * 2));
   });
 
-  test("cylinder", () {
+  test('cylinder', () {
     for (int i = 3; i < 16; i++) {
-      print("@cylinder $i");
+      print('@cylinder $i');
 
       GeometryBuilder gb = cylinderGeometry(30.0, 60.0, 2.0, i, true);
       expect(gb.generateFaceIndices().length, equals(3 * i * 4));
@@ -37,18 +37,18 @@ void main() {
     }
   });
 
-  test("icosahedron", () {
+  test('icosahedron', () {
     // TODO: come up with a closed form
     var triangles = [0, 240, 960, 3840, 15360, 61440];
     for (int i = 1; i <= 4; ++i) {
-      print("@icosaheron $i");
+      print('@icosaheron $i');
       GeometryBuilder gb = icosahedronGeometry(scale: 100, subdivisions: i);
       expect(gb.generateFaceIndices().length, equals(triangles[i]));
       expect(gb.isOrientableManifoldWithBoundaries(), equals(true));
     }
   });
 
-  test("torus1", () {
+  test('torus1', () {
     GeometryBuilder gb = torusKnotGeometry(
       radius: 20.0,
       tubeRadius: 4.0,
@@ -64,7 +64,7 @@ void main() {
     expect(gb.isOrientableManifoldWithBoundaries(), equals(true));
   });
 
-  test("torus2", () {
+  test('torus2', () {
     GeometryBuilder gb = torusKnotGeometry(
       radius: 20.0,
       tubeRadius: 4.0,
@@ -80,7 +80,7 @@ void main() {
     expect(gb.isOrientableManifoldWithBoundaries(), equals(true));
   });
 
-  test("torus_wireframe", () {
+  test('torus_wireframe', () {
     GeometryBuilder gb = torusKnotGeometryWireframeFriendly(
       radius: 20.0,
       tubeRadius: 4.0,
@@ -95,5 +95,5 @@ void main() {
     expect(gb.isOrientableManifoldWithBoundaries(), equals(true));
   });
 
-  print("PASS");
+  print('PASS');
 }

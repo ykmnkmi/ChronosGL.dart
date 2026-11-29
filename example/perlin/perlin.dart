@@ -1,4 +1,4 @@
-import "dart:async";
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:math' as math;
 
@@ -16,9 +16,9 @@ final List<Future<Object>> gLoadables = [];
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -43,7 +43,7 @@ void main() {
 
   final RenderProgram programTexture = lifetime.own(
     RenderProgram.create(
-      name: "textured",
+      name: 'textured',
       context: cgl,
       vertexShader: texturedVertexShader,
       fragmentShader: texturedFragmentShader,
@@ -51,7 +51,7 @@ void main() {
   );
   final RenderProgram programPerlin = lifetime.own(
     RenderProgram.create(
-      name: "perlin",
+      name: 'perlin',
       context: cgl,
       vertexShader: perlinNoiseVertexShader,
       fragmentShader: makePerlinNoiseColorFragmentShader(false),
@@ -61,19 +61,19 @@ void main() {
   final GpuMesh torus = lifetime.own(shapeTorusKnot(programTexture));
 
   // A gradient texture will be added after it has loaded.
-  final Material matTexture = lifetime.own(Material("texture"))
+  final Material matTexture = lifetime.own(Material('texture'))
     ..setUniform(
       uModelMatrix,
       vm.Matrix4.identity()..setTranslationRaw(-50.0, 0.0, 0.0),
     )
     ..setUniform(uColor, vm.Vector3.zero());
-  var future = loadImage("../gradient.jpg")
+  var future = loadImage('../gradient.jpg')
     ..then((img) {
       if (lifetime.isDisposed) return;
       Texture gradient = lifetime.own(
         ImageTexture.fromImage(
           context: cgl,
-          name: "../gradient.jpg",
+          name: '../gradient.jpg',
           image: img,
         ),
       );
@@ -81,7 +81,7 @@ void main() {
     });
   gLoadables.add(future);
 
-  final Material matPerlin = lifetime.own(Material("perlin"))
+  final Material matPerlin = lifetime.own(Material('perlin'))
     ..setUniform(uTransformationMatrix, vm.Matrix4.zero())
     ..setUniform(
       uModelMatrix,
@@ -90,7 +90,7 @@ void main() {
 
   final RenderProgram progStars = lifetime.own(
     RenderProgram.create(
-      name: "stars",
+      name: 'stars',
       context: cgl,
       vertexShader: pointSpritesVertexShader,
       fragmentShader: pointSpritesFragmentShader,

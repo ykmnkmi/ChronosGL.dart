@@ -63,7 +63,7 @@ Future<web.HTMLVideoElement> loadVideo(String url) async {
   return video;
 }
 
-final List<String> _kUrlInfix = ["nx", "px", "ny", "py", "nz", "pz"];
+final List<String> _kUrlInfix = ['nx', 'px', 'ny', 'py', 'nz', 'pz'];
 
 List<Future<web.HTMLImageElement>> loadCubeImages(
   String urlPrefix,

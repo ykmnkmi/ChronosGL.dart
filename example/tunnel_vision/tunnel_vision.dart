@@ -1,4 +1,4 @@
-import "dart:async";
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:math' as math;
 
@@ -23,7 +23,7 @@ const double flySpeedDivider = 3.0;
 const double cameraIntroEnd = 6.0;
 const double cameraTargetDistance = 0.3;
 
-const String modelFile = "../ct_logo.obj";
+const String modelFile = '../ct_logo.obj';
 
 const String about = """ 
 Music: Life's things by Mindthings.
@@ -144,13 +144,13 @@ class TheNodes {
 }
 
 void main() {
-  introduceNewShaderVar(uFadeFactor, const ShaderVarDesc("float", ""));
+  introduceNewShaderVar(uFadeFactor, const ShaderVarDesc('float', ''));
   final web.HTMLDivElement infoElement =
-      web.document.getElementById("info") as web.HTMLDivElement;
+      web.document.getElementById('info') as web.HTMLDivElement;
   final web.HTMLCanvasElement canvas =
-      web.document.getElementById("webgl-canvas") as web.HTMLCanvasElement;
+      web.document.getElementById('webgl-canvas') as web.HTMLCanvasElement;
   final web.HTMLAudioElement musicElement =
-      web.document.getElementById("music") as web.HTMLAudioElement;
+      web.document.getElementById('music') as web.HTMLAudioElement;
   final ChronosGL cgl = ChronosGL.fromCanvas(canvas);
   final theNodes = TheNodes();
 
@@ -168,17 +168,17 @@ void main() {
     ),
   );
 
-  theNodes.material = lifetime.own(Material("matLogo"))
+  theNodes.material = lifetime.own(Material('matLogo'))
     ..setUniform(uFadeFactor, 0.0);
 
   // =========================================
   final RenderBatch scenePnvc = lifetime.ownBatch(
-    RenderBatch("", makeVertexColorShader(cgl), [perspective]),
+    RenderBatch('', makeVertexColorShader(cgl), [perspective]),
   );
   phase.add(scenePnvc);
 
   theNodes.knot = MeshNode(
-    "knot",
+    'knot',
     lifetime.own(
       shapeTorusKnot(scenePnvc.program, segmentsR: 512, segmentsT: 64),
     ),
@@ -189,7 +189,7 @@ void main() {
   // =========================================
   final RenderProgram pncNovertexmovement = lifetime.own(
     RenderProgram.create(
-      name: "flying_logo",
+      name: 'flying_logo',
       context: cgl,
       vertexShader: perlinNoiseVertexShader,
       fragmentShader: makePerlinNoiseColorFragmentShader(false),
@@ -197,14 +197,14 @@ void main() {
   );
 
   final RenderBatch scenePncNovertexmovement = lifetime.ownBatch(
-    RenderBatch("", pncNovertexmovement, [perspective]),
+    RenderBatch('', pncNovertexmovement, [perspective]),
   );
   phase.add(scenePncNovertexmovement);
 
   // =========================================
   final RenderProgram pncb = lifetime.own(
     RenderProgram.create(
-      name: "background",
+      name: 'background',
       context: cgl,
       vertexShader: perlinNoiseVertexShader,
       fragmentShader: makePerlinNoiseColorFragmentShader(true),
@@ -212,12 +212,12 @@ void main() {
   );
 
   final RenderBatch scenePncb = lifetime.ownBatch(
-    RenderBatch("", pncb, [perspective]),
+    RenderBatch('', pncb, [perspective]),
   );
   phase.add(scenePncb);
 
   theNodes.icoBig = MeshNode(
-    "large_sphere",
+    'large_sphere',
     lifetime.own(
       shapeIcosahedron(scenePncb.program, subdivisions: 3, scale: 500),
     ),
@@ -228,7 +228,7 @@ void main() {
   // =========================================
   final RenderProgram pnc = lifetime.own(
     RenderProgram.create(
-      name: "flying_deformaning_ball",
+      name: 'flying_deformaning_ball',
       context: cgl,
       vertexShader: deformingPerlinNoiseVertexShader,
       fragmentShader: makePerlinNoiseColorFragmentShader(false),
@@ -236,11 +236,11 @@ void main() {
   );
 
   final RenderBatch scenePnc = lifetime.ownBatch(
-    RenderBatch("", pnc, [perspective]),
+    RenderBatch('', pnc, [perspective]),
   );
   phase.add(scenePnc);
   theNodes.icoSmall = MeshNode(
-    "small_sphere",
+    'small_sphere',
     lifetime.own(shapeIcosahedron(scenePnc.program, subdivisions: 4)),
     theNodes.material,
   )..enabled = false;
@@ -250,7 +250,7 @@ void main() {
     ..then((String content) {
       if (lifetime.isDisposed) return;
       GeometryBuilder gb = importGeometryFromWavefront(content);
-      GpuMesh md = lifetime.own(uploadGeometry("", pncNovertexmovement, gb));
+      GpuMesh md = lifetime.own(uploadGeometry('', pncNovertexmovement, gb));
       theNodes.ctLogo = MeshNode(md.name, md, theNodes.material)
         ..rotX(math.pi / 2.0)
         ..rotZ(math.pi)

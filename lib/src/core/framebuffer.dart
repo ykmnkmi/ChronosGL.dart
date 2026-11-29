@@ -20,26 +20,26 @@ int textureChannelsByType(int format) {
 String _formatName(int format) {
   switch (format) {
     case glLuminance:
-      return "GL_LUMINANCE";
+      return 'GL_LUMINANCE';
     case glLuminanceAlpha:
-      return "GL_LUMINANCE_ALPHA";
+      return 'GL_LUMINANCE_ALPHA';
     case glRgb:
-      return "GL_RGB";
+      return 'GL_RGB';
     case glRgba:
-      return "GL_RGBA";
+      return 'GL_RGBA';
     default:
-      return "$format";
+      return '$format';
   }
 }
 
 String _typeName(int code) {
   switch (code) {
     case glUnsignedByte:
-      return "GL_UNSIGNED_BYTE";
+      return 'GL_UNSIGNED_BYTE';
     case glFloat:
-      return "GL_FLOAT";
+      return 'GL_FLOAT';
     default:
-      return "$code";
+      return '$code';
   }
 }
 
@@ -58,7 +58,7 @@ class FramebufferFormat {
 
   @override
   String toString() {
-    return "FB-FMT: ${_formatName(format)} [$channels] ${_typeName(type)}";
+    return 'FB-FMT: ${_formatName(format)} [$channels] ${_typeName(type)}';
   }
 }
 
@@ -135,7 +135,7 @@ class Framebuffer {
       bindingSaved = true;
       final color = TypedTexture(
         _cgl,
-        "frame::color",
+        'frame::color',
         w,
         h,
         glRgba8,
@@ -146,7 +146,7 @@ class Framebuffer {
       if (withDepth) {
         final depth = TypedTexture(
           _cgl,
-          "frame::depth",
+          'frame::depth',
           w,
           h,
           glDepthComponent24,

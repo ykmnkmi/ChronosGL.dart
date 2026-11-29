@@ -1,18 +1,18 @@
 part of 'lib.dart';
 
-final ShaderObject ssaoVertexShader = ShaderObject.vertex("SSAOV")
+final ShaderObject ssaoVertexShader = ShaderObject.vertex('SSAOV')
   ..addAttributeVars([aPosition, aTexUV])
   ..addVaryingVars([vTexUV])
   ..setBody([nullVertexShaderWithTextureForwardString]);
 
-final ShaderObject ssaoFragmentShader = ShaderObject.fragment("SSAOF")
+final ShaderObject ssaoFragmentShader = ShaderObject.fragment('SSAOF')
   ..addVaryingVars([vTexUV])
   //..AddUniformVar(uFogEnabled)
   //..AddUniformVar(uFogNear)
   //..AddUniformVar(uFogFar)
   ..addUniformVars([uCanvasSize, uCameraNear, uCameraFar, uTexture, uDepthMap])
   ..setBody([
-    """
+    '''
 
     //uniform bool fogEnabled;
     const bool fogEnabled=false;
@@ -160,5 +160,5 @@ final ShaderObject ssaoFragmentShader = ShaderObject.fragment("SSAOF")
       //$oFragColor = vec4( color, 1.0 );
     }
     
-    """,
+    ''',
   ]);

@@ -9,7 +9,7 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-const String meshFile = "../asset/dragon/dragon.obj";
+const String meshFile = '../asset/dragon/dragon.obj';
 
 web.HTMLInputElement gShowNormals =
     web.document.querySelector('#normals') as web.HTMLInputElement;
@@ -20,9 +20,9 @@ web.HTMLInputElement gShowWires =
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -42,7 +42,7 @@ void main() {
     ),
   );
   CameraUniforms perspective = CameraUniforms(camera);
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -53,10 +53,10 @@ void main() {
   );
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "solid",
+      'solid',
       lifetime.own(
         RenderProgram.create(
-          name: "solid",
+          name: 'solid',
           context: cgl,
           vertexShader: solidColorVertexShader,
           fragmentShader: solidColorFragmentShader,
@@ -67,9 +67,9 @@ void main() {
   );
   phase.add(scene);
 
-  final Material matWire = lifetime.own(Material("wire"))
+  final Material matWire = lifetime.own(Material('wire'))
     ..setUniform(uColor, colorYellow.toVector3());
-  final Material matNorm = lifetime.own(Material("normal"))
+  final Material matNorm = lifetime.own(Material('normal'))
     ..setUniform(uColor, colorBlue.toVector3());
 
   late Node nodeWire;

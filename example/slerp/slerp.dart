@@ -15,10 +15,10 @@ final lifetime = ExampleLifetime();
 RenderBatch makeStarScene(ChronosGL cgl, UniformGroup perspective, int num) {
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "stars",
+      'stars',
       lifetime.own(
         RenderProgram.create(
-          name: "stars",
+          name: 'stars',
           context: cgl,
           vertexShader: pointSpritesVertexShader,
           fragmentShader: pointSpritesFragmentShader,
@@ -67,7 +67,7 @@ vm.Quaternion slerp(vm.Quaternion a, vm.Quaternion b, double t) {
   );
 }
 
-const String modelFile = "../ct_logo.obj";
+const String modelFile = '../ct_logo.obj';
 
 final List<Future<Object>> gLoadables = [];
 
@@ -87,7 +87,7 @@ void main() {
     ),
   );
   final CameraUniforms perspective = CameraUniforms(camera);
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -99,10 +99,10 @@ void main() {
 
   final RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "demo",
+      'demo',
       lifetime.own(
         RenderProgram.create(
-          name: "demo",
+          name: 'demo',
           context: cgl,
           vertexShader: demoVertexShader,
           fragmentShader: demoFragmentShader,
@@ -115,12 +115,12 @@ void main() {
 
   phase.add(makeStarScene(cgl, perspective, 2000));
 
-  final Material mat = lifetime.own(Material("mat"));
+  final Material mat = lifetime.own(Material('mat'));
   final math.Random rng = math.Random();
   final vm.Quaternion start = vm.Quaternion.identity();
   final vm.Quaternion end = vm.Quaternion.identity();
   final vm.Vector3 axis = vm.Vector3(0.0, 0.0, 1.0);
-  final Node node = GroupNode("wrapper");
+  final Node node = GroupNode('wrapper');
   scene.add(node);
   node.lookAt(vm.Vector3(100.0, 0.0, -100.0));
 
@@ -129,7 +129,7 @@ void main() {
       if (lifetime.isDisposed) return;
       final GeometryBuilder gb = importGeometryFromWavefront(content);
       final GpuMesh ctLogo = lifetime.own(
-        uploadGeometry("", scene.program, gb),
+        uploadGeometry('', scene.program, gb),
       );
       final Node mesh = MeshNode(ctLogo.name, ctLogo, mat)
         ..rotX(3.14 / 2)
@@ -152,7 +152,7 @@ void main() {
       node.transform.setRotation(rm);
       return;
     } else {
-      print("new rotation");
+      print('new rotation');
       time = 0.0;
       double angle;
       if (rng.nextBool()) {
@@ -164,7 +164,7 @@ void main() {
         axis.setValues(1.0, 0.0, 0.0);
         angle = 0.0;
       }
-      print("new rotation axis: $axis");
+      print('new rotation axis: $axis');
       start.setFromRotation(node.transform.getRotation());
       end.setAxisAngle(axis, angle);
     }

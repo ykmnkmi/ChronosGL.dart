@@ -11,10 +11,10 @@ import '../shared/shaders.dart';
 
 final lifetime = ExampleLifetime();
 
-const String meshFile = "../asset/knight/knight.js";
+const String meshFile = '../asset/knight/knight.js';
 
 const String skinningVertexShader =
-    """
+    '''
 mat4 GetBoneMatrix(sampler2D table, int index, int time) {
     vec4 v1 = texelFetch(table, ivec2(index * 4 + 0, time), 0);
     vec4 v2 = texelFetch(table, ivec2(index * 4 + 1, time), 0);
@@ -49,16 +49,16 @@ void main() {
    //vTexUV = $aTexUV;
 }
 
-""";
+''';
 
 const String skinningFragmentShader =
-    """
+    '''
 void main() {
   $oFragColor.rgb = $vColor;
 }
-""";
+''';
 
-final ShaderObject animationVertexShader = ShaderObject.vertex("AnimationV")
+final ShaderObject animationVertexShader = ShaderObject.vertex('AnimationV')
   ..addAttributeVars([aPosition, aBoneIndex, aBoneWeight])
   //..AddAttributeVar(aNormal)
   //..AddAttributeVar(aTexUV)
@@ -73,7 +73,7 @@ final ShaderObject animationVertexShader = ShaderObject.vertex("AnimationV")
   ])
   ..setBody([skinningVertexShader]);
 
-final ShaderObject animationFragmentShader = ShaderObject.fragment("AnimationV")
+final ShaderObject animationFragmentShader = ShaderObject.fragment('AnimationV')
   ..addVaryingVars([vColor])
   //..AddVaryingVar(vTexUV)
   //..AddUniformVar(uTextureSampler)
@@ -84,9 +84,9 @@ final double kAnimTimeStep = 0.0333;
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -109,10 +109,10 @@ void main() {
 
   final RenderBatch sceneAnim = lifetime.ownBatch(
     RenderBatch(
-      "animation",
+      'animation',
       lifetime.own(
         RenderProgram(
-          "animation",
+          'animation',
           cgl,
           animationVertexShader,
           animationFragmentShader,
@@ -124,10 +124,10 @@ void main() {
 
   final RenderBatch sceneSkeleton = lifetime.ownBatch(
     RenderBatch(
-      "solid",
+      'solid',
       lifetime.own(
         RenderProgram(
-          "solid",
+          'solid',
           cgl,
           solidColorVertexShader,
           solidColorFragmentShader,
@@ -139,9 +139,9 @@ void main() {
 
   final RenderBatch sceneDemo = lifetime.ownBatch(
     RenderBatch(
-      "demo",
+      'demo',
       lifetime.own(
-        RenderProgram("demo", cgl, demoVertexShader, demoFragmentShader),
+        RenderProgram('demo', cgl, demoVertexShader, demoFragmentShader),
       ),
       [perspective],
     ),
@@ -151,7 +151,7 @@ void main() {
     sceneSkeleton.program.hasDownwardCompatibleAttributesTo(sceneAnim.program),
   );
 
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl))
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl))
     ..add(sceneSkeleton)
     ..add(sceneAnim)
     ..add(sceneDemo);
@@ -164,40 +164,40 @@ void main() {
     ),
   );
 
-  final Material matWire = lifetime.own(Material("wire"))
+  final Material matWire = lifetime.own(Material('wire'))
     ..setUniform(uColor, vm.Vector3(1.0, 1.0, 0.0));
 
   late BoneVisualizer boneVisualizer;
   late TypedTextureMutable animationTable;
   late List<double> animationSteps;
 
-  Material mat = lifetime.own(Material("mat"));
+  Material mat = lifetime.own(Material('mat'));
 
   Map<String, RenderProgram> programMap = {
-    "idSkeleton": sceneSkeleton.program,
-    "idStatic": sceneDemo.program,
-    "idAnimation": sceneAnim.program,
+    'idSkeleton': sceneSkeleton.program,
+    'idStatic': sceneDemo.program,
+    'idAnimation': sceneAnim.program,
   };
 
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLElement input = node as web.HTMLElement;
     lifetime.own(
       input.onChange.listen((web.Event e) {
         web.HTMLInputElement input = e.target as web.HTMLInputElement;
-        print("${input.id} toggle ${input.checked}");
+        print('${input.id} toggle ${input.checked}');
         programMap[input.id]!.enabled = input.checked;
       }),
     );
   }
 
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLElement input = node as web.HTMLElement;
-    print("initialize inputs ${input.id}");
-    input.dispatchEvent(web.Event("change"));
+    print('initialize inputs ${input.id}');
+    input.dispatchEvent(web.Event('change'));
   }
 
   double? lastTimeMs;
@@ -245,7 +245,7 @@ void main() {
         uploadGeometry(meshFile, sceneAnim.program, gb[0]),
       );
       Node mesh = MeshNode(md.name, md, mat)..rotX(-3.14 / 4);
-      Node n = GroupNode("wrapper", mesh);
+      Node n = GroupNode('wrapper', mesh);
       n.lookAt(vm.Vector3(100.0, 0.0, 0.0));
       sceneDemo.add(n);
       sceneAnim.add(n);
@@ -264,7 +264,7 @@ void main() {
       animationTable = lifetime.own(
         TypedTextureMutable(
           cgl,
-          "anim",
+          'anim',
           skeleton.length * 4,
           animationSteps.length,
           glRgba32f,
@@ -282,7 +282,7 @@ void main() {
         BoneVisualizer(sceneSkeleton.program, matWire, skeleton, anim),
       );
       Node mesh = boneVisualizer.mesh..rotX(3.14 / 4);
-      Node n = GroupNode("wrapper", mesh);
+      Node n = GroupNode('wrapper', mesh);
       n.lookAt(vm.Vector3(100.0, 0.0, 0.0));
       sceneSkeleton.add(n);
     }

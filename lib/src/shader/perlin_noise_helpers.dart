@@ -2,7 +2,7 @@ part of 'lib.dart';
 
 // https://github.com/ashima/webgl-noise
 
-const String perlinNoiseFunctions = """
+const String perlinNoiseFunctions = '''
 vec3 mod289(vec3 x)
 {
   return x - floor(x * (1.0 / 289.0)) * 289.0;
@@ -97,4 +97,4 @@ float pnoise(vec3 P, vec3 rep)
   float n_xyz = mix(n_yz.x, n_yz.y, fade_xyz.x); 
   return 2.2 * n_xyz;
 }
-""";
+''';

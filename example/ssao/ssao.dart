@@ -10,7 +10,7 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-const String modelFile = "../ct_logo.obj";
+const String modelFile = '../ct_logo.obj';
 
 final List<Future<Object>> gLoadables = [];
 
@@ -20,9 +20,9 @@ final web.HTMLInputElement gSSAO =
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -59,7 +59,7 @@ void main() {
 
   final RenderProgram progSolid = lifetime.own(
     RenderProgram.create(
-      name: "solid",
+      name: 'solid',
       context: cgl,
       vertexShader: solidColorVertexShader,
       fragmentShader: solidColorFragmentShader,
@@ -68,14 +68,14 @@ void main() {
 
   final RenderProgram progSSAO = lifetime.own(
     RenderProgram.create(
-      name: "ssao",
+      name: 'ssao',
       context: cgl,
       vertexShader: ssaoVertexShader,
       fragmentShader: ssaoFragmentShader,
     ),
   );
 
-  final UniformGroup uniforms = lifetime.own(UniformGroup("plain"))
+  final UniformGroup uniforms = lifetime.own(UniformGroup('plain'))
     ..setUniform(uCameraNear, 0.1)
     ..setUniform(uCameraFar, 2520.0)
     ..setUniform(uCanvasSize, vm.Vector2(0.0 + width, 0.0 + height))
@@ -89,11 +89,11 @@ void main() {
     ..then((String content) {
       if (lifetime.isDisposed) return;
       GeometryBuilder gb = importGeometryFromWavefront(content);
-      ctLogo = lifetime.own(uploadGeometry("", progSolid, gb));
+      ctLogo = lifetime.own(uploadGeometry('', progSolid, gb));
     });
   gLoadables.add(future);
 
-  Material material = lifetime.own(Material("mat"))
+  Material material = lifetime.own(Material('mat'))
     ..setUniform(uColor, colorGray8.toVector3())
     ..setUniform(uModelMatrix, vm.Matrix4.identity()..rotateX(math.pi / 2));
 

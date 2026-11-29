@@ -4,7 +4,7 @@ part of 'lib.dart';
 class Orthographic extends UniformGroup {
   // d = "down", up is computed dynamically based on height & width
   Orthographic(this._camera, this._l, this._r, this._d, this._f, this._b)
-    : super("othrogrpahic") {
+    : super('othrogrpahic') {
     update();
   }
 
@@ -52,7 +52,7 @@ class Perspective extends UniformGroup {
     this._camera,
     this._near,
     this._far, [
-    String name = "perspective",
+    String name = 'perspective',
   ]) : super(name) {
     update();
   }

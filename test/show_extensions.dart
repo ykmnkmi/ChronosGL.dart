@@ -1,12 +1,12 @@
-@TestOn("chrome")
+@TestOn('chrome')
 library;
 
 import 'package:chronosgl/chronosgl.dart';
-import "package:test/test.dart";
+import 'package:test/test.dart';
 import 'package:web/web.dart' as web;
 
 void main() {
-  test("show_extensions", () {
+  test('show_extensions', () {
     final canvas = web.HTMLCanvasElement()
       ..width = 200
       ..height = 200;
@@ -37,5 +37,5 @@ void main() {
     }
   });
 
-  print("PASS");
+  print('PASS');
 }

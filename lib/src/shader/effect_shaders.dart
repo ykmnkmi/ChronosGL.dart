@@ -1,28 +1,28 @@
 part of 'lib.dart';
 
-final ShaderObject effectVertexShader = ShaderObject.vertex("null")
+final ShaderObject effectVertexShader = ShaderObject.vertex('null')
   ..addAttributeVars([aPosition])
   ..setBody([nullVertexShaderString]);
 
 final ShaderObject copyVertexShader = effectVertexShader;
 
-final ShaderObject copyFragmentShader = ShaderObject.fragment("copyF")
+final ShaderObject copyFragmentShader = ShaderObject.fragment('copyF')
   ..addUniformVars([uTexture])
   ..setBodyWithMain([
-    "$oFragColor = texelFetch($uTexture, ivec2(gl_FragCoord.xy), 0);",
+    '$oFragColor = texelFetch($uTexture, ivec2(gl_FragCoord.xy), 0);',
   ]);
 
-final ShaderObject scalingCopyVertexShader = ShaderObject.vertex("nullUV")
+final ShaderObject scalingCopyVertexShader = ShaderObject.vertex('nullUV')
   ..addAttributeVars([aPosition, aTexUV])
   ..addVaryingVars([vTexUV])
   ..setBody([nullVertexShaderWithTextureForwardString]);
 
-final ShaderObject scalingCopyFragmentShader = ShaderObject.fragment("copyF")
+final ShaderObject scalingCopyFragmentShader = ShaderObject.fragment('copyF')
   ..addUniformVars([uTexture])
   ..addVaryingVars([vTexUV])
-  ..setBodyWithMain(["$oFragColor = texture($uTexture, $vTexUV);"]);
+  ..setBodyWithMain(['$oFragColor = texture($uTexture, $vTexUV);']);
 
-const String _libFragment = """
+const String _libFragment = '''
 vec3 RGBtoHSV(vec3 rgb) {
    float r = rgb.r;
    float g = rgb.g;
@@ -76,12 +76,12 @@ vec3 HSVtoRGB(vec3 hsv) {
    else if (i == 4) return vec3(t, p, v);
    return vec3(v, p, q);
 }
-""";
+''';
 
 // Inspired by
 // http://coding-experiments.blogspot.sg/2011/01/toon-pixel-shader.html
 String _toonFragment =
-    """
+    '''
 
 vec3 config = vec3(1.0 / 80.0, 6.0, 3.0);
 // vec3 config = vec3(0.2, 2.0, 2.0);
@@ -130,9 +130,9 @@ void main() {
     //vec3 vRGB = HSVtoRGB(vHSV);
     $oFragColor = vec4(vRGB, 1.0);
 }
-""";
+''';
 
-final ShaderObject toonFragmentShader = ShaderObject.fragment("ToonF")
+final ShaderObject toonFragmentShader = ShaderObject.fragment('ToonF')
   ..addUniformVars([uTexture])
   ..setBody([_libFragment, _toonFragment]);
 
@@ -141,7 +141,7 @@ final ShaderObject toonFragmentShader = ShaderObject.fragment("ToonF")
 // where is the height of an equilateral triangle with edge length 1.0
 // H = sqrt(0.75)  = 0.866025404;
 const String _hexPixelateFragment =
-    """
+    '''
 
 float S = 0.86602540378;
 
@@ -186,17 +186,17 @@ void main() {
     vec2 q = ToNormalizedSpace(c, texdim);
     $oFragColor = texelFetch($uTexture, ivec2(q), 0);
 }
-""";
+''';
 
 final ShaderObject hexPixelateFragmentShader =
-    ShaderObject.fragment("HexPixelateF")
+    ShaderObject.fragment('HexPixelateF')
       ..addUniformVars([uCenter2, uPointSize, uTexture])
       ..setBody([_hexPixelateFragment]);
 
-final ShaderObject dotFragmentShader = ShaderObject.fragment("DotF")
+final ShaderObject dotFragmentShader = ShaderObject.fragment('DotF')
   ..addUniformVars([uCenter2, uScale, uAngle, uTexture])
   ..setBody([
-    """
+    '''
 // Inspired by three.js
 
 float pattern(vec2 tex) {
@@ -214,12 +214,12 @@ void main() {
     vec2 tex = center - $uCenter2;
 		$oFragColor = vec4( vec3( average * 10.0 - 5.0 + pattern(tex) ), color.a );
 }
-""",
+''',
   ]);
 
 // Inspired by https://www.shadertoy.com/view/4dBGzK
 const String _tvDistortionFragment =
-    """
+    '''
 float rand(vec2 co)  {
     float a = 12.9898;
     float b = 78.233;
@@ -252,16 +252,16 @@ void main() {
 			float b = texelFetch($uTexture, ivec2(dim * vec2(x + d.b, y)), 0).b;
 			$oFragColor = vec4( r, g, b, 1.0 );
 }
-""";
+''';
 
-final ShaderObject tvDistortionFragmentShader = ShaderObject.fragment("DotF")
+final ShaderObject tvDistortionFragmentShader = ShaderObject.fragment('DotF')
   ..addUniformVars([uScale, uTime, uTexture])
   ..setBody([_tvDistortionFragment]);
 
-final ShaderObject kaleidoscopeShader = ShaderObject.fragment("KaleidoscopeF")
+final ShaderObject kaleidoscopeShader = ShaderObject.fragment('KaleidoscopeF')
   ..addUniformVars([uScale, uCenter2, uTexture])
   ..setBody([
-    """
+    '''
 vec2 kaleidoscope( vec2 uv, float n) {
    float PI = 3.1415926;
     float angle = PI / n;
@@ -277,13 +277,13 @@ void main() {
     vec2 uv = $uCenter2 + kaleidoscope(p - $uCenter2, $uScale);
     $oFragColor = texelFetch($uTexture, ivec2(uv * dim), 0);
 }
-""",
+''',
   ]);
 
-final ShaderObject lumidotsFragmentShader = ShaderObject.fragment("LumidotsF")
+final ShaderObject lumidotsFragmentShader = ShaderObject.fragment('LumidotsF')
   ..addUniformVars([uPointSize, uTexture])
   ..setBody([
-    """
+    '''
 // Inspired by https://www.shadertoy.com/view/MtcXRB
 
 // http://stackoverflow.com/questions/596216/formula-to-determine-brightness-of-rgb-color
@@ -302,27 +302,27 @@ void main() {
                               distance(center, uv) / lum / r);
     $oFragColor.rgb = col.rgb * alpha;
 }
-""",
+''',
   ]);
 
 final ShaderObject squarePixelateFragmentShader =
-    ShaderObject.fragment("SquarePixelateF")
+    ShaderObject.fragment('SquarePixelateF')
       ..addUniformVars([uPointSize, uTexture])
       ..setBody([
-        """
+        '''
 void main() {
     float r = $uPointSize;
     vec2 center = floor(gl_FragCoord.xy / r / 2.0) * 2.0 * r + r;
     $oFragColor = texelFetch($uTexture, ivec2(center), 0);
 }
-""",
+''',
       ]);
 
 final ShaderObject luminosityHighPassFragmentShader =
-    ShaderObject.fragment("LuminosityHighPassF")
+    ShaderObject.fragment('LuminosityHighPassF')
       ..addUniformVars([uRange, uColorAlpha, uTexture])
       ..setBody([
-        """
+        '''
 // http://stackoverflow.com/questions/596216/formula-to-determine-brightness-of-rgb-color
 float RGB2Luma(vec3 rgb) { return dot(rgb, vec3(0.212, 0.715, 0.072)); }
 // float RGB2Luma(vec3 rgb) { return dot(rgb, vec3(0.299, 0.587, 0.114)); }
@@ -333,13 +333,13 @@ void main() {
     float alpha = smoothstep($uRange.x, $uRange.y, luma);
     $oFragColor = mix($uColorAlpha, color, alpha );
 }
- """,
+ ''',
       ]);
 
-final ShaderObject fisheyeFragmentShader = ShaderObject.fragment("FisheyePassF")
+final ShaderObject fisheyeFragmentShader = ShaderObject.fragment('FisheyePassF')
   ..addUniformVars([uTexture])
   ..setBody([
-    """
+    '''
 float fisheye_radius = 1.0;
       
 void main() {
@@ -357,13 +357,13 @@ void main() {
     vec2 uv = vec2(pixel.x, normalized_arc_length); 
     $oFragColor = texelFetch($uTexture, ivec2(dim *uv), 0);
 }
-""",
+''',
   ]);
 
-final ShaderObject filmFragmentShader = ShaderObject.fragment("FilmPassF")
+final ShaderObject filmFragmentShader = ShaderObject.fragment('FilmPassF')
   ..addUniformVars([uTexture])
   ..setBody([
-    """
+    '''
 
 vec2 translation = vec2(0.1, 0.0);
 float frame = 1.0;
@@ -408,7 +408,7 @@ void main() {
     uv = vec2(pixel.x, mod(uv.y, 1.));
     $oFragColor = vec4(scene(uv, pixel, dim), 1.);
 }
-""",
+''',
   ]);
 
 final vm.Matrix3 convolutionMatrixEmboss = vm.Matrix3(
@@ -490,10 +490,10 @@ final vm.Matrix3 convolutionMatrixBlur = vm.Matrix3(
 final vm.Vector3 convolutionOffsetBlur = vm.Vector3(0.0, 0.0, 0.0);
 
 final ShaderObject convolution3x3FragmentShader =
-    ShaderObject.fragment("Convolution3x3F")
+    ShaderObject.fragment('Convolution3x3F')
       ..addUniformVars([uTexture, uColor, uConvolutionMatrix])
       ..setBody([
-        """
+        '''
 void main() {
     mat3 m = $uConvolutionMatrix;
     ivec2 center = ivec2(gl_FragCoord.xy);
@@ -506,14 +506,14 @@ void main() {
     $oFragColor.rgb = $uColor + sum;
 }
 
-""",
+''',
       ]);
 
 final ShaderObject scanlineFragmentShader =
-    ShaderObject.fragment("ScanlinePixelateF")
+    ShaderObject.fragment('ScanlinePixelateF')
       ..addUniformVars([uTexture, uRange])
       ..setBody([
-        """
+        '''
       
 // const vec3 comp = vec3(0.05, 0.15, 0.95);
 const vec3 comp = vec3(0.1, 0.30, 0.85);
@@ -530,13 +530,13 @@ void main() {
               dot(comp.xy * sin(pixel / dim * sine_coord), vec2(1.0, 1.0));
     $oFragColor = vec4(color * m, 1.0);
 }
-""",
+''',
       ]);
 
-final ShaderObject waterFragmentShader = ShaderObject.fragment("WaterPixelateF")
+final ShaderObject waterFragmentShader = ShaderObject.fragment('WaterPixelateF')
   ..addUniformVars([uTexture, uTime])
   ..setBody([
-    """
+    '''
 float wave(vec2 pos, float srcX, float srcY, float t) {
    float dist = 300.0 * length(pos - vec2(srcX, srcY));
    return sin(dist - 0.15 * t);
@@ -557,7 +557,7 @@ void main() {
     res += wave(uv, -1.0, 1.4, t);
     $oFragColor = vec4(color * (0.9 + 0.012 * res), 1.0);
 }
-""",
+''',
   ]);
 
 /// Creates diagonal (mode 0) or regular (mode 1) crosshatching.
@@ -565,11 +565,11 @@ ShaderObject crosshatchFragmentShader(int mode) {
   if (mode != 0 && mode != 1) {
     throw ArgumentError.value(mode, 'mode', 'Expected 0 or 1');
   }
-  return ShaderObject.fragment("crosshatchPixelateF")
+  return ShaderObject.fragment('crosshatchPixelateF')
     ..addUniformVars([uTexture])
     ..setBody([
-      "#define MODE $mode",
-      """
+      '#define MODE $mode',
+      '''
 float level1 = 1.0;
 float level2 = 0.7;
 float level3 = 0.5;
@@ -622,7 +622,7 @@ void main()  {
     $oFragColor = vec4(vec3(color), 1.0);
 }      
 
-""",
+''',
     ]);
 }
 
@@ -631,7 +631,7 @@ void main()  {
 //
 // Sepia
 // http://www.nutty.ca/?page_id=352&link=old_film
-const String photoEffectHelper = """
+const String photoEffectHelper = '''
 
 vec3 SepiaColor(float gray, float sepiaFactor) {
     vec3 sepiaColor = vec3(112.0 / 255.0, 66.0 / 255.0, 20.0 / 255.0);
@@ -707,54 +707,54 @@ float VignettingFactor(vec2 uv, float innerRadius, float outerRadius) {
 	float d = distance(vec2(0.5, 0.5), uv) * 1.414213;
 	return clamp((outerRadius - d) / (outerRadius - innerRadius), 0.0, 1.0);
 }
-""";
+''';
 
-final ShaderObject sepiaFragmentShader = ShaderObject.fragment("sepiaPixelateF")
+final ShaderObject sepiaFragmentShader = ShaderObject.fragment('sepiaPixelateF')
   ..addUniformVars([uTexture, uScale])
   ..setBody([
     photoEffectHelper,
-    """
+    '''
 void main() { 
     vec3 color = texelFetch($uTexture, ivec2(gl_FragCoord.xy), 0).rgb;
     float gray = dot(color, vec3(0.3333));
     // float gray = dot(color, vec3(0.2126, 0.7152, 0.0723));
     $oFragColor = vec4(SepiaColor(gray, $uScale), 1.0);
 }
-""",
+''',
   ]);
 
 final ShaderObject techicolorFragmentShader =
-    ShaderObject.fragment("technicolorPixelateF")
+    ShaderObject.fragment('technicolorPixelateF')
       ..addUniformVars([uTexture])
       ..setBody([
         photoEffectHelper,
-        """
+        '''
 void main() { 
     vec3 color = texelFetch($uTexture, ivec2(gl_FragCoord.xy), 0).rgb;
     $oFragColor = vec4(Technicolor3(color, 0.5), 1.0);
 }
-""",
+''',
       ]);
 
 final ShaderObject vignettingFragmentShader =
-    ShaderObject.fragment("vignettingPixelateF")
+    ShaderObject.fragment('vignettingPixelateF')
       ..addUniformVars([uTexture, uRange])
       ..setBody([
         photoEffectHelper,
-        """
+        '''
 void main() { 
     vec2 dim = vec2(textureSize($uTexture, 0));
     vec3 color = texelFetch($uTexture, ivec2(gl_FragCoord.xy), 0).rgb;
     float v = VignettingFactor(gl_FragCoord.xy / dim, $uRange.x, $uRange.y);
     $oFragColor = vec4(color * v, 1.0);
 }
-""",
+''',
       ]);
 
-final ShaderObject blur1DShader9 = ShaderObject.fragment("blurF")
+final ShaderObject blur1DShader9 = ShaderObject.fragment('blurF')
   ..addUniformVars([uTexture, uDirection])
   ..setBody([
-    """
+    '''
 void main() { 
     vec4 sum = vec4(0.0);
     vec2 c = gl_FragCoord.xy;
@@ -770,13 +770,13 @@ void main() {
     sum  += texelFetch($uTexture, ivec2(c + 4.0 * d), 0) * 0.0510;
     $oFragColor = sum;
 }
-""",
+''',
   ]);
 
-final ShaderObject blur1DShader7 = ShaderObject.fragment("blurF")
+final ShaderObject blur1DShader7 = ShaderObject.fragment('blurF')
   ..addUniformVars([uTexture, uDirection])
   ..setBody([
-    """
+    '''
 void main() { 
     vec4 sum = vec4(0.0);
     vec2 c = gl_FragCoord.xy;
@@ -790,13 +790,13 @@ void main() {
     sum  += texelFetch($uTexture, ivec2(c + 3.0 * d), 0) * (1.0 / 64.0);
     $oFragColor = sum;
 }
-""",
+''',
   ]);
 
-final ShaderObject blur1DShader5 = ShaderObject.fragment("blurF")
+final ShaderObject blur1DShader5 = ShaderObject.fragment('blurF')
   ..addUniformVars([uTexture, uDirection])
   ..setBody([
-    """
+    '''
 void main() { 
     vec4 sum = vec4(0.0);
     vec2 c = gl_FragCoord.xy;
@@ -808,7 +808,7 @@ void main() {
     sum  += texelFetch($uTexture, ivec2(c + 2.0 * d), 0) * (1.0 / 16.0);
     $oFragColor = sum;
 }
-""",
+''',
   ]);
 
 /*

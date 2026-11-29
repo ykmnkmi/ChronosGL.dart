@@ -10,40 +10,40 @@ import '../shared/lifetime.dart';
 final lifetime = ExampleLifetime();
 
 Node triangle(RenderProgram program) {
-  final Material mat1 = lifetime.own(Material("mat1"))
+  final Material mat1 = lifetime.own(Material('mat1'))
     ..setUniform(uColor, colorBlue.toVector3());
 
-  final Material mat2 = lifetime.own(Material("mat2"))
+  final Material mat2 = lifetime.own(Material('mat2'))
     ..setUniform(uColor, colorRed.toVector3());
 
-  final Material mat3 = lifetime.own(Material("mat3"))
+  final Material mat3 = lifetime.own(Material('mat3'))
     ..setUniform(uColor, colorGreen.toVector3());
 
   double thickness = 3.0;
   double length = 5.0 * thickness;
 
   Node side1 = MeshNode(
-    "side1",
+    'side1',
     lifetime.own(shapeCube(program, x: length, y: thickness, z: thickness)),
     mat1,
   )..setPos(-thickness, 0.0, 0.0);
 
   Node side2 = MeshNode(
-    "side2",
+    'side2',
     lifetime.own(shapeCube(program, x: thickness, y: thickness, z: length)),
     mat2,
   )..setPos(-length, 0.0, length + thickness);
 
   double length3 = length - thickness;
   Node side3a = MeshNode(
-    "side3a",
+    'side3a',
     lifetime.own(shapeCube(program, x: thickness, y: length3, z: thickness)),
     mat3,
   )..setPos(length, length3 - 1 * thickness, 0.0);
 
   Node side3b =
       MeshNode(
-          "side3b",
+          'side3b',
           lifetime.own(
             shapeWedge(program, x: thickness, y: thickness, z: thickness),
           ),
@@ -52,7 +52,7 @@ Node triangle(RenderProgram program) {
         ..rotY(math.pi)
         ..setPos(length, length + length3 - thickness, 0.0);
 
-  return GroupNode("triangle")
+  return GroupNode('triangle')
     ..add(side1)
     ..add(side2)
     ..add(side3a)
@@ -63,9 +63,9 @@ Node triangle(RenderProgram program) {
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -86,14 +86,14 @@ void main() {
     OrbitControls.forCamera(camera: camera, eventTarget: canvas, radius: 20),
   );
   final orthographic = CameraUniforms(camera);
-  RenderPass phase = lifetime.ownPass(RenderPass("shadow", cgl));
+  RenderPass phase = lifetime.ownPass(RenderPass('shadow', cgl));
 
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "objects",
+      'objects',
       lifetime.own(
         RenderProgram.create(
-          name: "textured",
+          name: 'textured',
           context: cgl,
           vertexShader: solidColorVertexShader,
           fragmentShader: solidColorFragmentShader,
@@ -156,7 +156,7 @@ void main() {
     phase.draw();
 
     lifetime.requestAnimationFrame(onFrame);
-    fps.updateFrameCount(lastTimeMs, "$polar<br>$azimuth");
+    fps.updateFrameCount(lastTimeMs, '$polar<br>$azimuth');
   }
 
   onFrame = animate.toJS;

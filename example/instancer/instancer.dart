@@ -11,13 +11,13 @@ import '../shared/particles.dart';
 
 final lifetime = ExampleLifetime();
 
-final ShaderObject instancedVertexShader = ShaderObject.vertex("InstancedV")
+final ShaderObject instancedVertexShader = ShaderObject.vertex('InstancedV')
   ..addAttributeVars([aPosition])
   ..addAttributeVars([iaRotation, iaTranslation])
   ..addVaryingVars([vColor])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
   ..setBody([
-    """
+    '''
 vec3 rotate_vertex_position(vec3 pos, vec4 rot) {
     return pos + 2.0 * cross(rot.xyz, cross(rot.xyz, pos) + rot.w * pos);
 }
@@ -30,17 +30,17 @@ void main() {
                      cos($aPosition.y)/2.0+0.5,
                      sin($aPosition.z)/2.0+0.5);
 }
-""",
+''',
   ]);
 
-final ShaderObject instancedFragmentShader = ShaderObject.fragment("InstancedF")
+final ShaderObject instancedFragmentShader = ShaderObject.fragment('InstancedF')
   ..addVaryingVars([vColor])
   ..setBody([
-    """
+    '''
 void main() {
      $oFragColor = vec4( $vColor, 1. );
 }
-     """,
+     ''',
   ]);
 
 void addInstanceData(GpuMesh md) {
@@ -66,9 +66,9 @@ void addInstanceData(GpuMesh md) {
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -94,20 +94,20 @@ void main() {
 
   final RenderProgram progInstanced = lifetime.own(
     RenderProgram(
-      "instanced",
+      'instanced',
       cgl,
       instancedVertexShader,
       instancedFragmentShader,
     ),
   );
-  final Material mat = lifetime.own(Material("mat"))
+  final Material mat = lifetime.own(Material('mat'))
     ..setUniform(uModelMatrix, vm.Matrix4.identity());
   final GpuMesh md = lifetime.own(shapeTorusKnot(progInstanced, radius: 12.0));
   addInstanceData(md);
 
   final RenderProgram progStars = lifetime.own(
     RenderProgram(
-      "stars",
+      'stars',
       cgl,
       pointSpritesVertexShader,
       pointSpritesFragmentShader,

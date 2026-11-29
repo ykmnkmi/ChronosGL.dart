@@ -28,14 +28,14 @@ class Effect {
 }
 
 void registerEffects(ChronosGL cgl) {
-  Effect(cgl, copyFragmentShader, UniformGroup("none"));
+  Effect(cgl, copyFragmentShader, UniformGroup('none'));
 
-  Effect(cgl, toonFragmentShader, UniformGroup("toon"));
+  Effect(cgl, toonFragmentShader, UniformGroup('toon'));
 
   Effect(
     cgl,
     hexPixelateFragmentShader,
-    UniformGroup("hexalate-6")
+    UniformGroup('hexalate-6')
       ..setUniform(uCenter2, vm.Vector2(0.5, 0.5))
       ..setUniform(uPointSize, 6.0),
   );
@@ -43,7 +43,7 @@ void registerEffects(ChronosGL cgl) {
   Effect(
     cgl,
     dotFragmentShader,
-    UniformGroup("dot")
+    UniformGroup('dot')
       ..setUniform(uCenter2, vm.Vector2(0.0, 0.0))
       ..setUniform(uScale, 0.8)
       ..setUniform(uAngle, 0.5),
@@ -52,7 +52,7 @@ void registerEffects(ChronosGL cgl) {
   Effect(
     cgl,
     tvDistortionFragmentShader,
-    UniformGroup("tv-distortion")
+    UniformGroup('tv-distortion')
       ..setUniform(uScale, 0.0009)
       ..setUniform(uTime, 0.0),
   );
@@ -60,43 +60,43 @@ void registerEffects(ChronosGL cgl) {
   Effect(
     cgl,
     lumidotsFragmentShader,
-    UniformGroup("lumidots-4")..setUniform(uPointSize, 4.0),
+    UniformGroup('lumidots-4')..setUniform(uPointSize, 4.0),
   );
 
   Effect(
     cgl,
     squarePixelateFragmentShader,
-    UniformGroup("square-4")..setUniform(uPointSize, 4.0),
+    UniformGroup('square-4')..setUniform(uPointSize, 4.0),
   );
 
   Effect(
     cgl,
     scanlineFragmentShader,
-    UniformGroup("scanline")..setUniform(uRange, vm.Vector2(120.0, 240.0)),
+    UniformGroup('scanline')..setUniform(uRange, vm.Vector2(120.0, 240.0)),
   );
 
-  Effect(cgl, waterFragmentShader, UniformGroup("water"));
+  Effect(cgl, waterFragmentShader, UniformGroup('water'));
 
-  Effect(cgl, crosshatchFragmentShader(0), UniformGroup("crosshatch"));
+  Effect(cgl, crosshatchFragmentShader(0), UniformGroup('crosshatch'));
 
   Effect(
     cgl,
     sepiaFragmentShader,
-    UniformGroup("sepia")..setUniform(uScale, 0.5),
+    UniformGroup('sepia')..setUniform(uScale, 0.5),
   );
 
-  Effect(cgl, techicolorFragmentShader, UniformGroup("technicolor"));
+  Effect(cgl, techicolorFragmentShader, UniformGroup('technicolor'));
 
   Effect(
     cgl,
     vignettingFragmentShader,
-    UniformGroup("vigenetting")..setUniform(uRange, vm.Vector2(0.4, 0.7)),
+    UniformGroup('vigenetting')..setUniform(uRange, vm.Vector2(0.4, 0.7)),
   );
 
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("emboss")
+    UniformGroup('emboss')
       ..setUniform(uConvolutionMatrix, convolutionMatrixEmboss)
       ..setUniform(uColor, convolutionOffsetEmboss),
   );
@@ -104,14 +104,14 @@ void registerEffects(ChronosGL cgl) {
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("emboss2")
+    UniformGroup('emboss2')
       ..setUniform(uConvolutionMatrix, convolutionMatrixEmboss2)
       ..setUniform(uColor, convolutionOffsetEmboss2),
   );
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("engrave")
+    UniformGroup('engrave')
       ..setUniform(uConvolutionMatrix, convolutionMatrixEngrave)
       ..setUniform(uColor, convolutionOffsetEngrave),
   );
@@ -119,7 +119,7 @@ void registerEffects(ChronosGL cgl) {
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("sharpen")
+    UniformGroup('sharpen')
       ..setUniform(uConvolutionMatrix, convolutionMatrixSharpen)
       ..setUniform(uColor, convolutionOffsetSharpen),
   );
@@ -127,7 +127,7 @@ void registerEffects(ChronosGL cgl) {
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("edges")
+    UniformGroup('edges')
       ..setUniform(uConvolutionMatrix, convolutionMatrixEdges)
       ..setUniform(uColor, convolutionOffsetEdges),
   );
@@ -135,7 +135,7 @@ void registerEffects(ChronosGL cgl) {
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("blur")
+    UniformGroup('blur')
       ..setUniform(uConvolutionMatrix, convolutionMatrixBlur)
       ..setUniform(uColor, convolutionOffsetBlur),
   );
@@ -164,7 +164,7 @@ void main2(web.HTMLVideoElement? video) {
   }
   if (video == null) {
     web.window.alert(
-      "Could not access camera - do you have a camera installed?",
+      'Could not access camera - do you have a camera installed?',
     );
     return;
   }
@@ -172,9 +172,9 @@ void main2(web.HTMLVideoElement? video) {
   lifetime.onDispose(() => releaseVideo(video));
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   final web.HTMLCanvasElement canvas =
@@ -204,7 +204,7 @@ void main2(web.HTMLVideoElement? video) {
   final ImageTexture texture = lifetime.own(
     ImageTexture.fromVideo(
       context: cgl,
-      name: "video",
+      name: 'video',
       video: video,
       properties: texturePropertiesVideo,
     ),
@@ -212,13 +212,13 @@ void main2(web.HTMLVideoElement? video) {
   final Framebuffer screen = lifetime.own(Framebuffer.screen(cgl));
   final RenderProgram progScale = lifetime.own(
     RenderProgram(
-      "bg",
+      'bg',
       cgl,
       scalingCopyVertexShader,
       scalingCopyFragmentShader,
     ),
   );
-  final Material material = lifetime.own(Material("mat"))
+  final Material material = lifetime.own(Material('mat'))
     ..setUniform(uTexture, texture);
   final GpuMesh unitQuad = lifetime.own(shapeQuad(progScale, 1));
 
@@ -231,7 +231,7 @@ void main2(web.HTMLVideoElement? video) {
 
   registerEffects(cgl);
   assert(
-    Effect.all["dot"]!.program.hasDownwardCompatibleAttributesTo(progScale),
+    Effect.all['dot']!.program.hasDownwardCompatibleAttributesTo(progScale),
   );
 
   late final JSFunction onFrame;
@@ -285,7 +285,7 @@ void main() {
   makeVideoElementFromCamera().then(main2).catchError((Object error) {
     if (!lifetime.isDisposed) {
       web.window.alert(
-        "Camera error $error: - do you have a camera installed?",
+        'Camera error $error: - do you have a camera installed?',
       );
     }
   });

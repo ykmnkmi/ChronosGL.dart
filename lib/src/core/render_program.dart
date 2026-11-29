@@ -18,7 +18,7 @@ class DrawStats {
 
   @override
   String toString() =>
-      "[$name] $numInstances $numItems mode:$drawMode [${duration.inMicroseconds}usec]";
+      '[$name] $numInstances $numItems mode:$drawMode [${duration.inMicroseconds}usec]';
 }
 
 /// A GPU program with an API to invoke it. Owns the compiled program, but borrows
@@ -225,7 +225,7 @@ class RenderProgram extends NamedEntity {
     // enable only for debug
     if (_uniformsInitialized.containsKey(canonical)) {
       logError(
-        "$name:  $canonical : group [$group] overwrites [$canonical] (${_uniformsInitialized[canonical]})",
+        '$name:  $canonical : group [$group] overwrites [$canonical] (${_uniformsInitialized[canonical]})',
       );
     }
     _uniformsInitialized[canonical] = group;
@@ -348,7 +348,7 @@ class RenderProgram extends NamedEntity {
       }
     }
     final Duration delta = DateTime.now().difference(start);
-    logDebug("setting $count var in $delta");
+    logDebug('setting $count var in $delta');
   }
 
   void draw(GpuMesh md, List<UniformGroup> uniforms, [List<DrawStats>? stats]) {
@@ -412,14 +412,14 @@ class RenderProgram extends NamedEntity {
     }
     if (debug) {
       print(
-        "[$name] draw points: ${md.drawMode} instances${md.getNumInstances()}",
+        '[$name] draw points: ${md.drawMode} instances${md.getNumInstances()}',
       );
     }
     // TODO: put this behind a flag
     List<String> uninitialized = uninitializedInputs();
     if (uninitialized.isNotEmpty) {
       String mesg =
-          "$name mesh:${md.name} mode:${md.drawMode}: uninitialized inputs: $uninitialized";
+          '$name mesh:${md.name} mode:${md.drawMode}: uninitialized inputs: $uninitialized';
       logError(mesg);
     }
 

@@ -74,7 +74,7 @@ List<int>? triangulate(List<vm.Vector2> contour) {
       }
     }
     if (!foundTriangle) {
-      print("ERROR: Could not triangulate");
+      print('ERROR: Could not triangulate');
       return null;
     }
   } while (available.length >= 3);

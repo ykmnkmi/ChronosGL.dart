@@ -10,27 +10,27 @@ import '../shared/particles.dart';
 
 final lifetime = ExampleLifetime();
 
-final ShaderObject blurdVertexShader = ShaderObject.vertex("bluredV")
+final ShaderObject blurdVertexShader = ShaderObject.vertex('bluredV')
   ..addAttributeVars([aPosition])
   ..setBody([nullVertexShaderString]);
 
-final ShaderObject bluredFragmentShader = ShaderObject.fragment("bluredF")
+final ShaderObject bluredFragmentShader = ShaderObject.fragment('bluredF')
   ..addUniformVars([uColorAlpha])
   ..setBody([
-    """
+    '''
 void main() {  
     $oFragColor = $uColorAlpha;
 }
-    """,
+    ''',
   ]);
 
 RenderBatch makeStarScene(ChronosGL cgl, UniformGroup perspective, int num) {
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "stars",
+      'stars',
       lifetime.own(
         RenderProgram.create(
-          name: "stars",
+          name: 'stars',
           context: cgl,
           vertexShader: pointSpritesVertexShader,
           fragmentShader: pointSpritesFragmentShader,
@@ -46,9 +46,9 @@ RenderBatch makeStarScene(ChronosGL cgl, UniformGroup perspective, int num) {
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -67,7 +67,7 @@ void main() {
     ),
   );
   CameraUniforms perspective = CameraUniforms(camera);
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -81,10 +81,10 @@ void main() {
 
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "blur",
+      'blur',
       lifetime.own(
         RenderProgram.create(
-          name: "blur",
+          name: 'blur',
           context: cgl,
           vertexShader: blurdVertexShader,
           fragmentShader: bluredFragmentShader,
@@ -97,9 +97,9 @@ void main() {
 
   // Every frame 4% of the screen will be blurred
   Material matBlur = lifetime.own(
-    Material.transparent("blur", blendEquationStandard),
+    Material.transparent('blur', blendEquationStandard),
   )..setUniform(uColorAlpha, vm.Vector4(0.0, 0.0, 0.0, 0.04));
-  scene.add(MeshNode("", lifetime.own(shapeQuad(scene.program, 1)), matBlur));
+  scene.add(MeshNode('', lifetime.own(shapeQuad(scene.program, 1)), matBlur));
 
   phase.add(makeStarScene(cgl, perspective, 2000));
 
@@ -127,7 +127,7 @@ void main() {
     }
 
     lifetime.requestAnimationFrame(onFrame);
-    fps.updateFrameCount(lastTimeMs, out.join("<br>"));
+    fps.updateFrameCount(lastTimeMs, out.join('<br>'));
   }
 
   onFrame = animate.toJS;

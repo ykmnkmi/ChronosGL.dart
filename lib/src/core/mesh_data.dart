@@ -158,7 +158,7 @@ class GpuMesh extends NamedEntity {
     this._drawMode,
     this.attributeLayout,
   ) : _vao = _cgl.createVertexArray(),
-      super("meshdata:$name");
+      super('meshdata:$name');
 
   final ChronosGL _cgl;
   GlVertexArrayObject? _vao;
@@ -265,7 +265,7 @@ class GpuMesh extends NamedEntity {
         data.length % width != 0) {
       throw ArgumentError('Invalid attribute or data width: $canonical');
     }
-    if (debug) print("ChangeBuffer $canonical ${data.length}");
+    if (debug) print('ChangeBuffer $canonical ${data.length}');
     final expected = attribute.divisor != 0
         ? _instances
         : _vertices.length ~/ 3;
@@ -622,9 +622,9 @@ class GpuMesh extends NamedEntity {
   @override
   String toString() {
     int nf = _faces == null ? 0 : _faces!.length;
-    List<String> lst = ["Faces:$nf"];
+    List<String> lst = ['Faces:$nf'];
     for (String c in _attributes.keys) {
-      lst.add("$c:${_attributes[c]!.length}");
+      lst.add('$c:${_attributes[c]!.length}');
     }
 
     return "MESH[$name] ${lst.join("  ")}";
@@ -638,7 +638,7 @@ void _geometryBuilderAttributesToMeshData(GeometryBuilder gb, MeshData md) {
   for (final entry in gb.attributes.entries) {
     final canonical = entry.key;
     if (!md.supportsAttribute(canonical)) {
-      logInfo("Dropping unnecessary attribute: $canonical");
+      logInfo('Dropping unnecessary attribute: $canonical');
       continue;
     }
     final values = entry.value;
@@ -704,7 +704,7 @@ GpuMesh uploadGeometry(String name, RenderProgram prog, GeometryBuilder gb) {
     rethrow;
   }
   final Duration delta = DateTime.now().difference(start);
-  logInfo("GeometryBuilderToMeshData took ($delta) $md");
+  logInfo('GeometryBuilderToMeshData took ($delta) $md');
   return md;
 }
 
@@ -937,7 +937,7 @@ MeshData extractPointCloud(
     totalArea += d;
   }
   print(
-    "vertices: ${md._vertices.length ~/ 3}  faces: ${faces.length}  total: $totalArea",
+    'vertices: ${md._vertices.length ~/ 3}  faces: ${faces.length}  total: $totalArea',
   );
   final double areaPerPoint = totalArea / numPoints;
   double ceiling = 0.0;

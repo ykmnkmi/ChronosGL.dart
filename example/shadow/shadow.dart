@@ -13,7 +13,7 @@ const double kShadowBias1 = 0.001;
 const double kShadowBias2 = 0.001;
 
 final ShaderObject lightVertexShaderBlinnPhongWithShadow =
-    ShaderObject.vertex("LightBlinnPhongShadowV")
+    ShaderObject.vertex('LightBlinnPhongShadowV')
       ..addAttributeVars([aPosition, aNormal])
       ..addVaryingVars([vPosition, vNormal, vPositionFromLight])
       ..addUniformVars([
@@ -23,7 +23,7 @@ final ShaderObject lightVertexShaderBlinnPhongWithShadow =
         uNormalMatrix,
       ])
       ..setBody([
-        """
+        '''
 void main() {
     vec4 pos = $uModelMatrix * vec4($aPosition, 1.0);
     $vPositionFromLight = $uLightPerspectiveViewMatrix * pos;
@@ -31,11 +31,11 @@ void main() {
     $vPosition = pos.xyz;
     $vNormal = $uNormalMatrix * $aNormal;
 }
-    """,
+    ''',
       ]);
 
 final ShaderObject lightFragmentShaderBlinnPhongWithShadow =
-    ShaderObject.fragment("LightBlinnPhongShadowF")
+    ShaderObject.fragment('LightBlinnPhongShadowF')
       ..addVaryingVars([vPosition, vNormal, vPositionFromLight])
       ..addUniformVars([uLightDescs, uLightTypes, uShininess])
       ..addUniformVars([
@@ -45,7 +45,7 @@ final ShaderObject lightFragmentShaderBlinnPhongWithShadow =
       ])
       ..setBody(
         [
-          """
+          '''
 void main() {
     vec3 depth = $vPositionFromLight.xyz / $vPositionFromLight.w;
 		// depth is in [-1, 1] but we want [0, 1] for the texture lookup
@@ -65,9 +65,9 @@ void main() {
     $oFragColor.a = 1.0;
     // if ( $oFragColor.r != 66.0)  gl_FragColor.rgb = vec3(shadow);
 }
-      """,
+      ''',
         ],
-        prolog: ["", stdLibShader, shadowMapShaderLib],
+        prolog: ['', stdLibShader, shadowMapShaderLib],
       );
 
 final vm.Vector3 posLight = vm.Vector3(11.0, 20.0, 0.0);
@@ -78,20 +78,20 @@ final double angle = math.pi / 6.0;
 final double glossiness = 10.0;
 
 // These must be in-sync with the .html file
-final String idPoint = "idPoint";
-final String idSpot = "idSpot";
-final String idDirectional = "idDirectional";
+final String idPoint = 'idPoint';
+final String idSpot = 'idSpot';
+final String idDirectional = 'idDirectional';
 
 final Map<String, Light> lightSources = {
   idDirectional: DirectionalLight(
-    "dir",
+    'dir',
     dirLight,
     colorBlue.toVector3(),
     colorBlack.toVector3(),
     40.0,
   ),
   idSpot: SpotLight(
-    "spot",
+    'spot',
     posLight,
     dirLight,
     colorBlue.toVector3(),
@@ -103,7 +103,7 @@ final Map<String, Light> lightSources = {
     range * 1.1,
   ),
   idPoint: PointLight(
-    "point",
+    'point',
     posLight,
     colorLiteBlue.toVector3(),
     colorBlue.toVector3(),
@@ -114,7 +114,7 @@ final Map<String, Light> lightSources = {
 late Light gActiveLight;
 
 void eventRadioChanged(String name) {
-  print("$name toggle ");
+  print('$name toggle ');
   gActiveLight = lightSources[name]!;
   lightSources[name]!.enabled = true;
   for (String n in lightSources.keys) {
@@ -123,17 +123,17 @@ void eventRadioChanged(String name) {
 }
 
 void eventPositionChanged(String name, double value) {
-  print("EventPositionChanged $name $value");
+  print('EventPositionChanged $name $value');
   switch (name) {
-    case "posx":
+    case 'posx':
       (lightSources[idSpot] as SpotLight).pos.x = value;
       (lightSources[idPoint] as PointLight).pos.x = value;
       break;
-    case "posy":
+    case 'posy':
       (lightSources[idSpot] as SpotLight).pos.y = value;
       (lightSources[idPoint] as PointLight).pos.y = value;
       break;
-    case "posz":
+    case 'posz':
       (lightSources[idSpot] as SpotLight).pos.z = value;
       (lightSources[idPoint] as PointLight).pos.z = value;
       break;
@@ -141,17 +141,17 @@ void eventPositionChanged(String name, double value) {
 }
 
 void eventDirectionChanged(String name, double value) {
-  print("EventDirectionChanged $name $value");
+  print('EventDirectionChanged $name $value');
   switch (name) {
-    case "dirx":
+    case 'dirx':
       (lightSources[idSpot] as SpotLight).dir.x = value;
       (lightSources[idDirectional] as DirectionalLight).dir.x = value;
       break;
-    case "diry":
+    case 'diry':
       (lightSources[idSpot] as SpotLight).dir.y = value;
       (lightSources[idDirectional] as DirectionalLight).dir.y = value;
       break;
-    case "dirz":
+    case 'dirz':
       (lightSources[idSpot] as SpotLight).dir.z = value;
       (lightSources[idDirectional] as DirectionalLight).dir.z = value;
       break;
@@ -166,38 +166,38 @@ void swallowEvent(web.Event e) {
   e.stopPropagation();
 }
 
-final Material matGray = lifetime.own(Material("matGray"))
+final Material matGray = lifetime.own(Material('matGray'))
   ..setUniform(uColor, colorGray4.toVector3())
   ..setUniform(uShininess, glossiness);
 
-final Material matObjects = lifetime.own(Material("objects"))
+final Material matObjects = lifetime.own(Material('objects'))
   ..setUniform(uColor, colorGray2.toVector3())
   ..setUniform(uShininess, glossiness);
 
-final Material matNormals = lifetime.own(Material("normals"))
+final Material matNormals = lifetime.own(Material('normals'))
   ..setUniform(uColor, colorRed.toVector3())
   ..setUniform(uShininess, glossiness);
 
-final Material lightSourceMat = lifetime.own(Material("light"))
+final Material lightSourceMat = lifetime.own(Material('light'))
   ..setUniform(uColor, colorYellow.toVector3());
 
 void addShapesToScene(RenderBatch scene) {
   scene.add(
     MeshNode(
-      "sphere",
+      'sphere',
       lifetime.own(shapeIcosahedron(scene.program, subdivisions: 3)),
       matObjects,
     )..setPos(0.0, 0.0, 0.0),
   );
 
   scene.add(
-    MeshNode("cube", lifetime.own(shapeCube(scene.program)), matObjects)
+    MeshNode('cube', lifetime.own(shapeCube(scene.program)), matObjects)
       ..setPos(-5.0, 0.0, -5.0),
   );
 
   scene.add(
     MeshNode(
-      "cylinder",
+      'cylinder',
       lifetime.own(shapeCylinder(scene.program, 3.0, 6.0, 2.0, 32)),
       matObjects,
     )..setPos(5.0, 0.0, -5.0),
@@ -205,7 +205,7 @@ void addShapesToScene(RenderBatch scene) {
 
   scene.add(
     MeshNode(
-      "torusknot",
+      'torusknot',
       lifetime.own(shapeTorusKnot(scene.program, radius: 1.0, tubeRadius: 0.4)),
       matObjects,
     )..setPos(5.0, 0.0, 5.0),
@@ -213,7 +213,7 @@ void addShapesToScene(RenderBatch scene) {
 
   scene.add(
     MeshNode(
-      "plane",
+      'plane',
       lifetime.own(shapeCube(scene.program, x: 30.0, y: 0.1, z: 30.0)),
       matGray,
     )..setPos(0.0, -10.0, 0.0),
@@ -226,9 +226,9 @@ double kFar = 50.0;
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   final web.HTMLCanvasElement canvas =
@@ -264,19 +264,19 @@ void main() {
   final ShadowMapVisualizer shadowVisualizer = lifetime.own(
     ShadowMapVisualizer(shadowMap),
   );
-  final UniformGroup uniforms = lifetime.own(UniformGroup("plain"))
+  final UniformGroup uniforms = lifetime.own(UniformGroup('plain'))
     ..setUniform(uShadowMap, shadowMap.getMapTexture())
     ..setUniform(uCanvasSize, shadowMap.getMapSize())
     ..setUniform(uShadowBias, 0.03);
 
   // display scene with shadow on left part of screen.
-  final RenderPass phaseMain = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phaseMain = lifetime.ownPass(RenderPass('main', cgl));
   final RenderBatch sceneBasic = lifetime.ownBatch(
     RenderBatch(
-      "solid",
+      'solid',
       lifetime.own(
         RenderProgram.create(
-          name: "solid",
+          name: 'solid',
           context: cgl,
           vertexShader: lightVertexShaderBlinnPhongWithShadow,
           fragmentShader: lightFragmentShaderBlinnPhongWithShadow,
@@ -289,10 +289,10 @@ void main() {
 
   final RenderBatch sceneFixed = lifetime.ownBatch(
     RenderBatch(
-      "solid",
+      'solid',
       lifetime.own(
         RenderProgram.create(
-          name: "solid",
+          name: 'solid',
           context: cgl,
           vertexShader: solidColorVertexShader,
           fragmentShader: solidColorFragmentShader,
@@ -313,19 +313,19 @@ void main() {
 
   // Same order as lightSources
   final GpuMesh mdLight = lifetime.own(
-    emptyLightVisualizer(sceneFixed.program, "light"),
+    emptyLightVisualizer(sceneFixed.program, 'light'),
   );
-  sceneFixed.add(MeshNode("light", mdLight, lightSourceMat));
+  sceneFixed.add(MeshNode('light', mdLight, lightSourceMat));
 
   // Event Handling
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLInputElement input = node as web.HTMLInputElement;
     lifetime.own(
       input.onChange.listen((web.Event e) {
         web.HTMLInputElement input = e.target as web.HTMLInputElement;
-        if (input.type == "radio") {
+        if (input.type == 'radio') {
           eventRadioChanged(input.id);
         }
       }),
@@ -334,15 +334,15 @@ void main() {
     lifetime.own(
       input.onInput.listen((web.Event e) {
         web.HTMLInputElement input = e.target as web.HTMLInputElement;
-        if (input.type == "range") {
+        if (input.type == 'range') {
           String name = input.id;
           double value = getInputValue(input);
-          if (name.startsWith("pos")) {
+          if (name.startsWith('pos')) {
             eventPositionChanged(name, value);
-          } else if (name.startsWith("dir")) {
+          } else if (name.startsWith('dir')) {
             eventDirectionChanged(name, value);
-          } else if (name == "cutoff") {
-            print("set cutoff $value");
+          } else if (name == 'cutoff') {
+            print('set cutoff $value');
             //copyToScreen.ForceInput(uCutOff, value);
           }
         }
@@ -353,12 +353,12 @@ void main() {
   }
 
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLInputElement input = node as web.HTMLInputElement;
-    print("initialize inputs ${input.id}");
-    input.dispatchEvent(web.Event("change"));
-    input.dispatchEvent(web.Event("input"));
+    print('initialize inputs ${input.id}');
+    input.dispatchEvent(web.Event('change'));
+    input.dispatchEvent(web.Event('input'));
   }
 
   bool updateViewports() {
@@ -394,7 +394,7 @@ void main() {
 
     vm.Matrix4 lm = gActiveLight.extractShadowProjViewMatrix();
     updateLightVisualizer(mdLight, gActiveLight);
-    fps.changeExtra("$gActiveLight");
+    fps.changeExtra('$gActiveLight');
 
     shadowMap.compute(lm);
     uniforms.forceUniform(uLightPerspectiveViewMatrix, lm);

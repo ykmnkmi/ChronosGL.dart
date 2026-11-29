@@ -12,10 +12,10 @@ final lifetime = ExampleLifetime();
 RenderBatch backgroundScene(ChronosGL cgl, ImageTexture texture) {
   final RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "bg",
+      'bg',
       lifetime.own(
         RenderProgram(
-          "bg",
+          'bg',
           cgl,
           scalingCopyVertexShader,
           scalingCopyFragmentShader,
@@ -25,12 +25,12 @@ RenderBatch backgroundScene(ChronosGL cgl, ImageTexture texture) {
     ),
   );
 
-  final Material matBackground = lifetime.own(Material("bg"))
+  final Material matBackground = lifetime.own(Material('bg'))
     ..forceUniform(cDepthWrite, false)
     ..setUniform(uTexture, texture);
 
   scene.add(
-    MeshNode("bg", lifetime.own(shapeQuad(scene.program, 1)), matBackground),
+    MeshNode('bg', lifetime.own(shapeQuad(scene.program, 1)), matBackground),
   );
   return scene;
 }
@@ -39,10 +39,10 @@ RenderBatch cubeScene(ChronosGL cgl, List<UniformGroup> uniforms) {
   // This scene renders the a red cube in front of the background
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "objects",
+      'objects',
       lifetime.own(
         RenderProgram(
-          "solid",
+          'solid',
           cgl,
           solidColorVertexShader,
           solidColorFragmentShader,
@@ -52,12 +52,12 @@ RenderBatch cubeScene(ChronosGL cgl, List<UniformGroup> uniforms) {
     ),
   );
 
-  final Material matCube = lifetime.own(Material("cube"))
+  final Material matCube = lifetime.own(Material('cube'))
     ..setUniform(uColor, colorRed.toVector3());
 
   double dim = 0.2;
   Node cube = MeshNode(
-    "cube",
+    'cube',
     lifetime.own(shapeCube(scene.program, x: dim, y: dim, z: dim)),
     matCube,
   )..setPos(-5.0, 0.0, -5.0);
@@ -84,16 +84,16 @@ void main2(web.HTMLVideoElement? video) {
   }
   if (video == null) {
     web.window.alert(
-      "Could not access camera - do you have a camera installed?",
+      'Could not access camera - do you have a camera installed?',
     );
     return;
   }
   lifetime.onDispose(() => releaseVideo(video));
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -118,13 +118,13 @@ void main2(web.HTMLVideoElement? video) {
   final ImageTexture texture = lifetime.own(
     ImageTexture.fromVideo(
       context: cgl,
-      name: "video",
+      name: 'video',
       video: video,
       properties: texturePropertiesVideo,
     ),
   );
 
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -166,7 +166,7 @@ void main2(web.HTMLVideoElement? video) {
       out.add(d.toString());
     }
 
-    fps.updateFrameCount(timeMs, out.join("<br>"));
+    fps.updateFrameCount(timeMs, out.join('<br>'));
 
     lifetime.requestAnimationFrame(onFrame);
   }
@@ -180,7 +180,7 @@ void main() {
   makeVideoElementFromCamera().then(main2).catchError((Object error) {
     if (!lifetime.isDisposed) {
       web.window.alert(
-        "Camera error $error: - do you have a camera installed?",
+        'Camera error $error: - do you have a camera installed?',
       );
     }
   });

@@ -73,7 +73,7 @@ class Edge3 {
   final vm.Vector3 v2;
 
   @override
-  String toString() => "$v1 -> $v2";
+  String toString() => '$v1 -> $v2';
 
   @override
   bool operator ==(Object other) =>
@@ -737,7 +737,7 @@ class GeometryBuilder {
         uvs.add(vm.Vector2(y / (h - 1), x / (w - 1)));
       }
     }
-    assert(uvs.length == w * h, "grid uvs lengths mismatch");
+    assert(uvs.length == w * h, 'grid uvs lengths mismatch');
   }
 
   void generateRegularGridFaces(
@@ -762,12 +762,12 @@ class GeometryBuilder {
     if (wrapped) {
       assert(
         faces4.length - originalFaceCount == w * h,
-        "face4 length mismatch",
+        'face4 length mismatch',
       );
     } else {
       assert(
         faces4.length - originalFaceCount == (w - 1) * (h - 1),
-        "face4 length mismatch",
+        'face4 length mismatch',
       );
     }
   }
@@ -782,7 +782,7 @@ class GeometryBuilder {
 
       final Object f = incidenceE.putIfAbsent(edge, () => face);
       if (f != face) {
-        print("W:unexpected duplicate edge:  $edge");
+        print('W:unexpected duplicate edge:  $edge');
         return true;
       } else {
         return false;
@@ -817,7 +817,7 @@ class GeometryBuilder {
     for (Edge3 e in incidenceE.keys) {
       Edge3 f = Edge3(e.v2, e.v1);
       if (!incidenceE.containsKey(f)) {
-        print("W:unpaired edge ${e.v1}->${e.v2}");
+        print('W:unpaired edge ${e.v1}->${e.v2}');
         return false;
       }
     }
@@ -854,7 +854,7 @@ class GeometryBuilder {
     //print ("check loops");
     for (List<vm.Vector3> lst in incidenceV.values) {
       if (!formsLoop(lst)) {
-        print("W:fan issues for $lst");
+        print('W:fan issues for $lst');
         return false;
       }
     }
@@ -864,15 +864,15 @@ class GeometryBuilder {
   @override
   String toString() {
     List<String> s = [
-      "GB:",
-      "V[${vertices.length}]",
-      "f3[${faces3.length}]",
-      "f4[${faces4.length}]",
+      'GB:',
+      'V[${vertices.length}]',
+      'f3[${faces3.length}]',
+      'f4[${faces4.length}]',
     ];
     for (String canonical in attributes.keys) {
       String type = retrieveShaderVarDesc(canonical).type;
-      s.add("$canonical[$type,${attributes[canonical]!.length}]");
+      s.add('$canonical[$type,${attributes[canonical]!.length}]');
     }
-    return s.join(" ");
+    return s.join(' ');
   }
 }

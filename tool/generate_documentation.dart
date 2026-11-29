@@ -1,38 +1,38 @@
 import 'dart:io';
 
 List<String> kDirs = [
-  "lib/src/core/lib.dart",
-  "lib/src/core",
-  "lib/src/scene/lib.dart",
-  "lib/src/scene",
-  "lib/src/shader/lib.dart",
-  "lib/src/shader",
-  "lib/src/shape/lib.dart",
-  "lib/src/shape",
-  "lib/src/animation/lib.dart",
-  "lib/src/animation",
-  "lib/src/importer/lib.dart",
-  "lib/src/importer",
-  "lib/src/webhelper/lib.dart",
-  "lib/src/webhelper",
-  "lib/src/polygon/lib.dart",
-  "lib/src/polygon",
+  'lib/src/core/lib.dart',
+  'lib/src/core',
+  'lib/src/scene/lib.dart',
+  'lib/src/scene',
+  'lib/src/shader/lib.dart',
+  'lib/src/shader',
+  'lib/src/shape/lib.dart',
+  'lib/src/shape',
+  'lib/src/animation/lib.dart',
+  'lib/src/animation',
+  'lib/src/importer/lib.dart',
+  'lib/src/importer',
+  'lib/src/webhelper/lib.dart',
+  'lib/src/webhelper',
+  'lib/src/polygon/lib.dart',
+  'lib/src/polygon',
 ];
 
 final Set<String> gAlreadyProcessed = <String>{};
 
 void maybeEmitDocumentation(List<String> commentBlock, String line) {
-  if (commentBlock[0].startsWith("#")) {
+  if (commentBlock[0].startsWith('#')) {
     for (String line in commentBlock) {
       print(line);
     }
-    print("");
-  } else if (line.startsWith("class") || line.startsWith("abstract")) {
-    print("## ${line.substring(0, line.length - 1)}");
+    print('');
+  } else if (line.startsWith('class') || line.startsWith('abstract')) {
+    print('## ${line.substring(0, line.length - 1)}');
     for (String line in commentBlock) {
       print(line);
     }
-    print("");
+    print('');
   }
 }
 
@@ -42,7 +42,7 @@ void extractDoc(File file) {
   if (gAlreadyProcessed.contains(file.path)) return;
   gAlreadyProcessed.add(file.path);
   for (String line in file.readAsLinesSync()) {
-    if (!line.startsWith("///")) {
+    if (!line.startsWith('///')) {
       if (commentBlock.isNotEmpty) {
         maybeEmitDocumentation(commentBlock, line);
         commentBlock.clear();
@@ -50,14 +50,14 @@ void extractDoc(File file) {
       continue;
     }
     if (line.length < 4) {
-      commentBlock.add("");
+      commentBlock.add('');
     } else {
       commentBlock.add(line.substring(4));
     }
   }
 
   if (commentBlock.isNotEmpty) {
-    maybeEmitDocumentation(commentBlock, "");
+    maybeEmitDocumentation(commentBlock, '');
   }
 }
 

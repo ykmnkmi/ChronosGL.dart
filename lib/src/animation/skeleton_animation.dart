@@ -47,9 +47,9 @@ class Bone {
 
   @override
   String toString() {
-    return "BONE[$boneIndex] ($parentNum) $boneName\n"
-        "trans:\n$localTransform"
-        "offset:\n$offsetTransform";
+    return 'BONE[$boneIndex] ($parentNum) $boneName\n'
+        'trans:\n$localTransform'
+        'offset:\n$offsetTransform';
   }
 }
 
@@ -69,7 +69,7 @@ class AnimatedSkeleton {
 }
 
 void recomputeLocalOffsets(List<Bone> skeleton) {
-  print("recomputing local transform");
+  print('recomputing local transform');
   final List<vm.Matrix4> toRoot = List.generate(
     skeleton.length,
     (i) => vm.Matrix4.zero(),
@@ -273,10 +273,10 @@ class BoneAnimation {
     List<String> s = [];
     //s.add("${bone.boneName} [${bone.boneIndex}]");
     s.add(bone.boneName);
-    s.add("${_positionTimes.length}: $_positionValues");
-    s.add("${_rotationTimes.length}: $_rotationValues");
-    s.add("${_scaleTimes.length}: $_scaleValues");
-    return s.join("\n");
+    s.add('${_positionTimes.length}: $_positionValues');
+    s.add('${_rotationTimes.length}: $_rotationValues');
+    s.add('${_scaleTimes.length}: $_scaleValues');
+    return s.join('\n');
   }
 }
 
@@ -320,6 +320,6 @@ class SkeletalAnimation {
 
   @override
   String toString() {
-    return "SkeletalAnimation[$name, duration: $duration, frames: ${animList.length}]";
+    return 'SkeletalAnimation[$name, duration: $duration, frames: ${animList.length}]';
   }
 }

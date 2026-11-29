@@ -12,7 +12,7 @@ part of 'lib.dart';
 //               https://github.com/stegu/webgl-noise
 //
 
-const String simplexNoiseHelpers = """
+const String simplexNoiseHelpers = '''
 vec2 mod289(vec2 x) {
   return x - floor(x * (1.0 / 289.0)) * 289.0;
 }
@@ -37,9 +37,9 @@ vec4 taylorInvSqrt(vec4 r)
 {
   return 1.79284291400159 - 0.85373472095314 * r;
 }
-""";
+''';
 
-const String simplexNoiseFunction2 = """
+const String simplexNoiseFunction2 = '''
 float snoise2(vec2 v) {
   const vec4 C = vec4(0.211324865405187,  // (3.0-sqrt(3.0))/6.0
                       0.366025403784439,  // 0.5*(sqrt(3.0)-1.0)
@@ -87,9 +87,9 @@ float snoise2(vec2 v) {
   g.yz = a0.yz * x12.xz + h.yz * x12.yw;
   return 130.0 * dot(m, g);
 }
-""";
+''';
 
-const String simplexNoiseFunction3 = """
+const String simplexNoiseFunction3 = '''
 float snoise3(vec3 v) { 
   const vec2  C = vec2(1.0/6.0, 1.0/3.0) ;
   const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
@@ -163,4 +163,4 @@ float snoise3(vec3 v) {
   return 42.0 * dot( m*m, vec4( dot(p0,x0), dot(p1,x1), 
                                 dot(p2,x2), dot(p3,x3) ) );
   }
-""";
+''';

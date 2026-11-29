@@ -1,4 +1,4 @@
-import "dart:async";
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:math' as math;
 
@@ -11,16 +11,16 @@ import '../shared/particles.dart';
 
 final lifetime = ExampleLifetime();
 
-String textureFile = "sphere.png";
+String textureFile = 'sphere.png';
 // https://cycling74.com/forums/topic/shader-help-recreating-gl_sphere_map/
 // https://www.opengl.org/wiki/Mathematics_of_glTexGen
 
-ShaderObject sphereVertexShader = ShaderObject.vertex("sphereV")
+ShaderObject sphereVertexShader = ShaderObject.vertex('sphereV')
   ..addAttributeVars([aPosition, aNormal])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uNormalMatrix])
   ..addVaryingVars([vTexUV])
   ..setBody([
-    """
+    '''
 void main() {
     $stdVertexBody
     vec3 u = normalize(vec3($uModelMatrix * vec4($aPosition, 1.0)));
@@ -30,18 +30,18 @@ void main() {
     float m = 2.0 * length(r);
     $vTexUV = vec2(r.x/m + 0.5, r.y/m + 0.5);
 }
-  """,
+  ''',
   ]);
 
-ShaderObject sphereFragmentShader = ShaderObject.fragment("sphereF")
+ShaderObject sphereFragmentShader = ShaderObject.fragment('sphereF')
   ..addVaryingVars([vTexUV])
   ..addUniformVars([uTexture])
   ..setBody([
-    """
+    '''
 void main() {
     $oFragColor = texture($uTexture, $vTexUV);
 }
-      """,
+      ''',
   ]);
 
 final List<Future<Object>> gLoadables = [];
@@ -49,9 +49,9 @@ final List<Future<Object>> gLoadables = [];
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   final web.HTMLCanvasElement canvas =
@@ -76,7 +76,7 @@ void main() {
   );
 
   final RenderProgram progSphere = lifetime.own(
-    RenderProgram("spheres", cgl, sphereVertexShader, sphereFragmentShader),
+    RenderProgram('spheres', cgl, sphereVertexShader, sphereFragmentShader),
   );
   final GpuMesh mdSphere = lifetime.own(
     shapeIcosahedron(progSphere, subdivisions: 3),
@@ -85,7 +85,7 @@ void main() {
   final vm.Matrix3 normalMat = vm.Matrix3.identity();
 
   final Material matSphere =
-      lifetime.own(Material.transparent("sphere", blendEquationMix))
+      lifetime.own(Material.transparent('sphere', blendEquationMix))
         ..setUniform(uNormalMatrix, normalMat)
         ..setUniform(uModelMatrix, modelMat);
   var future = loadImage(textureFile)
@@ -100,7 +100,7 @@ void main() {
 
   final RenderProgram progStars = lifetime.own(
     RenderProgram(
-      "stars",
+      'stars',
       cgl,
       pointSpritesVertexShader,
       pointSpritesFragmentShader,

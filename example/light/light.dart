@@ -1,5 +1,5 @@
 import 'dart:js_interop';
-import "dart:math" as math;
+import 'dart:math' as math;
 
 import 'package:chronosgl/chronosgl.dart';
 import 'package:vector_math/vector_math.dart' as vm;
@@ -18,27 +18,27 @@ final double angle = math.pi / 7.0;
 final double glossiness = 50.0;
 
 // These must be in-sync with the .html file
-const String idPoint = "idPoint";
-const String idSpot = "idSpot";
-const String idDirectional = "idDirectional";
+const String idPoint = 'idPoint';
+const String idSpot = 'idSpot';
+const String idDirectional = 'idDirectional';
 
 final Map<String, Light> gLightSources = {
   idDirectional: DirectionalLight(
-    "dir",
+    'dir',
     dirLight,
     colorWhite.toVector3(),
     colorWhite.toVector3(),
     40.0,
   ),
   idPoint: PointLight(
-    "point",
+    'point',
     posLight,
     colorWhite.toVector3(),
     colorWhite.toVector3(),
     range,
   ),
   idSpot: SpotLight(
-    "spot",
+    'spot',
     posLight,
     spotDirLight,
     colorWhite.toVector3(),
@@ -59,10 +59,10 @@ RenderBatch lightSourceVisualizerScene(
 ) {
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "Fixed",
+      'Fixed',
       lifetime.own(
         RenderProgram(
-          "Fixed",
+          'Fixed',
           cgl,
           solidColorVertexShader,
           solidColorFragmentShader,
@@ -72,7 +72,7 @@ RenderBatch lightSourceVisualizerScene(
     ),
   );
 
-  Material lightSourceMat = lifetime.own(Material("light"))
+  Material lightSourceMat = lifetime.own(Material('light'))
     ..setUniform(uColor, colorYellow.toVector3());
   for (String k in gLightSources.keys) {
     gLightVisualizers[k] = MeshNode(
@@ -92,28 +92,28 @@ void makeSceneCubeSphere(ChronosGL cgl, RenderProgram prog, Node container) {
   GpuMesh sphereMeshData = lifetime.own(shapeIcosahedron(prog));
 
   List<Material> mats = [
-    lifetime.own(Material("mat0"))
+    lifetime.own(Material('mat0'))
       ..setUniform(
         uTexture,
-        makeSolidColorTextureRGB(cgl, "blue", colorBlue.toVector3() * 0.5),
+        makeSolidColorTextureRGB(cgl, 'blue', colorBlue.toVector3() * 0.5),
       )
       ..setUniform(uShininess, glossiness),
-    lifetime.own(Material("mat1"))
+    lifetime.own(Material('mat1'))
       ..setUniform(
         uTexture,
-        makeSolidColorTextureRGB(cgl, "red", colorRed.toVector3() * 0.5),
+        makeSolidColorTextureRGB(cgl, 'red', colorRed.toVector3() * 0.5),
       )
       ..setUniform(uShininess, glossiness),
-    lifetime.own(Material("mat2"))
+    lifetime.own(Material('mat2'))
       ..setUniform(
         uTexture,
-        makeSolidColorTextureRGB(cgl, "white", colorWhite.toVector3() * 0.5),
+        makeSolidColorTextureRGB(cgl, 'white', colorWhite.toVector3() * 0.5),
       )
       ..setUniform(uShininess, glossiness),
-    lifetime.own(Material("mat3"))
+    lifetime.own(Material('mat3'))
       ..setUniform(
         uTexture,
-        makeSolidColorTextureRGB(cgl, "green", colorGreen.toVector3() * 0.5),
+        makeSolidColorTextureRGB(cgl, 'green', colorGreen.toVector3() * 0.5),
       )
       ..setUniform(uShininess, glossiness),
   ];
@@ -124,7 +124,7 @@ void makeSceneCubeSphere(ChronosGL cgl, RenderProgram prog, Node container) {
     double z = i & 4 == 0 ? -10.0 : 10.0;
 
     container.add(
-      MeshNode("mesh", i % 2 == 0 ? cubeMeshData : sphereMeshData, mats[i % 4])
+      MeshNode('mesh', i % 2 == 0 ? cubeMeshData : sphereMeshData, mats[i % 4])
         ..setPos(x, y, z)
         ..lookUp(1.0)
         ..lookLeft(0.7),
@@ -133,7 +133,7 @@ void makeSceneCubeSphere(ChronosGL cgl, RenderProgram prog, Node container) {
 
   // Subdivide plane to show Gourad shading issues
   Node grid = MeshNode(
-    "grid",
+    'grid',
     lifetime.own(shapeGrid(prog, 20, 20, 80.0, 80.0)),
     mats[2],
   );
@@ -145,9 +145,9 @@ void makeSceneCubeSphere(ChronosGL cgl, RenderProgram prog, Node container) {
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   final web.HTMLCanvasElement canvas =
@@ -177,10 +177,10 @@ void main() {
 
   final RenderBatch sceneBlinnPhong = lifetime.ownBatch(
     RenderBatch(
-      "BlinnPhong",
+      'BlinnPhong',
       lifetime.own(
         RenderProgram(
-          "BlinnPhong",
+          'BlinnPhong',
           cgl,
           lightVertexShaderBlinnPhong,
           lightFragmentShaderBlinnPhong,
@@ -192,10 +192,10 @@ void main() {
 
   final RenderBatch sceneGourad = lifetime.ownBatch(
     RenderBatch(
-      "Gourad",
+      'Gourad',
       lifetime.own(
         RenderProgram(
-          "Gourad",
+          'Gourad',
           cgl,
           lightVertexShaderGourad,
           lightFragmentShaderGourad,
@@ -215,15 +215,15 @@ void main() {
   // 1 the lighting specific scene
   // 2 the lighting visualization scene which is shared by the two phases
   final RenderPass phaseBlinnPhong =
-      lifetime.ownPass(RenderPass("BlinnPhong", cgl))
+      lifetime.ownPass(RenderPass('BlinnPhong', cgl))
         ..add(sceneBlinnPhong)
         ..add(sceneFixed);
 
-  final RenderPass phaseGourad = lifetime.ownPass(RenderPass("Gourad", cgl))
+  final RenderPass phaseGourad = lifetime.ownPass(RenderPass('Gourad', cgl))
     ..add(sceneGourad)
     ..add(sceneFixed);
 
-  Node node = GroupNode("scene");
+  Node node = GroupNode('scene');
   makeSceneCubeSphere(cgl, sceneBlinnPhong.program, node);
 
   sceneGourad.add(node);
@@ -234,20 +234,20 @@ void main() {
   selectPhase.selectedIndex = 0;
 
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLElement input = node as web.HTMLElement;
     lifetime.own(
       input.onChange.listen((web.Event e) {
         web.HTMLInputElement input = e.target as web.HTMLInputElement;
         final String tag = input.id;
-        print("$tag toggle ${input.checked}");
-        if (tag == "lightDiffuse") {
+        print('$tag toggle ${input.checked}');
+        if (tag == 'lightDiffuse') {
           for (Light light in gLightSources.values) {
             double v = input.checked ? 1.0 : 0.0;
             light.colorDiffuse.setValues(v, v, v);
           }
-        } else if (tag == "lightSpecular") {
+        } else if (tag == 'lightSpecular') {
           for (Light light in gLightSources.values) {
             double v = input.checked ? 1.0 : 0.0;
             light.colorSpecular.setValues(v, v, v);
@@ -262,11 +262,11 @@ void main() {
 
   // Update default settings
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLElement input = node as web.HTMLElement;
-    print("initialize inputs ${input.id}");
-    input.dispatchEvent(web.Event("change"));
+    print('initialize inputs ${input.id}');
+    input.dispatchEvent(web.Event('change'));
   }
 
   final viewport = lifetime.own(
@@ -302,7 +302,7 @@ void main() {
     orbit.update(elapsed / 1000.0);
 
     for (Node m in node.children) {
-      if (m.name != "grid") {
+      if (m.name != 'grid') {
         m.rollLeft(elapsed * 0.0003);
         m.lookLeft(elapsed * 0.0003);
       }

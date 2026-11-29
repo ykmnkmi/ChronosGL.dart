@@ -4,10 +4,10 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-const String uFadeFactor = "uFadeFactor";
+const String uFadeFactor = 'uFadeFactor';
 
 final ShaderObject _perlinNoiseVertexShader =
-    ShaderObject.vertex("perlinNoiseVertexShader")
+    ShaderObject.vertex('perlinNoiseVertexShader')
       ..addAttributeVars([aPosition])
       ..addVaryingVars([vColor])
       ..addUniformVars([
@@ -18,7 +18,7 @@ final ShaderObject _perlinNoiseVertexShader =
       ])
       ..setBody([
         perlinNoiseFunctions,
-        """
+        '''
 vec3 lerp( vec3 vec, float factor) {
       vec.x += factor * (1. - vec.x);
       vec.y += factor * (1. - vec.y);
@@ -46,25 +46,25 @@ void main() {
     gl_Position = $uPerspectiveViewMatrix * $uModelMatrix *
                   vec4( $aPosition, 1.0 );
 }
-""",
+''',
       ]);
 
 final ShaderObject _perlinNoiseFragmentShader =
-    ShaderObject.fragment("perlinNoiseFragmentShader")
+    ShaderObject.fragment('perlinNoiseFragmentShader')
       ..addVaryingVars([vColor])
       ..setBody([
-        """
+        '''
 void main(void) {
   oFragColor.rgb = vColor;
   oFragColor.a = 1.0;
 }
-""",
+''',
       ]);
 
 RenderProgram makeVertexColorShader(ChronosGL cgl) {
   return lifetime.own(
     RenderProgram.create(
-      name: "basic",
+      name: 'basic',
       context: cgl,
       vertexShader: _perlinNoiseVertexShader,
       fragmentShader: _perlinNoiseFragmentShader,
@@ -73,13 +73,13 @@ RenderProgram makeVertexColorShader(ChronosGL cgl) {
 }
 
 final ShaderObject deformingPerlinNoiseVertexShader =
-    ShaderObject.vertex("PerlinNoiseV")
+    ShaderObject.vertex('PerlinNoiseV')
       ..addAttributeVars([aPosition])
       ..addVaryingVars([vNormal])
       ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uTime])
       ..setBody([
         perlinNoiseFunctions,
-        """
+        '''
 void main() {
     vec3 normal = normalize($aPosition);
     float f = 0.5 * pnoise(normal + $uTime / 3.0, vec3(10.0));
@@ -87,5 +87,5 @@ void main() {
     gl_Position = $uPerspectiveViewMatrix * $uModelMatrix *
                   vec4($aPosition + f * normal, 1.0);
 }
-""",
+''',
       ]);

@@ -32,19 +32,19 @@ String makeGaussianPdfKernelString(int radius, double sigma) {
       'Cannot represent a finite blur kernel',
     );
   }
-  StringBuffer sb = StringBuffer("");
-  String sep = "";
+  StringBuffer sb = StringBuffer('');
+  String sep = '';
   for (int i = 0; i < radius; ++i) {
     sb.write(sep);
-    sep = ", ";
-    sb.write("${w[i] / total}");
+    sep = ', ';
+    sb.write('${w[i] / total}');
   }
 
-  return "float kernel[$radius] = float[$radius](${sb.toString()});";
+  return 'float kernel[$radius] = float[$radius](${sb.toString()});';
 }
 
 const String _kernelFragment =
-    """
+    '''
 void main() {
     vec2 invSize = 1.0 / vec2(textureSize($uTexture, 0));
     vec3 sum = texture($uTexture, $vTexUV).rgb * kernel[0];
@@ -55,42 +55,42 @@ void main() {
     }
     $oFragColor = vec4(sum, 1.0);
 }
-""";
+''';
 
 ShaderObject createBloomTextureFragmentShader(int radius, double sigma) {
   String constants = makeGaussianPdfKernelString(radius, sigma);
-  return ShaderObject.fragment("BloomPassF")
+  return ShaderObject.fragment('BloomPassF')
     ..addVaryingVars([vTexUV])
     ..addUniformVars([uDirection, uTexture])
     ..setBody([constants, _kernelFragment]);
 }
 
-final ShaderObject uvPassthruVertexShader = ShaderObject.vertex("uv-passthru")
+final ShaderObject uvPassthruVertexShader = ShaderObject.vertex('uv-passthru')
   ..addAttributeVars([aPosition, aTexUV])
   ..addVaryingVars([vTexUV])
   ..setBody([nullVertexShaderWithTextureForwardString]);
 
 final ShaderObject applyBloomEffectFragmentShader =
-    ShaderObject.fragment("BloomPassF")
+    ShaderObject.fragment('BloomPassF')
       ..addVaryingVars([vTexUV])
       ..addUniformVars([uTexture, uTexture2, uScale, uColor])
       ..setBody([
-        """
+        '''
 void main() {
 	$oFragColor = texture($uTexture, $vTexUV) +
 	                $uScale *
 	                vec4($uColor, 1.0) *
 	                texture($uTexture2, $vTexUV);
 }
-""",
+''',
       ]);
 
 final ShaderObject scaledLuminosityHighPassFragmentShader =
-    ShaderObject.fragment("ScaledLuminosityHighPassF")
+    ShaderObject.fragment('ScaledLuminosityHighPassF')
       ..addVaryingVars([vTexUV])
       ..addUniformVars([uRange, uColorAlpha, uTexture])
       ..setBody([
-        """
+        '''
 // http://stackoverflow.com/questions/596216/formula-to-determine-brightness-of-rgb-color
 float RGB2Luma(vec3 rgb) { return dot(rgb, vec3(0.212, 0.715, 0.072)); }
 // float RGB2Luma(vec3 rgb) { return dot(rgb, vec3(0.299, 0.587, 0.114)); }
@@ -101,5 +101,5 @@ void main() {
     float alpha = smoothstep($uRange.x, $uRange.y, luma);
     $oFragColor = mix($uColorAlpha, color, alpha );
 }
- """,
+ ''',
       ]);

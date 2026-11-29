@@ -1,15 +1,15 @@
 part of 'lib.dart';
 
-final ShaderObject sobelVertexShader = ShaderObject.vertex("SobelV")
+final ShaderObject sobelVertexShader = ShaderObject.vertex('SobelV')
   ..addAttributeVars([aPosition, aTexUV])
   ..addVaryingVars([vTexUV])
   ..setBody([nullVertexShaderWithTextureForwardString]);
 
-final ShaderObject sobelFragmentShader = ShaderObject.fragment("SobelF")
+final ShaderObject sobelFragmentShader = ShaderObject.fragment('SobelF')
   ..addVaryingVars([vTexUV])
   ..addUniformVars([uTexture, uCanvasSize])
   ..setBody([
-    """
+    '''
   float lum(vec4 c) {
     return dot(c.xyz, vec3(0.3, 0.59, 0.11));
   }
@@ -44,5 +44,5 @@ final ShaderObject sobelFragmentShader = ShaderObject.fragment("SobelF")
       float len = sobel();
       $oFragColor = vec4(len, len, len, 1.0); //
   }
-  """,
+  ''',
   ]);

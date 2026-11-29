@@ -11,7 +11,7 @@ import '../shared/shaders.dart';
 
 final lifetime = ExampleLifetime();
 
-const String modelFile = "../ct_logo.obj";
+const String modelFile = '../ct_logo.obj';
 
 web.HTMLSelectElement gEffect =
     web.document.querySelector('#effect') as web.HTMLSelectElement;
@@ -44,19 +44,19 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     copyFragmentShader,
-    UniformGroup("none")..setUniform(uTexture, fb),
+    UniformGroup('none')..setUniform(uTexture, fb),
   );
 
   Effect(
     cgl,
     toonFragmentShader,
-    UniformGroup("toon")..setUniform(uTexture, fb),
+    UniformGroup('toon')..setUniform(uTexture, fb),
   );
 
   Effect(
     cgl,
     hexPixelateFragmentShader,
-    UniformGroup("hexalate-10")
+    UniformGroup('hexalate-10')
       ..setUniform(uCenter2, vm.Vector2(0.5, 0.5))
       ..setUniform(uPointSize, 10.0)
       ..setUniform(uTexture, fb),
@@ -65,7 +65,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     hexPixelateFragmentShader,
-    UniformGroup("hexalate-20")
+    UniformGroup('hexalate-20')
       ..setUniform(uCenter2, vm.Vector2(0.5, 0.5))
       ..setUniform(uPointSize, 20.0)
       ..setUniform(uTexture, fb),
@@ -74,7 +74,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     hexPixelateFragmentShader,
-    UniformGroup("hexalate-varying")
+    UniformGroup('hexalate-varying')
       ..setUniform(uCenter2, vm.Vector2(0.5, 0.5))
       ..setUniform(uPointSize, 10.0)
       ..setUniform(uTexture, fb),
@@ -83,7 +83,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     dotFragmentShader,
-    UniformGroup("dot")
+    UniformGroup('dot')
       ..setUniform(uCenter2, vm.Vector2(0.0, 0.0))
       ..setUniform(uScale, 0.8)
       ..setUniform(uAngle, 0.5)
@@ -93,7 +93,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     dotFragmentShader,
-    UniformGroup("dot2")
+    UniformGroup('dot2')
       ..setUniform(uCenter2, vm.Vector2(0.0, 0.0))
       ..setUniform(uScale, 0.3)
       ..setUniform(uAngle, 0.5)
@@ -103,7 +103,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     tvDistortionFragmentShader,
-    UniformGroup("tv-distortion")
+    UniformGroup('tv-distortion')
       ..setUniform(uScale, 0.0009)
       ..setUniform(uTime, 0.0)
       ..setUniform(uTexture, fb),
@@ -112,7 +112,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     kaleidoscopeShader,
-    UniformGroup("kaleidoscope8")
+    UniformGroup('kaleidoscope8')
       ..setUniform(uScale, 8.0)
       ..setUniform(uCenter2, vm.Vector2(0.5, 0.5))
       ..setUniform(uTexture, fb),
@@ -121,7 +121,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     kaleidoscopeShader,
-    UniformGroup("kaleidoscope5")
+    UniformGroup('kaleidoscope5')
       ..setUniform(uScale, 5.0)
       ..setUniform(uCenter2, vm.Vector2(0.5, 0.5))
       ..setUniform(uTexture, fb),
@@ -130,7 +130,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     lumidotsFragmentShader,
-    UniformGroup("lumidots-8")
+    UniformGroup('lumidots-8')
       ..setUniform(uPointSize, 8.0)
       ..setUniform(uTexture, fb),
   );
@@ -138,7 +138,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     lumidotsFragmentShader,
-    UniformGroup("lumidots-16")
+    UniformGroup('lumidots-16')
       ..setUniform(uPointSize, 16.0)
       ..setUniform(uTexture, fb),
   );
@@ -146,7 +146,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     lumidotsFragmentShader,
-    UniformGroup("lumidots-varying")
+    UniformGroup('lumidots-varying')
       ..setUniform(uPointSize, 16.0)
       ..setUniform(uTexture, fb),
   );
@@ -154,7 +154,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     squarePixelateFragmentShader,
-    UniformGroup("square-8")
+    UniformGroup('square-8')
       ..setUniform(uPointSize, 8.0)
       ..setUniform(uTexture, fb),
   );
@@ -162,7 +162,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     squarePixelateFragmentShader,
-    UniformGroup("square-16")
+    UniformGroup('square-16')
       ..setUniform(uPointSize, 16.0)
       ..setUniform(uTexture, fb),
   );
@@ -170,7 +170,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     squarePixelateFragmentShader,
-    UniformGroup("square-varying")
+    UniformGroup('square-varying')
       ..setUniform(uPointSize, 16.0)
       ..setUniform(uTexture, fb),
   );
@@ -178,7 +178,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     scanlineFragmentShader,
-    UniformGroup("scanline")
+    UniformGroup('scanline')
       ..setUniform(uRange, vm.Vector2(120.0, 240.0))
       ..setUniform(uTexture, fb),
   );
@@ -186,19 +186,19 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     waterFragmentShader,
-    UniformGroup("water")..setUniform(uTexture, fb),
+    UniformGroup('water')..setUniform(uTexture, fb),
   );
 
   Effect(
     cgl,
     crosshatchFragmentShader(0),
-    UniformGroup("crosshatch")..setUniform(uTexture, fb),
+    UniformGroup('crosshatch')..setUniform(uTexture, fb),
   );
 
   Effect(
     cgl,
     luminosityHighPassFragmentShader,
-    UniformGroup("luminosity-highpass")
+    UniformGroup('luminosity-highpass')
       ..setUniform(uRange, vm.Vector2(0.85, 0.86))
       ..setUniform(uColorAlpha, vm.Vector4.zero())
       ..setUniform(uTexture, fb),
@@ -207,19 +207,19 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     fisheyeFragmentShader,
-    UniformGroup("fisheye")..setUniform(uTexture, fb),
+    UniformGroup('fisheye')..setUniform(uTexture, fb),
   );
 
   Effect(
     cgl,
     filmFragmentShader,
-    UniformGroup("film")..setUniform(uTexture, fb),
+    UniformGroup('film')..setUniform(uTexture, fb),
   );
 
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("emboss")
+    UniformGroup('emboss')
       ..setUniform(uConvolutionMatrix, convolutionMatrixEmboss)
       ..setUniform(uColor, convolutionOffsetEmboss),
   );
@@ -227,14 +227,14 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("emboss2")
+    UniformGroup('emboss2')
       ..setUniform(uConvolutionMatrix, convolutionMatrixEmboss2)
       ..setUniform(uColor, convolutionOffsetEmboss2),
   );
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("engrave")
+    UniformGroup('engrave')
       ..setUniform(uConvolutionMatrix, convolutionMatrixEngrave)
       ..setUniform(uColor, convolutionOffsetEngrave),
   );
@@ -242,7 +242,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("sharpen")
+    UniformGroup('sharpen')
       ..setUniform(uConvolutionMatrix, convolutionMatrixSharpen)
       ..setUniform(uColor, convolutionOffsetSharpen),
   );
@@ -250,7 +250,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("edges")
+    UniformGroup('edges')
       ..setUniform(uConvolutionMatrix, convolutionMatrixEdges)
       ..setUniform(uColor, convolutionOffsetEdges),
   );
@@ -258,7 +258,7 @@ void registerEffects(ChronosGL cgl, Texture fb) {
   Effect(
     cgl,
     convolution3x3FragmentShader,
-    UniformGroup("blur")
+    UniformGroup('blur')
       ..setUniform(uConvolutionMatrix, convolutionMatrixBlur)
       ..setUniform(uColor, convolutionOffsetBlur),
   );
@@ -271,9 +271,9 @@ void registerEffects(ChronosGL cgl, Texture fb) {
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -312,13 +312,13 @@ void main() {
   registerEffects(cgl, fb.colorTexture!);
 
   final RenderProgram progDemo = lifetime.own(
-    RenderProgram("demo", cgl, demoVertexShader, demoFragmentShader),
+    RenderProgram('demo', cgl, demoVertexShader, demoFragmentShader),
   );
 
-  GpuMesh unitQuad = lifetime.own(shapeQuad(Effect.all["dot"]!.program, 1));
+  GpuMesh unitQuad = lifetime.own(shapeQuad(Effect.all['dot']!.program, 1));
   late GpuMesh ctLogo;
 
-  Material material = lifetime.own(Material("mat"))
+  Material material = lifetime.own(Material('mat'))
     ..setUniform(uColor, colorGray8.toVector3())
     ..setUniform(uModelMatrix, vm.Matrix4.identity()..rotateX(math.pi / 2));
 
@@ -339,24 +339,24 @@ void main() {
     Effect active = Effect.all[gEffect.value]!;
     final double timeSec = timeMs / 1000.0;
 
-    if (gEffect.value == "tv-distortion") {
+    if (gEffect.value == 'tv-distortion') {
       active.uniforms.forceUniform(uTime, timeSec);
-    } else if (gEffect.value == "hexalate-varying") {
+    } else if (gEffect.value == 'hexalate-varying') {
       active.uniforms.forceUniform(
         uPointSize,
         rangeOverTime(4.0, 30.0, 20.0, timeSec),
       );
-    } else if (gEffect.value == "square-varying") {
+    } else if (gEffect.value == 'square-varying') {
       active.uniforms.forceUniform(
         uPointSize,
         rangeOverTime(4.0, 30.0, 20.0, timeSec),
       );
-    } else if (gEffect.value == "lumidots-varying") {
+    } else if (gEffect.value == 'lumidots-varying') {
       active.uniforms.forceUniform(
         uPointSize,
         rangeOverTime(4.0, 30.0, 20.0, timeSec),
       );
-    } else if (gEffect.value == "water") {
+    } else if (gEffect.value == 'water') {
       active.uniforms.forceUniform(uTime, timeMs / 1000.0);
     }
 
@@ -380,7 +380,7 @@ void main() {
     if (lifetime.isDisposed) return;
     // Setup Mesh
     GeometryBuilder gb = importGeometryFromWavefront(list[0] as String);
-    ctLogo = lifetime.own(uploadGeometry("", progDemo, gb));
+    ctLogo = lifetime.own(uploadGeometry('', progDemo, gb));
     lifetime.requestAnimationFrame(onFrame);
   });
 }

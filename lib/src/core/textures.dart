@@ -221,7 +221,7 @@ class Texture {
 
   @override
   String toString() {
-    return "Texture[$_url, $_textureType]";
+    return 'Texture[$_url, $_textureType]';
   }
 }
 
@@ -261,7 +261,7 @@ class TypedTexture extends Texture {
 
   @override
   String toString() {
-    return "TypedTexture[$_url, $_internalFormat, $_width X $_height]";
+    return 'TypedTexture[$_url, $_internalFormat, $_width X $_height]';
   }
 }
 
@@ -368,7 +368,7 @@ class TypedTextureMutable extends Texture {
 
   @override
   String toString() {
-    return "TypedTextureMutable[$_url, $_internalFormat, $_width X $_height]";
+    return 'TypedTextureMutable[$_url, $_internalFormat, $_width X $_height]';
   }
 }
 

@@ -18,15 +18,15 @@ export 'geometry_builder.dart';
 export 'shader_object.dart';
 export 'transform.dart';
 
-part "abstractions.dart";
+part 'abstractions.dart';
 part 'camera_uniforms.dart';
-part "chronosgl.dart";
-part "constants.dart";
-part "framebuffer.dart";
-part "illumination.dart";
-part "material.dart";
-part "mesh_data.dart";
-part "projection.dart";
+part 'chronosgl.dart';
+part 'constants.dart';
+part 'framebuffer.dart';
+part 'illumination.dart';
+part 'material.dart';
+part 'mesh_data.dart';
+part 'projection.dart';
 /// # Layer: Core (package:web)
 /// The **core layer** contains all of the fundamental abstractions like:
 /// NamedEntity, Uniforms, Spacial, Illumination, Perspective,
@@ -47,9 +47,9 @@ part "projection.dart";
 /// Additional ones required by custom shaders can be registered at startup.
 /// See lib/src/base/shader_object.dart for a list.
 
-part "render_program.dart";
-part "spatial.dart";
-part "textures.dart";
+part 'render_program.dart';
+part 'spatial.dart';
+part 'textures.dart';
 
 typedef GlBuffer = web.WebGLBuffer;
 typedef GlFramebuffer = web.WebGLFramebuffer;
@@ -64,7 +64,7 @@ typedef GlShader = web.WebGLShader;
 int gLogLevel = 0;
 
 void logInfo(String s) {
-  if (gLogLevel > 0) print("I: $s");
+  if (gLogLevel > 0) print('I: $s');
 }
 
 void logDebug(String s) {
@@ -72,9 +72,9 @@ void logDebug(String s) {
 }
 
 void logError(String s) {
-  print("E:$s");
+  print('E:$s');
 }
 
 void logWarn(String s) {
-  print("W:$s");
+  print('W:$s');
 }

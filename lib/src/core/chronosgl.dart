@@ -13,11 +13,11 @@ option: --enable-unsafe-es3-apis)
 const int kNoAnisotropicFilterLevel = 1;
 
 String _addLineNumbers(String text) {
-  List<String> out = text.split("\n");
+  List<String> out = text.split('\n');
   for (int i = 0; i < out.length; ++i) {
-    out[i] = "${i + 1}: ${out[i]}";
+    out[i] = '${i + 1}: ${out[i]}';
   }
-  return out.join("\n");
+  return out.join('\n');
 }
 
 JSObject _toJSBufferView(TypedData data) => switch (data) {
@@ -128,14 +128,14 @@ class ChronosGL {
     // migrate. All context calls use static JS interop after this boundary.
     final element = JSObject.fromInteropObject(canvas) as web.HTMLCanvasElement;
     final context =
-        element.getContext("webgl2", attributes) as web.WebGL2RenderingContext?;
+        element.getContext('webgl2', attributes) as web.WebGL2RenderingContext?;
     if (context == null) {
       throw UnsupportedError(noWebglMessage);
     }
     _gl = context;
 
     final actual = _gl.getContextAttributes();
-    logInfo("ChronosGL Config: ${actual.dartify()}");
+    logInfo('ChronosGL Config: ${actual.dartify()}');
 
     _gl.clearColor(0.0, 0.0, 0.0, 1.0);
     _gl.enable(glDepthTest);
@@ -158,9 +158,9 @@ class ChronosGL {
     ) as JSBoolean).toDart) {
       final error =
           _gl.getShaderInfoLog(shader) ?? 'Unknown shader compilation error';
-      logError("Compilation failed:");
+      logError('Compilation failed:');
       logError(_addLineNumbers(text));
-      logError("Failure:");
+      logError('Failure:');
       logError(error);
       throw ShaderCompilationException(
         error,
@@ -585,7 +585,7 @@ class ChronosGL {
     try {
       return _gl.getUniformLocation(program, uniform);
     } catch (e) {
-      logError("Unknown uniform [$uniform] for $program");
+      logError('Unknown uniform [$uniform] for $program');
       return null;
     }
   }
@@ -662,9 +662,9 @@ class ChronosGL {
   }
 
   Object? getGlExtensionAnisotropic() {
-    Object? ext = getExtension("EXT_texture_filter_anisotropic");
+    Object? ext = getExtension('EXT_texture_filter_anisotropic');
     if (ext == null) {
-      logWarn("ExtensionAnisotropic NOT SUPPORTED");
+      logWarn('ExtensionAnisotropic NOT SUPPORTED');
     }
     return ext;
   }

@@ -10,11 +10,11 @@ import '../shared/particles.dart';
 
 final lifetime = ExampleLifetime();
 
-final ShaderObject fireworksVertexShader = ShaderObject.vertex("FireWorksV")
+final ShaderObject fireworksVertexShader = ShaderObject.vertex('FireWorksV')
   ..addAttributeVars([aPosition, aNormal])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uTime])
   ..setBody([
-    """
+    '''
 void main() {
     float t = mod($uTime, 5.0);
     vec3 vp = $aPosition;
@@ -27,17 +27,17 @@ void main() {
     gl_Position = $uPerspectiveViewMatrix * $uModelMatrix * vec4(vp, 1.0);
     gl_PointSize = 100.0/gl_Position.z;
 }
-""",
+''',
   ]);
 
-final ShaderObject fireworksFragmentShader = ShaderObject.fragment("FireWorksF")
+final ShaderObject fireworksFragmentShader = ShaderObject.fragment('FireWorksF')
   ..addUniformVars([
     uTime,
     //uColor,
     uTexture,
   ])
   ..setBody([
-    """
+    '''
 void main() {
     $oFragColor = texture($uTexture, gl_PointCoord);
     float t = mod($uTime, 5.0);
@@ -48,7 +48,7 @@ void main() {
        $oFragColor.a -= (t-3.0);
     }
 }
-""",
+''',
   ]);
 
 GpuMesh getRocket(RenderProgram prog) {
@@ -68,7 +68,7 @@ GpuMesh getRocket(RenderProgram prog) {
     );
   }
 
-  return lifetime.own(prog.makeGpuMesh("firefwork-particles", glPoints))
+  return lifetime.own(prog.makeGpuMesh('firefwork-particles', glPoints))
     ..addVertices(flattenVector3List(vertices))
     ..addAttribute(aNormal, flattenVector3List(normals), 3);
 }
@@ -102,7 +102,7 @@ void main() {
 
   final RenderProgram progSprites = lifetime.own(
     RenderProgram(
-      "basic",
+      'basic',
       cgl,
       pointSpritesVertexShader,
       pointSpritesFragmentShader,
@@ -111,7 +111,7 @@ void main() {
 
   final RenderProgram progFireworks = lifetime.own(
     RenderProgram(
-      "fireworks",
+      'fireworks',
       cgl,
       fireworksVertexShader,
       fireworksFragmentShader,

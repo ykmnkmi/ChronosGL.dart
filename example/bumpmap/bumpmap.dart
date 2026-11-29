@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:js_interop';
-import "dart:math" as math;
+import 'dart:math' as math;
 
 import 'package:chronosgl/chronosgl.dart';
 import 'package:vector_math/vector_math.dart' as vm;
@@ -10,16 +10,16 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-const String dir = "../asset/leeperrysmith/";
-const String modelFile = "${dir}LeePerrySmith.js";
-const String bumpmapFile = "${dir}Infinite-Level_02_Disp_NoSmoothUV-4096.jpg";
+const String dir = '../asset/leeperrysmith/';
+const String modelFile = '${dir}LeePerrySmith.js';
+const String bumpmapFile = '${dir}Infinite-Level_02_Disp_NoSmoothUV-4096.jpg';
 
-final ShaderObject vertexShader = ShaderObject.vertex("LightBlinnPhongFancyV")
+final ShaderObject vertexShader = ShaderObject.vertex('LightBlinnPhongFancyV')
   ..addAttributeVars([aPosition, aNormal, aTexUV])
   ..addVaryingVars([vPosition, vNormal, vTexUV])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uNormalMatrix])
   ..setBody([
-    """
+    '''
 void main() {
     vec4 pos = $uModelMatrix * vec4($aPosition, 1.0);
     gl_Position = $uPerspectiveViewMatrix * pos;
@@ -27,18 +27,18 @@ void main() {
     $vTexUV = $aTexUV;
     $vNormal = $uNormalMatrix * $aNormal;
 }
-""",
+''',
   ]);
 
 final ShaderObject fragmentShader =
-    ShaderObject.fragment("LightBlinnPhongFancyF")
+    ShaderObject.fragment('LightBlinnPhongFancyF')
       ..addVaryingVars([vPosition, vNormal, vTexUV])
       ..addUniformVars([uLightDescs, uLightTypes, uShininess])
       ..addUniformVars([uEyePosition, uColor])
       ..addUniformVars([uBumpScale, uBumpMap])
       ..setBody(
         [
-          """
+          '''
 void main() {
    vec3 normal = normalize($vNormal);
    vec2 uv = dHdxy_fwd($vTexUV, $uBumpScale, $uBumpMap);
@@ -54,7 +54,7 @@ void main() {
                     + uColor;
    $oFragColor.a = 1.0;
 }
-""",
+''',
         ],
         prolog: [stdLibShaderDerivative, stdLibShader],
       );
@@ -71,9 +71,9 @@ final double angle = math.pi / 6.0;
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   final web.HTMLCanvasElement canvas =
@@ -89,7 +89,7 @@ void main() {
   final perspective = CameraUniforms(camera);
 
   final DirectionalLight light = DirectionalLight(
-    "dir",
+    'dir',
     dirLight,
     colDiffuse,
     colSpecular,
@@ -99,7 +99,7 @@ void main() {
   final Illumination illumination = Illumination();
   illumination.addLight(light);
 
-  final phase = lifetime.ownPass(RenderPass("main", cgl));
+  final phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -111,8 +111,8 @@ void main() {
 
   final RenderBatch sceneMain = lifetime.ownBatch(
     RenderBatch(
-      "main",
-      lifetime.own(RenderProgram("main", cgl, vertexShader, fragmentShader)),
+      'main',
+      lifetime.own(RenderProgram('main', cgl, vertexShader, fragmentShader)),
       [perspective, illumination],
     ),
   );
@@ -154,7 +154,7 @@ void main() {
         properties: tp,
       ),
     );
-    final Material mat = lifetime.own(Material("mat"))
+    final Material mat = lifetime.own(Material('mat'))
       ..setUniform(uColor, colSkin)
       ..setUniform(uShininess, glossiness)
       ..setUniform(uBumpMap, bumpmap)
@@ -169,7 +169,7 @@ void main() {
     );
 
     Node mesh = MeshNode(md.name, md, mat);
-    Node n = GroupNode("wrapper", mesh);
+    Node n = GroupNode('wrapper', mesh);
     //n.invert = true;
     n.lookAt(vm.Vector3(100.0, 0.0, 0.0));
     //n.matrix.scale(0.02);

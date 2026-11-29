@@ -13,10 +13,10 @@ final lifetime = ExampleLifetime();
 RenderBatch makeStarScene(ChronosGL cgl, UniformGroup perspective, int num) {
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "stars",
+      'stars',
       lifetime.own(
         RenderProgram.create(
-          name: "stars",
+          name: 'stars',
           context: cgl,
           vertexShader: pointSpritesVertexShader,
           fragmentShader: pointSpritesFragmentShader,
@@ -31,25 +31,25 @@ RenderBatch makeStarScene(ChronosGL cgl, UniformGroup perspective, int num) {
 
 Node makeHead(RenderProgram program) {
   GpuMesh sphere = lifetime.own(shapeIcosahedron(program));
-  Material headMat = lifetime.own(Material("head"))
+  Material headMat = lifetime.own(Material('head'))
     ..setUniform(uColor, vm.Vector3(0.94, 0.72, 0.63));
-  Node head = MeshNode("head", sphere, headMat);
+  Node head = MeshNode('head', sphere, headMat);
 
-  Material eyeMat = lifetime.own(Material("eye"))
+  Material eyeMat = lifetime.own(Material('eye'))
     ..setUniform(uColor, colorBlue.toVector3());
-  Node leftEye = MeshNode("leftEye", sphere, eyeMat)
+  Node leftEye = MeshNode('leftEye', sphere, eyeMat)
     ..setPos(-0.2, 0.4, -0.8)
     ..transform.scaleByDouble(0.2, 0.2, 0.2, 1.0);
   head.add(leftEye);
 
-  Node rightEye = MeshNode("rightEye", sphere, eyeMat)
+  Node rightEye = MeshNode('rightEye', sphere, eyeMat)
     ..transform.scaleByDouble(0.2, 0.2, 0.2, 1.0)
     ..setPos(0.2, 0.4, -0.8);
   head.add(rightEye);
 
-  Material noseMat = lifetime.own(Material("nose"))
+  Material noseMat = lifetime.own(Material('nose'))
     ..setUniform(uColor, vm.Vector3(0.9, 0.7, 0.6));
-  Node nose = MeshNode("nose", sphere, noseMat)
+  Node nose = MeshNode('nose', sphere, noseMat)
     ..transform.scaleByDouble(0.3, 0.3, 0.3, 1.0)
     ..setPos(0.0, 0.0, -0.9);
   head.add(nose);
@@ -70,10 +70,10 @@ void main() {
 
   final RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "objects",
+      'objects',
       lifetime.own(
         RenderProgram.create(
-          name: "solid",
+          name: 'solid',
           context: cgl,
           vertexShader: solidColorVertexShader,
           fragmentShader: solidColorFragmentShader,
@@ -85,7 +85,7 @@ void main() {
 
   scene.add(makeHead(scene.program));
 
-  final phase = lifetime.ownPass(RenderPass("main", cgl))
+  final phase = lifetime.ownPass(RenderPass('main', cgl))
     ..add(scene)
     ..add(makeStarScene(cgl, perspective, 2000));
   final viewport = lifetime.own(

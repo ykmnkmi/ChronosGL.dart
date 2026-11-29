@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:js_interop';
-import "dart:math" as math;
+import 'dart:math' as math;
 
 import 'package:chronosgl/chronosgl.dart';
 import 'package:vector_math/vector_math.dart' as vm;
@@ -19,30 +19,30 @@ final double angle = math.pi / 7.0;
 final double glossiness = 10.0;
 
 // These must be in-sync with the .html file
-const String idPoint = "idPoint";
-const String idSpot = "idSpot";
-const String idDirectional = "idDirectional";
+const String idPoint = 'idPoint';
+const String idSpot = 'idSpot';
+const String idDirectional = 'idDirectional';
 
-const String meshFile = "../asset/dragon/dragon.obj";
-const String textureFile = "../asset/dragon/dragon.png";
+const String meshFile = '../asset/dragon/dragon.obj';
+const String textureFile = '../asset/dragon/dragon.png';
 
 final Map<String, Light> gLightSources = {
   idDirectional: DirectionalLight(
-    "dir",
+    'dir',
     dirLight,
     colorBlack.toVector3(),
     colorWhite.toVector3(),
     40.0,
   ),
   idPoint: PointLight(
-    "point",
+    'point',
     posLight,
     colorLiteBlue.toVector3(),
     colorWhite.toVector3(),
     range,
   ),
   idSpot: SpotLight(
-    "spot",
+    'spot',
     posLight,
     spotDirLight,
     colorLiteGreen.toVector3(),
@@ -65,10 +65,10 @@ RenderBatch lightSourceVisualizerScene(
 ) {
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "Fixed",
+      'Fixed',
       lifetime.own(
         RenderProgram(
-          "Fixed",
+          'Fixed',
           cgl,
           solidColorVertexShader,
           solidColorFragmentShader,
@@ -78,7 +78,7 @@ RenderBatch lightSourceVisualizerScene(
     ),
   );
 
-  Material lightSourceMat = lifetime.own(Material("light"))
+  Material lightSourceMat = lifetime.own(Material('light'))
     ..setUniform(uColor, colorYellow.toVector3());
   for (String k in gLightSources.keys) {
     gLightVisualizers[k] = MeshNode(
@@ -94,11 +94,11 @@ RenderBatch lightSourceVisualizerScene(
 }
 
 Node dragon(ChronosGL cgl, RenderProgram prog) {
-  final Material mat = lifetime.own(Material("matDragon"))
+  final Material mat = lifetime.own(Material('matDragon'))
     ..setUniform(uShininess, glossiness);
 
   // This will be populated when the model has loaded
-  final Node node = GroupNode("dragon");
+  final Node node = GroupNode('dragon');
   var f1 = loadImage(textureFile).then((img) {
     if (lifetime.isDisposed) return;
     mat.setUniform(
@@ -116,7 +116,7 @@ Node dragon(ChronosGL cgl, RenderProgram prog) {
     GpuMesh md = lifetime.own(uploadGeometry(meshFile, prog, gb));
     Node mesh = MeshNode(md.name, md, mat);
     //..rotX(-3.14 / 4);
-    Node n = GroupNode("wrapper", mesh);
+    Node n = GroupNode('wrapper', mesh);
     n.lookAt(vm.Vector3(100.0, 0.0, 0.0));
 
     node.add(n);
@@ -129,9 +129,9 @@ Node dragon(ChronosGL cgl, RenderProgram prog) {
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   final web.HTMLCanvasElement canvas =
@@ -158,10 +158,10 @@ void main() {
   }
   final RenderBatch sceneBlinnPhong = lifetime.ownBatch(
     RenderBatch(
-      "BlinnPhong",
+      'BlinnPhong',
       lifetime.own(
         RenderProgram(
-          "BlinnPhong",
+          'BlinnPhong',
           cgl,
           lightVertexShaderBlinnPhong,
           lightFragmentShaderBlinnPhong,
@@ -173,10 +173,10 @@ void main() {
 
   final RenderBatch sceneGourad = lifetime.ownBatch(
     RenderBatch(
-      "Gourad",
+      'Gourad',
       lifetime.own(
         RenderProgram(
-          "Gourad",
+          'Gourad',
           cgl,
           lightVertexShaderGourad,
           lightFragmentShaderGourad,
@@ -198,11 +198,11 @@ void main() {
   // 1 the lighting specific scene
   // 2 the lighting visualization scene which is shared by the two phases
   final RenderPass phaseBlinnPhong =
-      lifetime.ownPass(RenderPass("BlinnPhong", cgl))
+      lifetime.ownPass(RenderPass('BlinnPhong', cgl))
         ..add(sceneBlinnPhong)
         ..add(sceneFixed);
 
-  final RenderPass phaseGourad = lifetime.ownPass(RenderPass("Gourad", cgl))
+  final RenderPass phaseGourad = lifetime.ownPass(RenderPass('Gourad', cgl))
     ..add(sceneGourad)
     ..add(sceneFixed);
 
@@ -215,13 +215,13 @@ void main() {
   selectPhase.selectedIndex = 0;
 
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLElement input = node as web.HTMLElement;
     lifetime.own(
       input.onChange.listen((web.Event e) {
         web.HTMLInputElement input = e.target as web.HTMLInputElement;
-        print("${input.id} toggle ${input.checked}");
+        print('${input.id} toggle ${input.checked}');
         gLightSources[input.id]!.enabled = input.checked;
         gLightVisualizers[input.id]!.enabled = input.checked;
       }),
@@ -229,11 +229,11 @@ void main() {
   }
 
   for (web.Node node in web.JSImmutableListWrapper(
-    web.document.getElementsByTagName("input"),
+    web.document.getElementsByTagName('input'),
   )) {
     web.HTMLElement input = node as web.HTMLElement;
-    print("initialize inputs ${input.id}");
-    input.dispatchEvent(web.Event("change"));
+    print('initialize inputs ${input.id}');
+    input.dispatchEvent(web.Event('change'));
   }
 
   final viewport = lifetime.own(

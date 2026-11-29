@@ -43,15 +43,15 @@ GpuMesh makeBevelMesh(RenderProgram prog) {
   );
   GeometryBuilder gb = GeometryBuilder();
   gb.addFaces4Strips(strips, true);
-  return uploadWireframeGeometry("", prog, gb);
+  return uploadWireframeGeometry('', prog, gb);
 }
 
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -78,14 +78,14 @@ void main() {
 
   final RenderProgram prog = lifetime.own(
     RenderProgram(
-      "basic",
+      'basic',
       cgl,
       solidColorVertexShader,
       solidColorFragmentShader,
     ),
   );
 
-  final Material matWire = lifetime.own(Material("wire"))
+  final Material matWire = lifetime.own(Material('wire'))
     ..setUniform(uColor, colorYellow.toVector3())
     ..setUniform(uModelMatrix, vm.Matrix4.identity());
 

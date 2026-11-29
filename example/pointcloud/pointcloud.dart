@@ -9,15 +9,15 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-const String aCurrentPosition = "aCurrentPosition";
+const String aCurrentPosition = 'aCurrentPosition';
 
-final ShaderObject fireworksVertexShader = ShaderObject.vertex("FireWorksV")
+final ShaderObject fireworksVertexShader = ShaderObject.vertex('FireWorksV')
   ..addAttributeVars([aPosition, aCurrentPosition, aNormal])
   ..addVaryingVars([vColor])
   ..addTransformVars([tPosition])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix, uTime, uPointSize])
   ..setBody([
-    """
+    '''
 float rand(vec2 xy){
      return fract(sin(dot(xy, vec2(12.9898, 78.233))) * 43758.5453);
 }
@@ -72,27 +72,27 @@ void main() {
     $vColor.g = cos($aPosition.y)/2.0+0.5;
     $vColor.b = sin($aPosition.z)/2.0+0.5;
 }
-""",
+''',
   ]);
 
-final ShaderObject fireworksFragmentShader = ShaderObject.fragment("FireWorksF")
+final ShaderObject fireworksFragmentShader = ShaderObject.fragment('FireWorksF')
   ..addVaryingVars([vColor])
   ..setBody([
-    """
+    '''
 void main() {  
     $oFragColor.rgb = $vColor;
 }
-    """,
+    ''',
   ]);
 
 void main() {
-  introduceNewShaderVar(aCurrentPosition, const ShaderVarDesc(varTypeVec3, ""));
+  introduceNewShaderVar(aCurrentPosition, const ShaderVarDesc(varTypeVec3, ''));
 
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -119,7 +119,7 @@ void main() {
 
   final RenderProgram prog = lifetime.own(
     RenderProgram.create(
-      name: "fireworks",
+      name: 'fireworks',
       context: cgl,
       vertexShader: fireworksVertexShader,
       fragmentShader: fireworksFragmentShader,
@@ -127,7 +127,7 @@ void main() {
   );
   final int bindingIndex = prog.getTransformBindingIndex(tPosition);
 
-  final Material material = lifetime.own(Material("torus-mat"))
+  final Material material = lifetime.own(Material('torus-mat'))
     ..setUniform(uPointSize, 20.0)
     ..setUniform(uModelMatrix, vm.Matrix4.identity());
 
@@ -145,9 +145,9 @@ void main() {
   final GpuMesh points = lifetime.own(extractPointCloud(prog, torus, 200000));
   points.addAttribute(aCurrentPosition, points.getAttribute(aPosition), 3);
 
-  GpuMesh out0 = lifetime.own(prog.makeGpuMesh("out", glPoints))
+  GpuMesh out0 = lifetime.own(prog.makeGpuMesh('out', glPoints))
     ..addVertices(points.getAttribute(aPosition) as Float32List);
-  GpuMesh out1 = lifetime.own(prog.makeGpuMesh("out", glPoints))
+  GpuMesh out1 = lifetime.own(prog.makeGpuMesh('out', glPoints))
     ..addVertices(points.getAttribute(aPosition) as Float32List);
 
   cgl.bindBufferBase(

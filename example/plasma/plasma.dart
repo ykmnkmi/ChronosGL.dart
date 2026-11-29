@@ -15,17 +15,17 @@ final lifetime = ExampleLifetime();
 
 // TODO: Add www.shadertoy.com/view/4dlGDN www.shadertoy.com/view/lsfGzr
 
-final ShaderObject plasmaVertexShader1 = ShaderObject.vertex("Plasma1V")
+final ShaderObject plasmaVertexShader1 = ShaderObject.vertex('Plasma1V')
   ..addAttributeVars([aPosition, aTexUV])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
   ..addVaryingVars([vTexUV])
   ..setBody([stdVertexShaderWithTextureForwardString]);
 
-final ShaderObject plasmaFragmentShader1 = ShaderObject.fragment("Plasma1F")
+final ShaderObject plasmaFragmentShader1 = ShaderObject.fragment('Plasma1F')
   ..addVaryingVars([vTexUV])
   ..addUniformVars([uTime])
   ..setBody([
-    """
+    '''
 void main() {  
     #define PI 3.1415926535897932384626433832795
     float u_time = $uTime * 5.0;
@@ -44,20 +44,20 @@ void main() {
     vec3 col = mix(col1, col2, sin(u_time)*.5+.5);
     $oFragColor = vec4(col*.5 + .5, 1.0);
 }
-""",
+''',
   ]);
 
-final ShaderObject plasmaVertexShader2 = ShaderObject.vertex("Plasma2V")
+final ShaderObject plasmaVertexShader2 = ShaderObject.vertex('Plasma2V')
   ..addAttributeVars([aPosition, aTexUV])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
   ..addVaryingVars([vTexUV])
   ..setBody([stdVertexShaderWithTextureForwardString]);
 
-final ShaderObject plasmaFragmentShader2 = ShaderObject.fragment("Plasma2F")
+final ShaderObject plasmaFragmentShader2 = ShaderObject.fragment('Plasma2F')
   ..addVaryingVars([vTexUV])
   ..addUniformVars([uTime])
   ..setBody([
-    """
+    '''
 void main() {  
     float x = $vTexUV.x;
     float y = $vTexUV.y;
@@ -66,20 +66,20 @@ void main() {
               sin(sqrt(y * y + x * x) * 40.0);
     $oFragColor = vec4(1, v,1,1);
 }
-  """,
+  ''',
   ]);
 
-final ShaderObject plasmaVertexShader3 = ShaderObject.vertex("Plasma3V")
+final ShaderObject plasmaVertexShader3 = ShaderObject.vertex('Plasma3V')
   ..addAttributeVars([aPosition, aTexUV])
   ..addUniformVars([uPerspectiveViewMatrix, uModelMatrix])
   ..addVaryingVars([vTexUV])
   ..setBody([stdVertexShaderWithTextureForwardString]);
 
-final ShaderObject plasmaFragmentShader3 = ShaderObject.fragment("Plasma3F")
+final ShaderObject plasmaFragmentShader3 = ShaderObject.fragment('Plasma3F')
   ..addVaryingVars([vTexUV])
   ..addUniformVars([uTime])
   ..setBody([
-    """
+    '''
 void main() {  
     float x = $vTexUV.x*1000.0; // gl_FragCoord.x;
     float y = $vTexUV.y*1000.0; // gl_FragCoord.y;
@@ -92,16 +92,16 @@ void main() {
     float c3 = abs(sin(c2+cos(mov1+mov2+c2)+cos(mov2)+sin(x/1000.)));
     $oFragColor = vec4( c1,c2,c3,1.0);
 }
-  """,
+  ''',
   ]);
 
 RenderBatch makeStarScene(ChronosGL cgl, UniformGroup perspective, int num) {
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "stars",
+      'stars',
       lifetime.own(
         RenderProgram.create(
-          name: "stars",
+          name: 'stars',
           context: cgl,
           vertexShader: pointSpritesVertexShader,
           fragmentShader: pointSpritesFragmentShader,
@@ -117,9 +117,9 @@ RenderBatch makeStarScene(ChronosGL cgl, UniformGroup perspective, int num) {
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
   web.HTMLCanvasElement canvas =
@@ -138,7 +138,7 @@ void main() {
   );
   CameraUniforms perspective = CameraUniforms(camera);
 
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -152,10 +152,10 @@ void main() {
   List<RenderBatch> scenes = [
     lifetime.ownBatch(
       RenderBatch(
-        "plasma1",
+        'plasma1',
         lifetime.own(
           RenderProgram.create(
-            name: "plasma1",
+            name: 'plasma1',
             context: cgl,
             vertexShader: plasmaVertexShader1,
             fragmentShader: plasmaFragmentShader1,
@@ -166,10 +166,10 @@ void main() {
     ),
     lifetime.ownBatch(
       RenderBatch(
-        "plasma2",
+        'plasma2',
         lifetime.own(
           RenderProgram.create(
-            name: "plasma2",
+            name: 'plasma2',
             context: cgl,
             vertexShader: plasmaVertexShader2,
             fragmentShader: plasmaFragmentShader2,
@@ -180,10 +180,10 @@ void main() {
     ),
     lifetime.ownBatch(
       RenderBatch(
-        "plasma3",
+        'plasma3',
         lifetime.own(
           RenderProgram.create(
-            name: "plasma3",
+            name: 'plasma3',
             context: cgl,
             vertexShader: plasmaVertexShader3,
             fragmentShader: plasmaFragmentShader3,
@@ -197,7 +197,7 @@ void main() {
     phase.add(s);
   }
 
-  Material mat = lifetime.own(Material("mat"));
+  Material mat = lifetime.own(Material('mat'));
   GpuMesh md = lifetime.own(
     shapeCube(scenes[0].program, x: 10.0, y: 10.0, z: 10.0),
   );

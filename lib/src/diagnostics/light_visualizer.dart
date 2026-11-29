@@ -192,7 +192,7 @@ void updateLightVisualizer(MeshData md, Light light) {
 
 /// Creates a caller-owned line mesh for [light]; release it with `dispose()`.
 MeshData lightVisualizer(RenderProgram prog, Light light) {
-  MeshData md = emptyLightVisualizer(prog, "dirLightViz");
+  MeshData md = emptyLightVisualizer(prog, 'dirLightViz');
   try {
     updateLightVisualizer(md, light);
     return md;

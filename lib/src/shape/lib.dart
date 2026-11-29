@@ -14,9 +14,9 @@ import 'package:vector_math/vector_math.dart' as vm;
 import '../core/geometry_builder.dart';
 import '../core/shader_object.dart';
 
-part "cube.dart";
-part "cylinder.dart";
-part "icosahedron.dart";
-part "plane.dart";
-part "torusknot.dart";
-part "tube.dart";
+part 'cube.dart';
+part 'cylinder.dart';
+part 'icosahedron.dart';
+part 'plane.dart';
+part 'torusknot.dart';
+part 'tube.dart';

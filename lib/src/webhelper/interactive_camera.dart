@@ -9,7 +9,7 @@ class OrbitCamera extends Spatial {
   OrbitCamera(this._radius, this.azimuth, this.polar, Object eventElement)
     : keyboard = Keyboard(null),
       mouse = Mouse(eventElement),
-      super("camera:orbit");
+      super('camera:orbit');
 
   double _radius;
   double azimuth;

@@ -10,7 +10,7 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-const String modelFile = "../ct_logo.obj";
+const String modelFile = '../ct_logo.obj';
 
 final web.HTMLInputElement gSobel =
     web.document.querySelector('#activate') as web.HTMLInputElement;
@@ -20,9 +20,9 @@ final List<Future<Object>> gLoadables = [];
 void main() {
   final FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -59,7 +59,7 @@ void main() {
   final List<ShaderObject> greyShader = createPlane2GreyShader();
   final RenderProgram progGrey = lifetime.own(
     RenderProgram.create(
-      name: "grey",
+      name: 'grey',
       context: cgl,
       vertexShader: greyShader[0],
       fragmentShader: greyShader[1],
@@ -68,14 +68,14 @@ void main() {
 
   final RenderProgram progSobel = lifetime.own(
     RenderProgram.create(
-      name: "ssao",
+      name: 'ssao',
       context: cgl,
       vertexShader: sobelVertexShader,
       fragmentShader: sobelFragmentShader,
     ),
   );
 
-  final UniformGroup uniforms = lifetime.own(UniformGroup("plain"))
+  final UniformGroup uniforms = lifetime.own(UniformGroup('plain'))
     ..setUniform(uCanvasSize, vm.Vector2(0.0 + width, 0.0 + height))
     ..setUniform(uDepthMap, fb.depthTexture!)
     ..setUniform(uTexture, fb.colorTexture!);
@@ -87,11 +87,11 @@ void main() {
     ..then((String content) {
       if (lifetime.isDisposed) return;
       GeometryBuilder gb = importGeometryFromWavefront(content);
-      ctLogo = lifetime.own(uploadGeometry("", progGrey, gb));
+      ctLogo = lifetime.own(uploadGeometry('', progGrey, gb));
     });
   gLoadables.add(future);
 
-  Material material = lifetime.own(Material("mat"))
+  Material material = lifetime.own(Material('mat'))
     ..setUniform(uModelMatrix, vm.Matrix4.identity()..rotateX(math.pi / 2));
 
   double lastTimeMs = 0.0;

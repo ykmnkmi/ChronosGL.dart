@@ -1,4 +1,4 @@
-import "dart:async";
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:math' as math;
 
@@ -13,10 +13,10 @@ final lifetime = ExampleLifetime();
 RenderBatch makeStarScene(ChronosGL cgl, UniformGroup perspective, int num) {
   RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "stars",
+      'stars',
       lifetime.own(
         RenderProgram(
-          "stars",
+          'stars',
           cgl,
           pointSpritesVertexShader,
           pointSpritesFragmentShader,
@@ -34,10 +34,10 @@ final List<Future<Object>> gLoadables = [];
 RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
   final RenderBatch scene = lifetime.ownBatch(
     RenderBatch(
-      "objects",
+      'objects',
       lifetime.own(
         RenderProgram(
-          "textured",
+          'textured',
           cgl,
           texturedVertexShader,
           texturedFragmentShader,
@@ -47,27 +47,27 @@ RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
     ),
   );
   // textures will be set after they are loaded
-  final Material matWood = lifetime.own(Material("wood"))
+  final Material matWood = lifetime.own(Material('wood'))
     ..setUniform(uColor, colorBlack.toVector3());
-  var f3 = loadImage("../wood.jpg")
+  var f3 = loadImage('../wood.jpg')
     ..then((img) {
       if (lifetime.isDisposed) return;
       Texture wood = lifetime.own(
-        ImageTexture.fromImage(context: cgl, name: "../wood.jpg", image: img),
+        ImageTexture.fromImage(context: cgl, name: '../wood.jpg', image: img),
       );
       matWood.setUniform(uTexture, wood);
     });
   gLoadables.add(f3);
 
-  final Material matGradient = lifetime.own(Material("gradient"))
+  final Material matGradient = lifetime.own(Material('gradient'))
     ..setUniform(uColor, colorRed.toVector3());
-  var f1 = loadImage("../gradient.jpg")
+  var f1 = loadImage('../gradient.jpg')
     ..then((img) {
       if (lifetime.isDisposed) return;
       Texture gradient = lifetime.own(
         ImageTexture.fromImage(
           context: cgl,
-          name: "../gradient.jpg",
+          name: '../gradient.jpg',
           image: img,
         ),
       );
@@ -75,16 +75,16 @@ RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
     });
   gLoadables.add(f1);
 
-  final Material matTrans = lifetime.own(Material("trans"))
+  final Material matTrans = lifetime.own(Material('trans'))
     ..setUniform(uColor, colorGray4.toVector3())
     ..forceUniform(cBlendEquation, blendEquationStandard);
-  var f2 = loadImage("../transparent.png")
+  var f2 = loadImage('../transparent.png')
     ..then((img) {
       if (lifetime.isDisposed) return;
       Texture trans = lifetime.own(
         ImageTexture.fromImage(
           context: cgl,
-          name: "../transparent.png",
+          name: '../transparent.png',
           image: img,
         ),
       );
@@ -94,7 +94,7 @@ RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
 
   {
     Node ico = MeshNode(
-      "sphere",
+      'sphere',
       lifetime.own(shapeIcosahedron(scene.program, subdivisions: 3)),
       matWood,
     )..setPos(0.0, 0.0, 0.0);
@@ -102,7 +102,7 @@ RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
   }
   {
     Node cube = MeshNode(
-      "cube",
+      'cube',
       lifetime.own(shapeCube(scene.program)),
       matGradient,
     )..setPos(-5.0, 0.0, -5.0);
@@ -111,7 +111,7 @@ RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
 
   {
     Node cyl = MeshNode(
-      "cylinder",
+      'cylinder',
       lifetime.own(shapeCylinder(scene.program, 3.0, 6.0, 2.0, 32)),
       matTrans,
     )..setPos(5.0, 0.0, -5.0);
@@ -119,7 +119,7 @@ RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
   }
   {
     Node quad = MeshNode(
-      "quad",
+      'quad',
       lifetime.own(shapeQuad(scene.program, 2)),
       matTrans,
     )..setPos(-5.0, 0.0, 5.0);
@@ -127,7 +127,7 @@ RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
   }
   {
     Node torus = MeshNode(
-      "torus",
+      'torus',
       lifetime.own(shapeTorusKnot(scene.program, radius: 1.0, tubeRadius: 0.4)),
       matGradient,
     )..setPos(5.0, 0.0, 5.0);
@@ -140,9 +140,9 @@ RenderBatch makeMainScene(ChronosGL cgl, List<UniformGroup> uniforms) {
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -163,7 +163,7 @@ void main() {
   );
   final perspective = CameraUniforms(camera);
 
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl));
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl));
   final viewport = lifetime.own(
     CanvasViewport.forCanvas(
       cgl: cgl,
@@ -198,7 +198,7 @@ void main() {
     }
 
     lifetime.requestAnimationFrame(onFrame);
-    fps.updateFrameCount(timeMs, out.join("<br>"));
+    fps.updateFrameCount(timeMs, out.join('<br>'));
   }
 
   onFrame = animate.toJS;

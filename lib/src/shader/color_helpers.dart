@@ -1,7 +1,7 @@
 part of 'lib.dart';
 
 // http://www.chilliant.com/rgb2hsv.html
-String colorFunctions = """
+String colorFunctions = '''
  // range is [0, 1] 
  vec3 HUEtoRGB(float hue) {
     float r = clamp(abs(hue * 6.0 - 3.0) - 1.0, 0.0, 1.0);
@@ -15,4 +15,4 @@ String colorFunctions = """
      float C = (1.0 - abs(2.0 * HSL.z - 1.0)) * HSL.y;
      return (RGB - 0.5) * C + HSL.z;
   }
-""";
+''';

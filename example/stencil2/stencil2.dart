@@ -9,14 +9,14 @@ import '../shared/lifetime.dart';
 
 final lifetime = ExampleLifetime();
 
-final ShaderObject stencilVertexShader = ShaderObject.vertex("stencilV")
+final ShaderObject stencilVertexShader = ShaderObject.vertex('stencilV')
   ..addAttributeVars([aPosition])
   ..setBody([nullVertexShaderString]);
 
-final ShaderObject stencilFragmentShader = ShaderObject.fragment("stencilF")
+final ShaderObject stencilFragmentShader = ShaderObject.fragment('stencilF')
   ..addUniformVars([uTime, uCanvasSize])
   ..setBody([
-    """
+    '''
 void main() {
    float radius = $uTime * max($uCanvasSize.x, $uCanvasSize.y);
    vec2 center = vec2($uCanvasSize.x, $uCanvasSize.y) * 0.5;
@@ -29,7 +29,7 @@ void main() {
       discard;
    }
 }
-""",
+''',
   ]);
 const TheStencilFunction stencilAlways = TheStencilFunction(glAlways, 1, 0xff);
 
@@ -56,9 +56,9 @@ const TheStencilOp stencilWriteNever = TheStencilOp(glKeep, glKeep, glKeep);
 void main() {
   FpsPanel fps = lifetime.own(
     FpsPanel.attach(
-      root: web.document.getElementById("stats")! as web.HTMLElement,
-      foreground: "blue",
-      background: "gray",
+      root: web.document.getElementById('stats')! as web.HTMLElement,
+      foreground: 'blue',
+      background: 'gray',
     ),
   );
 
@@ -86,11 +86,11 @@ void main() {
   canvas.width = width;
   canvas.height = height;
 
-  final RenderPass phase = lifetime.ownPass(RenderPass("main", cgl))
+  final RenderPass phase = lifetime.ownPass(RenderPass('main', cgl))
     ..viewPortW = width
     ..viewPortH = height;
 
-  final Material matGenStencil = lifetime.own(Material("stencil"))
+  final Material matGenStencil = lifetime.own(Material('stencil'))
     ..setUniform(uTime, 1.0)
     ..setUniform(uCanvasSize, vm.Vector2(0.0 + width, 0.0 + height))
     ..forceUniform(cStencilFunc, stencilAlways)
@@ -102,10 +102,10 @@ void main() {
   {
     RenderBatch scene = lifetime.ownBatch(
       RenderBatch(
-        "stencil",
+        'stencil',
         lifetime.own(
           RenderProgram.create(
-            name: "stencil",
+            name: 'stencil',
             context: cgl,
             vertexShader: stencilVertexShader,
             fragmentShader: stencilFragmentShader,
@@ -117,14 +117,14 @@ void main() {
     phase.add(scene);
     scene.add(
       MeshNode(
-        "unit",
+        'unit',
         lifetime.own(shapeQuad(scene.program, 1)),
         matGenStencil,
       ),
     );
   }
 
-  final Material matOnStencil = lifetime.own(Material("onstencil"))
+  final Material matOnStencil = lifetime.own(Material('onstencil'))
     ..setUniform(uColor, colorRed.toVector3())
     ..forceUniform(cStencilFunc, stencilNotEqualZero)
     ..forceUniform(cStencilOp, stencilWriteNever)
@@ -133,7 +133,7 @@ void main() {
     ..forceUniform(cColorWrite, [true, true, true, true])
     ..forceUniform(cDepthTest, true);
 
-  final Material matOffStencil = lifetime.own(Material("offstencil"))
+  final Material matOffStencil = lifetime.own(Material('offstencil'))
     ..setUniform(uColor, colorBlue.toVector3())
     ..forceUniform(cStencilFunc, stencilEqualZero)
     ..forceUniform(cStencilOp, stencilWriteNever)
@@ -145,10 +145,10 @@ void main() {
   {
     RenderBatch scene = lifetime.ownBatch(
       RenderBatch(
-        "onstencil",
+        'onstencil',
         lifetime.own(
           RenderProgram.create(
-            name: "onstencil",
+            name: 'onstencil',
             context: cgl,
             vertexShader: solidColorVertexShader,
             fragmentShader: solidColorFragmentShader,
@@ -160,7 +160,7 @@ void main() {
     phase.add(scene);
     scene.add(
       MeshNode(
-        "cylinder",
+        'cylinder',
         lifetime.own(shapeCylinder(scene.program, 2.0, 4.0, 4.0, 32)),
         matOnStencil,
       )..setPos(10.0, 0.0, -10.0),
@@ -168,7 +168,7 @@ void main() {
 
     scene.add(
       MeshNode(
-        "torus",
+        'torus',
         lifetime.own(
           shapeTorusKnot(scene.program, radius: 2.5, tubeRadius: 0.8),
         ),
@@ -178,7 +178,7 @@ void main() {
 
     scene.add(
       MeshNode(
-        "sphere",
+        'sphere',
         lifetime.own(
           shapeIcosahedron(scene.program, subdivisions: 3, scale: 5.0),
         ),
@@ -188,7 +188,7 @@ void main() {
 
     scene.add(
       MeshNode(
-        "cube",
+        'cube',
         lifetime.own(shapeCube(scene.program, x: 2.0, y: 2.0, z: 2.0)),
         matOffStencil,
       )..setPos(-10.0, 0.0, -10.0),
@@ -231,7 +231,7 @@ void main() {
     }
 
     lifetime.requestAnimationFrame(onFrame);
-    fps.updateFrameCount(lastTimeMs, out.join("<br>"));
+    fps.updateFrameCount(lastTimeMs, out.join('<br>'));
   }
 
   onFrame = animate.toJS;

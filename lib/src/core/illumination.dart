@@ -71,7 +71,7 @@ class PointLight extends Light {
 
   @override
   String toString() {
-    return "PL: p:$pos  r:$range";
+    return 'PL: p:$pos  r:$range';
   }
 }
 
@@ -138,7 +138,7 @@ class DirectionalLight extends Light {
 
   @override
   String toString() {
-    return "DL: p:$dir";
+    return 'DL: p:$dir';
   }
 }
 
@@ -242,7 +242,7 @@ class SpotLight extends Light {
 
   @override
   String toString() {
-    return "SL: p:$pos  d:$dir  r:$range  a:$angle";
+    return 'SL: p:$pos  d:$dir  r:$range  a:$angle';
   }
 }
 
@@ -271,7 +271,7 @@ class HemisphericalLight implements Light {
 
 /// represents a collection of Lights.
 class Illumination extends UniformGroup {
-  Illumination() : super("illumination");
+  Illumination() : super('illumination');
 
   final List<Light> _lights = [];
 

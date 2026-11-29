@@ -1,6 +1,6 @@
 library;
 
-import "dart:async";
+import 'dart:async';
 import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:math' as math;
@@ -18,8 +18,8 @@ export 'orbit_controls.dart';
 /// adds helpers which require access to HTML features like
 /// DOM tree (elements).
 
-part "http_request.dart";
-part "webtexture.dart";
-part "input.dart";
-part "interactive_camera.dart";
+part 'http_request.dart';
+part 'webtexture.dart';
+part 'input.dart';
+part 'interactive_camera.dart';
 part 'resize_aware.dart';

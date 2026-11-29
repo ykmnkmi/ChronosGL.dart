@@ -11,25 +11,25 @@ final lifetime = ExampleLifetime();
 const int kDim = 500;
 
 final ShaderObject computeVertexShader =
-    ShaderObject.vertex("computeVertexShader")
+    ShaderObject.vertex('computeVertexShader')
       ..addAttributeVars([aPosition])
       ..setBody([nullVertexShaderString]);
 
 final ShaderObject computeFragmentShader =
-    ShaderObject.fragment("computeFragmentShader")..setBody([
-      """
+    ShaderObject.fragment('computeFragmentShader')..setBody([
+      '''
 void main() { 
     $oFragColor.b = gl_FragCoord.x / $kDim.0;
     $oFragColor.g = gl_FragCoord.y / $kDim.0;
     $oFragColor.r = 0.0;
 }
-    """,
+    ''',
     ]);
 
 String extractAndSummarizeBytes(Framebuffer fb, int w, int h) {
   Uint8List buf = fb.extractByteData(null, 0, 0, w, h);
   int channels = buf.length ~/ (w * h);
-  print("Buffer length: ${buf.length} channels: $channels");
+  print('Buffer length: ${buf.length} channels: $channels');
   int r = 0;
   int g = 0;
   int b = 0;
@@ -38,13 +38,13 @@ String extractAndSummarizeBytes(Framebuffer fb, int w, int h) {
     g += buf[i + 1];
     b += buf[i + 2];
   }
-  return "${r / (w * h)} ${g / (w * h)} ${b / (w * h)}";
+  return '${r / (w * h)} ${g / (w * h)} ${b / (w * h)}';
 }
 
 String extractAndSummarizeFloat(Framebuffer fb, int w, int h) {
   Float32List buf = fb.extractFloatData(null, 0, 0, w, h);
   int channels = buf.length ~/ (w * h);
-  print("Buffer length: ${buf.length} channels: $channels");
+  print('Buffer length: ${buf.length} channels: $channels');
   double r = 0.0;
   double g = 0.0;
   double b = 0.0;
@@ -56,7 +56,7 @@ String extractAndSummarizeFloat(Framebuffer fb, int w, int h) {
     a += buf[i + 3];
   }
 
-  return "${r / (w * h)} ${g / (w * h)} ${b / (w * h)} ${a / (w * h)}";
+  return '${r / (w * h)} ${g / (w * h)} ${b / (w * h)} ${a / (w * h)}';
 }
 
 void main() {
@@ -73,7 +73,7 @@ void main() {
   final ChronosGL cgl = ChronosGL.fromCanvas(canvas);
 
   final RenderProgram program = lifetime.own(
-    RenderProgram("program", cgl, computeVertexShader, computeFragmentShader),
+    RenderProgram('program', cgl, computeVertexShader, computeFragmentShader),
   );
 
   final GpuMesh unitQuad = lifetime.own(shapeQuad(program, 1));
@@ -99,7 +99,7 @@ void main() {
       'beforeend',
       '<h3>Drawing into float format FB</h3>'.toJS,
     );
-    var ext = cgl.getExtension("EXT_color_buffer_float");
+    var ext = cgl.getExtension('EXT_color_buffer_float');
     if (ext == null) {
       results.appendChild(
         web.Text('extension not available: EXT_color_buffer_float'),
@@ -109,7 +109,7 @@ void main() {
     TypedTexture tex = lifetime.own(
       TypedTexture(
         cgl,
-        "float",
+        'float',
         kDim,
         kDim,
         glRgba32f,
