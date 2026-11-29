@@ -1,15 +1,14 @@
 // cf.: https://github.com/mrdoob/three.js/blob/dev/src/loaders/JSONLoader.js
 //      https://github.com/mrdoob/three.js/wiki/JSON-Model-format-3
 
-import 'dart:io';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:args/args.dart';
-import 'package:vector_math/vector_math.dart' as vm;
-
+import 'package:chronosgl/src/animation/lib.dart';
 import 'package:chronosgl/src/core/lib.dart';
 import 'package:chronosgl/src/importer/lib.dart';
-import 'package:chronosgl/src/animation/lib.dart';
+import 'package:vector_math/vector_math.dart' as vm;
 
 // Note this is similar to lib/src/importer/threejs.dart
 void dumpFaces(Map<String, Object?> json, bool verbose) {

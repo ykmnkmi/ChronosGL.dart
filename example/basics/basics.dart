@@ -1,15 +1,12 @@
+import "dart:async";
+import 'dart:js_interop';
 import 'dart:math' as math;
 
-import 'dart:js_interop';
-import "dart:async";
-
+import 'package:chronosgl/chronosgl.dart';
 import 'package:web/web.dart' as web;
 
-import '../shared/particles.dart';
-
-import 'package:chronosgl/chronosgl.dart';
-
 import '../shared/lifetime.dart';
+import '../shared/particles.dart';
 
 final lifetime = ExampleLifetime();
 

@@ -1,23 +1,32 @@
 library;
 
 import 'dart:js_interop';
-import 'dart:typed_data';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:vector_math/vector_math.dart' as vm;
 import 'package:web/web.dart' as web;
 
 import '../camera/camera.dart';
 import '../camera/projection.dart';
-import 'pose_math.dart';
 import 'geometry_builder.dart';
+import 'pose_math.dart';
 import 'shader_object.dart';
 
-export 'transform.dart';
 export 'colors.dart';
 export 'geometry_builder.dart';
 export 'shader_object.dart';
+export 'transform.dart';
 
+part "abstractions.dart";
+part 'camera_uniforms.dart';
+part "chronosgl.dart";
+part "constants.dart";
+part "framebuffer.dart";
+part "illumination.dart";
+part "material.dart";
+part "mesh_data.dart";
+part "projection.dart";
 /// # Layer: Core (package:web)
 /// The **core layer** contains all of the fundamental abstractions like:
 /// NamedEntity, Uniforms, Spacial, Illumination, Perspective,
@@ -39,17 +48,8 @@ export 'shader_object.dart';
 /// See lib/src/base/shader_object.dart for a list.
 
 part "render_program.dart";
-part "mesh_data.dart";
-part "textures.dart";
-part "material.dart";
-part "framebuffer.dart";
-part "chronosgl.dart";
-part "constants.dart";
-part "abstractions.dart";
 part "spatial.dart";
-part "projection.dart";
-part 'camera_uniforms.dart';
-part "illumination.dart";
+part "textures.dart";
 
 typedef GlBuffer = web.WebGLBuffer;
 typedef GlFramebuffer = web.WebGLFramebuffer;

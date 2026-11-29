@@ -1,10 +1,9 @@
 library;
 
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:vector_math/vector_math.dart' as vm;
-
-import 'dart:typed_data';
 
 /// # Layer: Shape (uses Core Layer)
 /// contains helpers for creating **GeometryBuilder**
@@ -15,9 +14,9 @@ import 'dart:typed_data';
 import '../core/geometry_builder.dart';
 import '../core/shader_object.dart';
 
-part "plane.dart";
-part "cylinder.dart";
 part "cube.dart";
-part "torusknot.dart";
+part "cylinder.dart";
 part "icosahedron.dart";
+part "plane.dart";
+part "torusknot.dart";
 part "tube.dart";

@@ -1,16 +1,13 @@
-import 'dart:js_interop';
 import "dart:async";
-
-import 'package:web/web.dart' as web;
-
+import 'dart:js_interop';
 import 'dart:math' as math;
 
 import 'package:chronosgl/chronosgl.dart';
 import 'package:vector_math/vector_math.dart' as vm;
-
-import 'shader.dart';
+import 'package:web/web.dart' as web;
 
 import '../shared/lifetime.dart';
+import 'shader.dart';
 
 final lifetime = ExampleLifetime();
 

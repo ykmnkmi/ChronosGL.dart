@@ -1,14 +1,13 @@
 //https://github.com/acgessler/assimp2json
 
-import 'dart:io';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:args/args.dart';
-import 'package:vector_math/vector_math.dart' as vm;
-
+import 'package:chronosgl/src/animation/lib.dart';
 import 'package:chronosgl/src/core/lib.dart';
 import 'package:chronosgl/src/importer/lib.dart';
-import 'package:chronosgl/src/animation/lib.dart';
+import 'package:vector_math/vector_math.dart' as vm;
 
 void showInfo(Map<String, Object?> json) {
   for (String k in json.keys) {
